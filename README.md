@@ -40,7 +40,7 @@ desktop profile 由 Electron 应用管理，请在 DSH 的插件页里安装；�
 
 **懒人方式：把提示词交给 DSH**
 
-把 [INSTALL_PROMPT.md](INSTALL_PROMPT.md) 整份发给 DSH。它会确认当前 profile、下载仓库、调用 DSH 的安装工具并验证左侧栏入口；不用用户手改 profile 文件。下载 ZIP 只是拿到源码，**不算安装**，还需要上面这一步（或让 DSH 代做）。
+把 [INSTALL_PROMPT.md](INSTALL_PROMPT.md) 整份发给 DSH。它会确认当前 profile、下载仓库、调用 DSH 的安装工具、验证左侧栏入口，并带做第一次扫描、第一份基线快照和结果汇报——从零到完成都不用用户手改 profile 文件。下载 ZIP 只是拿到源码，**不算安装**，还需要上面这一步（或让 DSH 代做）。
 
 **配置（`cordis.patch.yml` 的 `souleval` 行）**
 
