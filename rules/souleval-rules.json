@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0.0",
+  "description": "SoulEval 证据门控诊断规则库（欢迎插件作者提 PR 补充兼容/互斥/弃用声明）",
+  "rules": [
+    {
+      "id": "deprecated-plugin-update",
+      "level": "risk",
+      "confidence": "高确定 · 官方已替代",
+      "requireAll": [
+        "dsh-plugin-update"
+      ],
+      "title": "已弃用插件：dsh-plugin-update",
+      "rationale": "DSH 官方现已内置插件更新检测能力，不再需要单独挂载旧版更新插件。",
+      "recommendation": "创建保险丝快照后移除 dsh-plugin-update，改用官方内置更新检查。",
+      "source": "https://github.com/YiZhiQvQ/dsh-plugin-update"
+    },
+    {
+      "id": "cost-guard-bili-whale",
+      "level": "warn",
+      "confidence": "高确定 · 并发耗配",
+      "requireAll": [
+        "dsh-bili-whale"
+      ],
+      "warnIfMissingAny": [
+        "dsh-bill",
+        "dsh-usage-plugin"
+      ],
+      "title": "后台高耗配提醒：dsh-bili-whale 建议搭配账本与预算",
+      "rationale": "dsh-bili-whale 后台自主浏览耗 Token 较高，建议配齐金额预算预警。",
+      "recommendation": "补装 dsh-bill（缓存位置精准计费 + 80% 预算预警）或 dsh-usage-plugin。",
+      "source": "https://github.com/Alterssss/dsh-bili-whale"
+    },
+    {
+      "id": "mutex-primary-memory",
+      "level": "warn",
+      "confidence": "高确定 · 写入互斥",
+      "minMatchCount": 2,
+      "candidates": [
+        "dsh-mnemon",
+        "dsh-plugin-memory",
+        "dsh-lan-memory",
+        "dsh-memory-director"
+      ],
+      "title": "主记忆层互斥规则（防重复注入与写冲突）",
+      "rationale": "多套主记忆同时挂载到 agent/pre-step 会导致重复注入、Token 膨胀与覆盖冲突。",
+      "recommendation": "仅保留 1 个主记忆引擎作为单一真源；知识库扩展可搭配 dsh-wiki-bridge 或 taskfold。",
+      "source": "https://github.com/NattoCB/dsh-plugin-memory"
+    },
+    {
+      "id": "overlap-voice-pipeline",
+      "level": "warn",
+      "confidence": "中确定 · 机制重叠",
+      "minMatchCount": 2,
+      "candidates": [
+        "dsh-plugin-tts",
+        "dsh-dafeiyu-voice-chat",
+        "dsh-plugin-voice-loop"
+      ],
+      "title": "语音链路重叠检查（TTS / 全双工语音环）",
+      "rationale": "同时接管输入栏按钮或播报管线可能导致热键冲突或双声道抢播。",
+      "recommendation": "按场景择一：纯朗读用 dsh-plugin-tts，纯输入用 dsh-voice，全屏真打断通话用 dsh-plugin-voice-loop。",
+      "source": "https://github.com/deepseek-ai/deepseek-harness/discussions/7313"
+    },
+    {
+      "id": "mutex-skin-manager",
+      "level": "warn",
+      "confidence": "中确定 · 皮肤共存需托管",
+      "minMatchCount": 2,
+      "candidates": [
+        "@smalltailqwq/dsh-client-ui-skin-maid-atelier",
+        "@smalltailqwq/dsh-client-ui-skin-orca-link",
+        "dsh-deep-whale-skins",
+        "whale-girl"
+      ],
+      "unlessAny": [
+        "@smalltailqwq/dsh-client-ui-skin-deep-whale-manager",
+        "dsh-skins"
+      ],
+      "title": "多套视觉皮肤同时启用，需皮肤管理器托管",
+      "rationale": "同时启用多套独立视觉皮肤时，若没有皮肤管理器托管，样式覆盖可能互相冲突。",
+      "recommendation": "启用 @smalltailqwq/dsh-client-ui-skin-deep-whale-manager 或 dsh-skins 统一托管，并只保留一套独立主题。",
+      "source": "https://github.com/Small-tailqwq/dsh-deep-whale"
+    }
+  ]
+}

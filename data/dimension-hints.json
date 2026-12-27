@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "description": "SoulEval six-dimension fallback hints for local or newly released bundles that are not in data/plugins.json. Matching is by package name only; a trailing * is a prefix match. These hints only group facts — they are not a score or a quality claim.",
+  "ignore": [
+    "@deepseek-ai/dsh-base",
+    "@deepseek-ai/dsh-web-app",
+    "@deepseek-ai/dsh-desktop-host",
+    "dshmarket"
+  ],
+  "dims": {
+    "memory": [
+      "dsh-memory-neural-map"
+    ],
+    "persona": [
+      "dsh-fish-tone",
+      "dsh-fish-tone-flavor",
+      "avoid-ai-writing-cn"
+    ],
+    "guard": [],
+    "autonomy": [
+      "dsh-fisharium",
+      "@local/fisharium-*"
+    ],
+    "senses": [
+      "@paicat1/dsh-screenshot",
+      "dsh-quicksight",
+      "dsh-mobile",
+      "dsh-yuban"
+    ],
+    "avatar": [
+      "dsh-whale-widget",
+      "@smalltailqwq/dsh-client-ui-skin-maid-atelier",
+      "@smalltailqwq/dsh-client-ui-skin-orca-link",
+      "@smalltailqwq/dsh-client-ui-skin-deep-whale-manager"
+    ]
+  }
+}

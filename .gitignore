@@ -1,0 +1,22 @@
+# secrets / local machine state
+.env
+.env.*
+*.pem
+*.key
+.dsh/credentials*
+*.local.json
+*.local
+
+# logs, snapshots and build output
+*.log
+backup-*/
+backup-souleval-*/
+node_modules/
+dist/
+coverage/
+
+# editors / OS
+.DS_Store
+Thumbs.db
+*.bak
+*.bak-*

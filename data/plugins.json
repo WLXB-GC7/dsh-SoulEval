@@ -1,0 +1,2053 @@
+{
+  "schemaVersion": "1.0.0",
+  "count": 110,
+  "plugins": [
+    {
+      "id": "dsh-mnemon",
+      "name": "dsh-mnemon",
+      "dim": "memory",
+      "priority": "首选",
+      "profile": "通用",
+      "stars": null,
+      "token": "低-中",
+      "bundle": true,
+      "summary": "可组合的视图式分层记忆引擎，支持自我进化技能沉淀与完整 ZIP 备份导出。适合希望长期培养专属大肥鱼、且看重数据可迁移性的用户。",
+      "tags": [
+        "分层记忆",
+        "ZIP备份",
+        "可进化技能"
+      ],
+      "install": "dsh plugin --profile {p} add github:omdsh-dev/dsh-mnemon",
+      "url": "https://github.com/omdsh-dev/dsh-mnemon",
+      "source": "GitHub · omdsh-dev"
+    },
+    {
+      "id": "dsh-plugin-memory",
+      "name": "dsh-plugin-memory",
+      "dim": "memory",
+      "priority": "首选",
+      "profile": "通用",
+      "stars": null,
+      "token": "低",
+      "bundle": true,
+      "summary": "五层持久化文件记忆（L0 身份 / L1 画像 / L2 索引+主题 / L3 日志 / L4 技能），硬截断预算 200 行 / 40,000 字符，无独立 LLM 路由时自动降级关键词检索，空闲 60s 增量提取。",
+      "tags": [
+        "五层架构",
+        "预算可控",
+        "零路由可跑"
+      ],
+      "install": "dsh plugin --profile {p} add @deepseek-ai/dsh-plugin-memory",
+      "url": "https://github.com/NattoCB/dsh-plugin-memory",
+      "source": "GitHub · NattoCB"
+    },
+    {
+      "id": "dsh-lan-memory",
+      "name": "dsh-lan-memory",
+      "dim": "memory",
+      "priority": "推荐",
+      "profile": "通用",
+      "stars": null,
+      "token": "低",
+      "bundle": true,
+      "summary": "本地优先三层文件记忆并自带 SOUL/MOOD 人格档案，使用 BM25 检索召回，迁移前自动创建快照防止数据丢失。",
+      "tags": [
+        "本地优先",
+        "SOUL/MOOD",
+        "BM25",
+        "迁移快照"
+      ],
+      "install": "dsh plugin --profile {p} add github:kiefeng/dsh-lan-memory",
+      "url": "https://github.com/kiefeng/dsh-lan-memory",
+      "source": "GitHub · kiefeng"
+    },
+    {
+      "id": "plur-dsh",
+      "name": "@plur-ai/dsh",
+      "dim": "memory",
+      "priority": "推荐",
+      "profile": "通用",
+      "stars": null,
+      "token": "恒定极低",
+      "bundle": true,
+      "summary": "将记忆以 YAML 形式保存在 ~/.plur，每轮作为渲染段直接注入系统提示词（无需模型主动调工具），100 轮对话与 1 轮 Token 成本相同。Apache-2.0。",
+      "tags": [
+        "提示词直注",
+        "YAML可读",
+        "恒定开销"
+      ],
+      "install": "dsh plugin --profile {p} add @plur-ai/dsh",
+      "url": "https://github.com/plur-ai/dsh-plugin",
+      "source": "GitHub · plur-ai"
+    },
+    {
+      "id": "dsh-memory-tracks",
+      "name": "dsh-memory-tracks",
+      "dim": "memory",
+      "priority": "推荐",
+      "profile": "桌面端",
+      "stars": null,
+      "token": "低",
+      "bundle": true,
+      "summary": "保留对话原文的本地记忆轨迹：raw 原始 JSONL + facts 可溯源事实（替代而非删除）+ 31 个记忆与反思工具，默认路径不调用外部模型。",
+      "tags": [
+        "原文溯源",
+        "本地JSONL",
+        "反思游标"
+      ],
+      "install": "dsh plugin --profile {p} add github:abckfc4/dsh-memory-tracks",
+      "url": "https://github.com/abckfc4/dsh-memory-tracks",
+      "source": "Discussions #16059"
+    },
+    {
+      "id": "dsh-memory-director",
+      "name": "dsh-memory-director",
+      "dim": "memory",
+      "priority": "推荐",
+      "profile": "通用",
+      "stars": null,
+      "token": "中",
+      "bundle": true,
+      "summary": "AgentFrame 家族核心插件：每轮结束后由 LLM 决定记忆或遗忘并自动去重，持久化至 ~/.dsh/memory.json，可与 dsh-compaction 搭配。",
+      "tags": [
+        "主动筛选",
+        "自动去重",
+        "AgentFrame"
+      ],
+      "install": "dsh plugin --profile {p} add github:ljsysfurryACE/dsh-memory-director",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/866",
+      "source": "Discussions #866"
+    },
+    {
+      "id": "dsh-openclaw-memory",
+      "name": "dsh-openclaw-memory",
+      "dim": "memory",
+      "priority": "进阶",
+      "profile": "Web",
+      "stars": null,
+      "token": "低",
+      "bundle": true,
+      "summary": "将现有 OpenClaw 工作区 Markdown 记忆与人格无损共享给 DSH，提供原生侧边栏注入预览、预算截断状态与显式保存，不复制或暗中改写原文件。",
+      "tags": [
+        "OpenClaw迁移",
+        "注入预览",
+        "只读优先"
+      ],
+      "install": "dsh plugin --profile {p} add dsh-openclaw-memory",
+      "url": "https://github.com/zzy-fxxxexxxyxxx/dsh-openclaw-memory",
+      "source": "GitHub · zzy-fxxxexxxyxxx"
+    },
+    {
+      "id": "dsh-memory-hermes",
+      "name": "@hyls9527/dsh-memory",
+      "dim": "memory",
+      "priority": "进阶",
+      "profile": "Web",
+      "stars": null,
+      "token": "低",
+      "bundle": true,
+      "summary": "移植自 hermes-agent 的有界跨会话记忆（MEMORY.md / USER.md），可搭配 dsh-skill-create 与 dsh-skill-curator 构成自进化闭环。",
+      "tags": [
+        "有界记忆",
+        "技能闭环",
+        "单行补丁"
+      ],
+      "install": "dsh plugin --profile {p} add @hyls9527/dsh-memory",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/525",
+      "source": "Discussions #525"
+    },
+    {
+      "id": "dsh-tool-memory",
+      "name": "@deepseek-ai/dsh-tool-memory",
+      "dim": "memory",
+      "priority": "可选",
+      "profile": "通用",
+      "stars": null,
+      "token": "低",
+      "bundle": true,
+      "summary": "轻量持久化记忆工具插件，为 Agent 提供基础的跨会话存取与召回能力，适合极简自研系统打底。",
+      "tags": [
+        "极简",
+        "工具型记忆"
+      ],
+      "install": "dsh plugin --profile {p} add github:disc0nct/dsh-memory-plugin",
+      "url": "https://github.com/disc0nct/dsh-memory-plugin",
+      "source": "GitHub · disc0nct"
+    },
+    {
+      "id": "powercontext",
+      "name": "powercontext",
+      "dim": "memory",
+      "priority": "进阶",
+      "profile": "通用",
+      "stars": 2167,
+      "token": "极低(省25-90%)",
+      "bundle": true,
+      "summary": "OceanBase 出品的高性能上下文管理器，支持 Token 节省（25%–90%）、多 Agent 协同、自改进与可溯源细粒度权限治理。",
+      "tags": [
+        "企业级",
+        "省Token",
+        "多Agent"
+      ],
+      "install": "dsh plugin --profile {p} add github:oceanbase/powercontext",
+      "url": "https://github.com/oceanbase/powercontext",
+      "source": "awesome-dsh-plugin/memory"
+    },
+    {
+      "id": "taskfold",
+      "name": "taskfold",
+      "dim": "memory",
+      "priority": "推荐",
+      "profile": "通用",
+      "stars": 12,
+      "token": "低",
+      "bundle": true,
+      "summary": "任务级上下文折叠插件：将已完成阶段折叠为简短摘要以释放窗口，需要时可按任务名随时召回原文。",
+      "tags": [
+        "上下文折叠",
+        "按需回溯"
+      ],
+      "install": "dsh plugin --profile {p} add github:yindf/taskfold",
+      "url": "https://github.com/yindf/taskfold",
+      "source": "awesome-dsh-plugin/memory"
+    },
+    {
+      "id": "dsh-ima",
+      "name": "dsh-ima (ik-dsh-ima)",
+      "dim": "memory",
+      "priority": "进阶",
+      "profile": "通用",
+      "stars": 12,
+      "token": "低",
+      "bundle": true,
+      "summary": "将腾讯 ima 知识库接入 DSH：侧边栏浏览、跨库全文检索与文件上传，Agent 可读可写。",
+      "tags": [
+        "知识库",
+        "腾讯ima",
+        "侧边栏"
+      ],
+      "install": "dsh plugin --profile {p} add ik-dsh-ima",
+      "url": "https://github.com/ikevss/dsh-ima",
+      "source": "awesome-dsh-plugin/memory"
+    },
+    {
+      "id": "dsh-neo4j-memory",
+      "name": "dsh-neo4j-memory",
+      "dim": "memory",
+      "priority": "进阶",
+      "profile": "通用",
+      "stars": 8,
+      "token": "中",
+      "bundle": true,
+      "summary": "基于 Neo4j 图数据库的长期关系记忆插件，适合构建复杂人物关系网与实体知识图谱。",
+      "tags": [
+        "图记忆",
+        "Neo4j",
+        "关系网络"
+      ],
+      "install": "dsh plugin --profile {p} add github:shuunO-O/dsh-neo4j-memory",
+      "url": "https://github.com/shuunO-O/dsh-neo4j-memory",
+      "source": "awesome-dsh-plugin/memory"
+    },
+    {
+      "id": "dot-memory",
+      "name": "dot-memory",
+      "dim": "memory",
+      "priority": "进阶",
+      "profile": "通用",
+      "stars": 7,
+      "token": "低",
+      "bundle": true,
+      "summary": "跨 Agent 本地记忆总线，可在 DeepSeek Harness、Antigravity、Claude Code 与 Codex 间共享统一记忆。",
+      "tags": [
+        "跨Agent总线",
+        "本地共享"
+      ],
+      "install": "dsh plugin --profile {p} add github:oxmumu3/dot-memory",
+      "url": "https://github.com/oxmumu3/dot-memory",
+      "source": "awesome-dsh-plugin/memory"
+    },
+    {
+      "id": "context-assembler-dsh",
+      "name": "context-assembler-DSH",
+      "dim": "memory",
+      "priority": "进阶",
+      "profile": "通用",
+      "stars": 6,
+      "token": "低",
+      "bundle": true,
+      "summary": "按话题块智能编排上下文，最大化每 Token 互信息密度，减少无关历史对记忆召回的噪声干扰。",
+      "tags": [
+        "话题编排",
+        "信息密度"
+      ],
+      "install": "dsh plugin --profile {p} add github:i1j/context-assembler-DSH",
+      "url": "https://github.com/i1j/context-assembler-DSH",
+      "source": "awesome-dsh-plugin/memory"
+    },
+    {
+      "id": "memex-dsh",
+      "name": "memex",
+      "dim": "memory",
+      "priority": "进阶",
+      "profile": "Web",
+      "stars": 3,
+      "token": "低-中",
+      "bundle": true,
+      "summary": "无损长程记忆插件：提供粘性 L2/L3 扩展上下文、混合检索、冷数据分层压缩以及可视化 Web 管理面板。",
+      "tags": [
+        "无损长程",
+        "冷层压缩",
+        "Web面板"
+      ],
+      "install": "dsh plugin --profile {p} add github:QiuXu-Tech/memex",
+      "url": "https://github.com/QiuXu-Tech/memex",
+      "source": "awesome-dsh-plugin/memory"
+    },
+    {
+      "id": "respire-dsh",
+      "name": "respire-dsh (@rsrsai/dsh)",
+      "dim": "memory",
+      "priority": "可选",
+      "profile": "通用",
+      "stars": 3,
+      "token": "低",
+      "bundle": true,
+      "summary": "Respire 记忆系统 DSH 适配包，通过标准 npm 包快速接入跨会话记忆能力。",
+      "tags": [
+        "npm包",
+        "跨会话"
+      ],
+      "install": "dsh plugin --profile {p} add @rsrsai/dsh",
+      "url": "https://github.com/risense-ai/respire-dsh",
+      "source": "awesome-dsh-plugin/memory"
+    },
+    {
+      "id": "dsh-living-memoir",
+      "name": "dsh-living-memoir",
+      "dim": "memory",
+      "priority": "可选",
+      "profile": "通用",
+      "stars": 2,
+      "token": "中",
+      "bundle": true,
+      "summary": "将长期记忆维护为一份简短分类的 Markdown「活回忆录」，每轮原位重写，人类直接打开即可审阅和编辑。",
+      "tags": [
+        "Markdown可读",
+        "原位重写"
+      ],
+      "install": "dsh plugin --profile {p} add github:Yansera/dsh-living-memoir",
+      "url": "https://github.com/Yansera/dsh-living-memoir",
+      "source": "awesome-dsh-plugin/memory"
+    },
+    {
+      "id": "dsh-memj",
+      "name": "dsh-memj",
+      "dim": "memory",
+      "priority": "可选",
+      "profile": "通用",
+      "stars": 2,
+      "token": "低",
+      "bundle": true,
+      "summary": "按真实工作项目逻辑组织的交接型记忆系统：围绕项目交接文档与知识沉淀做聚合。",
+      "tags": [
+        "项目交接",
+        "知识沉淀"
+      ],
+      "install": "dsh plugin --profile {p} add github:jojoman2024/dsh-memj",
+      "url": "https://github.com/jojoman2024/dsh-memj",
+      "source": "awesome-dsh-plugin/memory"
+    },
+    {
+      "id": "dsh-wiki-bridge",
+      "name": "dsh-wiki-bridge",
+      "dim": "memory",
+      "priority": "推荐",
+      "profile": "通用",
+      "stars": 1,
+      "token": "低",
+      "bundle": true,
+      "summary": "DSH × Obsidian 知识库桥接插件，提供约束工具、自动词典检索与零补丁配置，适合已有 Obsidian 笔记体系的用户。",
+      "tags": [
+        "Obsidian",
+        "双链知识",
+        "零补丁"
+      ],
+      "install": "dsh plugin --profile {p} add github:xiaomao49/dsh-wiki-bridge",
+      "url": "https://github.com/xiaomao49/dsh-wiki-bridge",
+      "source": "awesome-dsh-plugin/memory"
+    },
+    {
+      "id": "dsh-memory-amem",
+      "name": "dsh-memory-amem",
+      "dim": "memory",
+      "priority": "进阶",
+      "profile": "通用",
+      "stars": 1,
+      "token": "中",
+      "bundle": true,
+      "summary": "A-MEM 智能体记忆实现，内置提示词注入防御、原子持久化以及原生 + MCP 双重接入。",
+      "tags": [
+        "防注入",
+        "原子写入",
+        "MCP"
+      ],
+      "install": "dsh plugin --profile {p} add github:Zhang-Zhengyuan/dsh-memory-amem",
+      "url": "https://github.com/Zhang-Zhengyuan/dsh-memory-amem",
+      "source": "awesome-dsh-plugin/memory"
+    },
+    {
+      "id": "dsh-twin-memory",
+      "name": "dsh-twin-memory",
+      "dim": "memory",
+      "priority": "进阶",
+      "profile": "通用",
+      "stars": null,
+      "token": "低",
+      "bundle": true,
+      "summary": "面向长期陪伴场景的本地长周期记忆体设计，强调跨年累月的个人记忆留存与本地掌握。",
+      "tags": [
+        "长期陪伴",
+        "本地存储"
+      ],
+      "install": "dsh plugin --profile {p} add github:dsh-twin-memory/dsh-twin-memory",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15984",
+      "source": "Discussions #15984"
+    },
+    {
+      "id": "dsh-raw-memory",
+      "name": "Raw Memory",
+      "dim": "memory",
+      "priority": "可选",
+      "profile": "通用",
+      "stars": null,
+      "token": "低",
+      "bundle": false,
+      "summary": "跨助手共用本地记忆与原文回查，支持证据门控展开原话引用与替换过期记忆（依赖 Python 3.9+）。",
+      "tags": [
+        "跨助手",
+        "原文回查",
+        "Python依赖"
+      ],
+      "install": "查看 Discussions #15592 安装说明",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15592",
+      "source": "Discussions #15592"
+    },
+    {
+      "id": "dsh-wikilink",
+      "name": "dsh-wikilink",
+      "dim": "memory",
+      "priority": "可选",
+      "profile": "Web",
+      "stars": 2,
+      "token": "按需",
+      "bundle": true,
+      "summary": "Obsidian 风格的 [[wikilink]] 提及功能，支持模糊搜索笔记标题并按需附加内容到当前对话。",
+      "tags": [
+        "双链提及",
+        "按需附加"
+      ],
+      "install": "dsh plugin --profile {p} add dsh-wikilink",
+      "url": "https://github.com/kejixiaoliang/awesome-dsh-plugins",
+      "source": "awesome-dsh-plugins"
+    },
+    {
+      "id": "dsh-plugin-soul",
+      "name": "dsh-plugin-soul",
+      "dim": "persona",
+      "priority": "首选",
+      "profile": "通用",
+      "stars": null,
+      "token": "低",
+      "bundle": true,
+      "summary": "可写入、可 Git 版本回滚的「活自我」插件：每轮注入人格文件、门控自我编辑、日记→梦境反思循环，并在「设置 › 人格」提供可视化面板。",
+      "tags": [
+        "Git版本化",
+        "门控自编辑",
+        "梦境反思"
+      ],
+      "install": "dsh plugin --profile {p} add github:CC19990113/dsh-plugin-soul",
+      "url": "https://github.com/CC19990113/dsh-plugin-soul",
+      "source": "GitHub · CC19990113"
+    },
+    {
+      "id": "dsh-memory-persona-affect",
+      "name": "dsh-memory-persona-affect",
+      "dim": "persona",
+      "priority": "首选",
+      "profile": "通用",
+      "stars": null,
+      "token": "低-中",
+      "bundle": true,
+      "summary": "记忆 / 人格 / 心情三合一 bundle，自带独立市场索引源，适合想一套装齐基础灵魂骨架、少折腾冲突的用户。",
+      "tags": [
+        "三合一",
+        "心情状态",
+        "自带索引"
+      ],
+      "install": "dsh plugin --profile {p} add dsh-memory-persona-affect",
+      "url": "https://github.com/LINYT1416/dsh-memory-persona-affect",
+      "source": "Discussions #13873"
+    },
+    {
+      "id": "dsh-fish-river",
+      "name": "dsh-fish-river",
+      "dim": "persona",
+      "priority": "推荐",
+      "profile": "通用",
+      "stars": 8,
+      "token": "中",
+      "bundle": true,
+      "summary": "「养一条会自己长大的鱼」：没有写死的人格设定，人格只能从事件流里自然生长；自带三层记忆与 QQ / B站私信 / 抖音三大真实通道。",
+      "tags": [
+        "涌现人格",
+        "三层记忆",
+        "多平台"
+      ],
+      "install": "dsh plugin --profile {p} add github:bychance6600/dsh-fish-river",
+      "url": "https://github.com/bychance6600/dsh-fish-river",
+      "source": "awesome-dsh-plugin/memory"
+    },
+    {
+      "id": "dsh-agent-soul",
+      "name": "dsh-agent-soul",
+      "dim": "persona",
+      "priority": "推荐",
+      "profile": "通用",
+      "stars": 3,
+      "token": "低-中",
+      "bundle": true,
+      "summary": "给 Agent 一套会遗忘的记忆、会变化的人格、会起伏的心情，以及一件心里持续惦记的事，主打拟人陪伴感。",
+      "tags": [
+        "会忘事",
+        "情绪起伏",
+        "心里惦记"
+      ],
+      "install": "dsh plugin --profile {p} add github:danshuyue/dsh-agent-soul",
+      "url": "https://github.com/danshuyue/dsh-agent-soul",
+      "source": "awesome-dsh-plugin/memory"
+    },
+    {
+      "id": "dsh-continual-evolve",
+      "name": "dsh-continual-evolve",
+      "dim": "persona",
+      "priority": "推荐",
+      "profile": "通用",
+      "stars": 10,
+      "token": "低",
+      "bundle": true,
+      "summary": "对持久化提示笔记、记忆、技能和子 Agent 规范进行版本化、可审计的持续演化，避免人格越跑越偏。",
+      "tags": [
+        "可审计",
+        "版本演化",
+        "低耗"
+      ],
+      "install": "dsh plugin --profile {p} add github:ZK-Andy/dsh-continual-evolve",
+      "url": "https://github.com/ZK-Andy/dsh-continual-evolve",
+      "source": "dshplugin-app"
+    },
+    {
+      "id": "dsh-persona-memory",
+      "name": "dsh-persona-memory",
+      "dim": "persona",
+      "priority": "可选",
+      "profile": "通用",
+      "stars": 6,
+      "token": "低",
+      "bundle": true,
+      "summary": "专注人格偏好与长期记忆绑定的轻量社区插件。",
+      "tags": [
+        "人格绑定",
+        "轻量"
+      ],
+      "install": "dsh plugin --profile {p} add github:Quophic/dsh-persona-memory",
+      "url": "https://github.com/Quophic/dsh-persona-memory",
+      "source": "awesome-dsh-plugin/memory"
+    },
+    {
+      "id": "dsh-solo-thinking",
+      "name": "dsh-solo-thinking",
+      "dim": "persona",
+      "priority": "可选",
+      "profile": "通用",
+      "stars": 12,
+      "token": "中",
+      "bundle": true,
+      "summary": "增强独立思考与反思链路，与 dsh-continual-evolve 在部分反思触发逻辑上存在重叠，建议按需择一。",
+      "tags": [
+        "独立反思",
+        "可能重叠"
+      ],
+      "install": "dsh plugin --profile {p} add github:fredalxin/dsh-solo-thinking",
+      "url": "https://github.com/fredalxin/dsh-solo-thinking",
+      "source": "GitHub · fredalxin"
+    },
+    {
+      "id": "dsh-buddy",
+      "name": "dsh-buddy",
+      "dim": "persona",
+      "priority": "可选",
+      "profile": "通用",
+      "stars": null,
+      "token": "低",
+      "bundle": true,
+      "summary": "模块化 Buddy 伙伴套件：把 SOUL.md / AGENTS.md 人格、模型与 Telegram 通道拆成清晰行，便于自行组合。",
+      "tags": [
+        "SOUL.md",
+        "模块化",
+        "Telegram"
+      ],
+      "install": "dsh plugin --profile {p} add github:pd90506/dsh-buddy",
+      "url": "https://github.com/pd90506/dsh-buddy",
+      "source": "GitHub · pd90506"
+    },
+    {
+      "id": "dsh-enhancement-suite",
+      "name": "dsh-enhancement-suite",
+      "dim": "persona",
+      "priority": "进阶",
+      "profile": "通用",
+      "stars": null,
+      "token": "中",
+      "bundle": true,
+      "summary": "集成视觉、灵魂/人格、长期记忆与插件市场的全家桶方案；适合新装开箱，已有独立记忆/人格插件的用户需防功能重叠。",
+      "tags": [
+        "全家桶",
+        "视觉+记忆",
+        "注意重叠"
+      ],
+      "install": "dsh plugin --profile {p} add github:Scorp1o117/dsh-enhancement-suite",
+      "url": "https://github.com/Scorp1o117/dsh-enhancement-suite",
+      "source": "GitHub · Scorp1o117"
+    },
+    {
+      "id": "dsh-novel-kit",
+      "name": "dsh-novel-kit",
+      "dim": "persona",
+      "priority": "可选",
+      "profile": "通用",
+      "stars": 2,
+      "token": "按需",
+      "bundle": true,
+      "summary": "长篇与同人写作工作台：剧情决策、世界契约、长篇记忆、文风四段装配，默认关闭不占工具列表，对世界观一致性极有用。",
+      "tags": [
+        "世界观契约",
+        "文风保持",
+        "默认休眠"
+      ],
+      "install": "dsh plugin --profile {p} add github:DrizzleGig/dsh-novel-kit",
+      "url": "https://github.com/DrizzleGig/dsh-novel-kit",
+      "source": "awesome-dsh-plugin/memory"
+    },
+    {
+      "id": "dsh-prompt-enhancer",
+      "name": "dsh-prompt-enhancer",
+      "dim": "persona",
+      "priority": "可选",
+      "profile": "Web",
+      "stars": 11,
+      "token": "低",
+      "bundle": true,
+      "summary": "使用独立 LLM 调用优化输入框草稿提示词，并支持一键撤销替换，帮助把口语需求改写成更清晰的人格/任务指令。",
+      "tags": [
+        "草稿润色",
+        "可撤销"
+      ],
+      "install": "dsh plugin --profile {p} add github:Fishsb/dsh-prompt-enhancer",
+      "url": "https://github.com/Fishsb/dsh-prompt-enhancer",
+      "source": "dshplugin-app"
+    },
+    {
+      "id": "dsh-skill-curator",
+      "name": "@hyls9527/dsh-skill-curator",
+      "dim": "persona",
+      "priority": "推荐",
+      "profile": "Web",
+      "stars": null,
+      "token": "低",
+      "bundle": true,
+      "summary": "跟踪技能使用情况并持续整理技能生命周期，与 @hyls9527/dsh-memory 和 dsh-skill-create 配合组成完整自我改进回路。",
+      "tags": [
+        "技能养护",
+        "自改进"
+      ],
+      "install": "dsh plugin --profile {p} add @hyls9527/dsh-skill-curator",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/525",
+      "source": "Discussions #525"
+    },
+    {
+      "id": "dsh-skill-create",
+      "name": "@hyls9527/dsh-skill-create",
+      "dim": "persona",
+      "priority": "可选",
+      "profile": "Web",
+      "stars": null,
+      "token": "低",
+      "bundle": true,
+      "summary": "让大肥鱼把反复执行过的流程沉淀为新的可复用技能文件，与 dsh-skill-curator 同源配套。",
+      "tags": [
+        "技能生成",
+        "配合curator"
+      ],
+      "install": "dsh plugin --profile {p} add @hyls9527/dsh-skill-create",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/525",
+      "source": "Discussions #525"
+    },
+    {
+      "id": "dsh-skillport",
+      "name": "dsh-skillport",
+      "dim": "persona",
+      "priority": "可选",
+      "profile": "通用",
+      "stars": 7,
+      "token": "极低",
+      "bundle": true,
+      "summary": "将 Claude / Codex / Cursor / Gemini 路径下的 SKILL.md 技能库迁移至 DSH，按需渐进式披露正文，节省系统提示 Token。",
+      "tags": [
+        "技能迁移",
+        "渐进披露"
+      ],
+      "install": "dsh plugin --profile {p} add github:kejixiaoliang/awesome-dsh-plugins",
+      "url": "https://github.com/kejixiaoliang/awesome-dsh-plugins",
+      "source": "awesome-dsh-plugins"
+    },
+    {
+      "id": "dsh-context",
+      "name": "dsh-context",
+      "dim": "guard",
+      "priority": "首选",
+      "profile": "通用",
+      "stars": 5781,
+      "token": "极低",
+      "bundle": true,
+      "summary": "DSH 官方推荐的上下文洞察面板：透视上下文组成与窗口占用、每次请求历史、压缩/注入事件、7 天 Token 统计以及多 Agent 协作视图。",
+      "tags": [
+        "官方推荐",
+        "上下文透视",
+        "多Agent"
+      ],
+      "install": "dsh plugin --profile {p} add dsh-context",
+      "url": "https://github.com/bowenliang123/dsh-context",
+      "source": "GitHub · bowenliang123"
+    },
+    {
+      "id": "dsh-plugin-guard",
+      "name": "dsh-plugin-guard",
+      "dim": "guard",
+      "priority": "首选",
+      "profile": "Web",
+      "stars": null,
+      "token": "零",
+      "bundle": true,
+      "summary": "插件安装安全网（备份保险丝标杆）：自动快照 5 个核心配置文件、守护启动与白屏/黑屏渲染检测、失败自动回滚并生成故障隔离报告。",
+      "tags": [
+        "自动快照",
+        "守护启动",
+        "故障隔离"
+      ],
+      "install": "dsh plugin --profile {p} add github:lxzy-7/dsh-plugin-guard",
+      "url": "https://github.com/lxzy-7/dsh-plugin-guard",
+      "source": "GitHub · lxzy-7"
+    },
+    {
+      "id": "dsh-bill",
+      "name": "dsh-bill",
+      "dim": "guard",
+      "priority": "首选",
+      "profile": "通用",
+      "stars": null,
+      "token": "极低",
+      "bundle": true,
+      "summary": "精细化按时刻/按前缀缓存位置计费插件：每轮显示账单、旭日图拆解钱花在哪个工具或提示段、日/月预算 80% 预警、166 种货币实时汇率，不落盘任何提示原文。",
+      "tags": [
+        "缓存精准计费",
+        "预算预警",
+        "隐私安全"
+      ],
+      "install": "dsh plugin --profile {p} add github:Jannchie/dsh-bill",
+      "url": "https://github.com/Jannchie/dsh-bill",
+      "source": "GitHub · Jannchie"
+    },
+    {
+      "id": "dsh-usage-plugin",
+      "name": "dsh-usage-plugin",
+      "dim": "guard",
+      "priority": "推荐",
+      "profile": "Web",
+      "stars": 21,
+      "token": "极低",
+      "bundle": true,
+      "summary": "记录每次模型调用的 Token 消耗、缓存命中与峰谷计费，提供余额查询、日历热力图以及 CSV / JSON / PNG 导出。",
+      "tags": [
+        "峰谷计费",
+        "热力图",
+        "多格式导出"
+      ],
+      "install": "dsh plugin --profile {p} add github:feiyang-dev/dsh-usage-plugin",
+      "url": "https://github.com/feiyang-dev/dsh-usage-plugin",
+      "source": "GitHub · feiyang-dev"
+    },
+    {
+      "id": "dsh-vault",
+      "name": "dsh-vault",
+      "dim": "guard",
+      "priority": "首选",
+      "profile": "通用",
+      "stars": null,
+      "token": "零",
+      "bundle": true,
+      "summary": "静态加密凭证保险库：安全保管 API Key、SSH、TOTP 与 OAuth 令牌，支持一次性恢复码、定时加密备份与合并/覆盖还原，杜绝明文泄漏进对话上下文。",
+      "tags": [
+        "加密凭证",
+        "定时备份",
+        "防明文泄露"
+      ],
+      "install": "dsh plugin --profile {p} add dsh-vault",
+      "url": "https://github.com/Ox0400/dsh-vault",
+      "source": "GitHub · Ox0400"
+    },
+    {
+      "id": "dsh-billing-zoytown",
+      "name": "@zoytown/dsh-billing",
+      "dim": "guard",
+      "priority": "推荐",
+      "profile": "Web",
+      "stars": null,
+      "token": "零",
+      "bundle": true,
+      "summary": "零上下文开销的 DeepSeek 官方余额显示插件：侧边栏胶囊、设置页与 /balance 命令读取 GET /user/balance，不注册任何模型工具。",
+      "tags": [
+        "官方余额",
+        "零Token开销",
+        "侧边栏胶囊"
+      ],
+      "install": "dsh plugin --profile {p} add @zoytown/dsh-billing",
+      "url": "https://github.com/zoyluoblue/deepseek-harness-billing",
+      "source": "GitHub · zoyluoblue"
+    },
+    {
+      "id": "dsh-compaction",
+      "name": "dsh-compaction",
+      "dim": "guard",
+      "priority": "推荐",
+      "profile": "通用",
+      "stars": null,
+      "token": "省Token",
+      "bundle": true,
+      "summary": "语义+物理确定性压缩插件（AgentFrame 家族）：保留代码/路径/命令/决策，丢弃寒暄废话，替代有损且额外烧钱的官方 LLM 摘要压缩。",
+      "tags": [
+        "确定性压缩",
+        "保留决策",
+        "省Token"
+      ],
+      "install": "dsh plugin --profile {p} add github:ljsysfurryACE/dsh-compaction",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/866",
+      "source": "Discussions #866"
+    },
+    {
+      "id": "dsh-think-loop-guard",
+      "name": "dsh-think-loop-guard",
+      "dim": "guard",
+      "priority": "推荐",
+      "profile": "桌面端",
+      "stars": null,
+      "token": "零",
+      "bundle": true,
+      "summary": "推理死循环熔断器：实时监听 reasoning 流，遇到“好。好。好。”等短周期复读立刻中止并带有限预算重试，不写磁盘不联网。",
+      "tags": [
+        "防复读",
+        "零联网",
+        "启发式护栏"
+      ],
+      "install": "dsh plugin --profile {p} add dsh-think-loop-guard",
+      "url": "https://github.com/abckfc4/dsh-think-loop-guard",
+      "source": "Discussions #16059"
+    },
+    {
+      "id": "dsh-plugin-save-token",
+      "name": "dsh-plugin-save-token",
+      "dim": "guard",
+      "priority": "推荐",
+      "profile": "Web",
+      "stars": null,
+      "token": "大幅降本",
+      "bundle": true,
+      "summary": "动态上下文瘦身插件，在不损失模型智能前提下压减重复 dump/expand 循环的 Token 消耗。",
+      "tags": [
+        "动态瘦身",
+        "降本"
+      ],
+      "install": "dsh plugin --profile {p} add github:vibe-any/dsh-plugin-save-token",
+      "url": "https://github.com/vibe-any/dsh-plugin-save-token",
+      "source": "GitHub · vibe-any"
+    },
+    {
+      "id": "dsh-context-manager",
+      "name": "dsh-context-manager",
+      "dim": "guard",
+      "priority": "进阶",
+      "profile": "通用",
+      "stars": null,
+      "token": "低",
+      "bundle": true,
+      "summary": "提供可逆的会话上下文裁剪能力（2.0.0），误裁后可恢复原始上下文片段。",
+      "tags": [
+        "可逆裁剪",
+        "防误删"
+      ],
+      "install": "dsh plugin --profile {p} add @xian-yu-zhao/dsh-context-manager",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/16598",
+      "source": "Discussions #16598"
+    },
+    {
+      "id": "dsh-token-ledger",
+      "name": "TokenLedger",
+      "dim": "guard",
+      "priority": "可选",
+      "profile": "Web",
+      "stars": 20,
+      "token": "极低",
+      "bundle": true,
+      "summary": "面向多中转站用户的用量与成本归因面板，提供余额、成本、导出与诊断视图。",
+      "tags": [
+        "中转归因",
+        "成本导出"
+      ],
+      "install": "dsh plugin --profile {p} add github:zh667/TokenLedger",
+      "url": "https://github.com/zh667/TokenLedger",
+      "source": "dshplugin-app"
+    },
+    {
+      "id": "dsh-security-scan",
+      "name": "dsh-security-scan",
+      "dim": "guard",
+      "priority": "推荐",
+      "profile": "通用",
+      "stars": null,
+      "token": "零",
+      "bundle": true,
+      "summary": "零依赖安全扫描工具，自动排查 API Key、Token、私钥等敏感信息与危险模式，开源上传 GitHub 前非常实用。",
+      "tags": [
+        "敏感排查",
+        "零依赖",
+        "开源必配"
+      ],
+      "install": "dsh plugin --profile {p} add dsh-security-scan",
+      "url": "https://github.com/kejixiaoliang/awesome-dsh-plugins",
+      "source": "awesome-dsh-plugins"
+    },
+    {
+      "id": "dsh-nuke-plugin",
+      "name": "dsh-nuke-plugin",
+      "dim": "guard",
+      "priority": "进阶",
+      "profile": "通用",
+      "stars": 2,
+      "token": "零",
+      "bundle": true,
+      "summary": "事务型插件卸载引擎：执行 validate/preview/execute/undo + Saga 回滚与 WAL 崩溃恢复，卸载走回收站不直接永久删。",
+      "tags": [
+        "事务卸载",
+        "Saga回滚",
+        "回收站"
+      ],
+      "install": "dsh plugin --profile {p} add github:kejixiaoliang/awesome-dsh-plugins",
+      "url": "https://github.com/kejixiaoliang/awesome-dsh-plugins",
+      "source": "awesome-dsh-plugins"
+    },
+    {
+      "id": "dsh-flash-presets",
+      "name": "dsh-flash-presets",
+      "dim": "guard",
+      "priority": "可选",
+      "profile": "通用",
+      "stars": null,
+      "token": "省Token",
+      "bundle": true,
+      "summary": "轻量模型路由预设集合，便于把简单闲聊或背景整理分流至更便宜的 Flash 模型。",
+      "tags": [
+        "模型分流",
+        "省钱预设"
+      ],
+      "install": "dsh plugin --profile {p} add github:LarryE135/dsh-flash-presets",
+      "url": "https://github.com/LarryE135/dsh-flash-presets",
+      "source": "GitHub · LarryE135"
+    },
+    {
+      "id": "dsh-cost-starbobis",
+      "name": "dsh-cost",
+      "dim": "guard",
+      "priority": "可选",
+      "profile": "通用",
+      "stars": null,
+      "token": "零",
+      "bundle": true,
+      "summary": "按模型与 DeepSeek 峰谷价进行本地成本计量，适合与 dsh-bill 或 dsh-usage-plugin 择一。",
+      "tags": [
+        "峰谷计量",
+        "可能重叠"
+      ],
+      "install": "dsh plugin --profile {p} add github:StarBobis/dsh-cost",
+      "url": "https://github.com/StarBobis/dsh-cost",
+      "source": "GitHub · StarBobis"
+    },
+    {
+      "id": "dsh-plugin-cost-tracker",
+      "name": "dsh-plugin-cost-tracker",
+      "dim": "guard",
+      "priority": "可选",
+      "profile": "通用",
+      "stars": null,
+      "token": "低",
+      "bundle": true,
+      "summary": "按会话追踪成本并向系统提示词注入花费意识，覆盖 DeepSeek V4 / R1 / GPT / Claude / Gemini 等多模型。",
+      "tags": [
+        "花费意识",
+        "多模型单价"
+      ],
+      "install": "dsh plugin --profile {p} add github:YYTbit/dsh-plugin-cost-tracker",
+      "url": "https://github.com/YYTbit/dsh-plugin-cost-tracker",
+      "source": "GitHub · YYTbit"
+    },
+    {
+      "id": "dsh-opencode-go-usage",
+      "name": "dsh-opencode-go-usage",
+      "dim": "guard",
+      "priority": "可选",
+      "profile": "Web",
+      "stars": 10,
+      "token": "零",
+      "bundle": true,
+      "summary": "OpenCode Go 渠道的悬浮用量、费用、配额与会话分析仪表盘。",
+      "tags": [
+        "配额监控",
+        "悬浮盘"
+      ],
+      "install": "dsh plugin --profile {p} add github:kejixiaoliang/awesome-dsh-plugins",
+      "url": "https://github.com/dshplugin-app/deepseek-harness-plugins",
+      "source": "dshplugin-app"
+    },
+    {
+      "id": "dsh-agent-frugality",
+      "name": "dsh-agent-frugality",
+      "dim": "guard",
+      "priority": "可选",
+      "profile": "桌面端",
+      "stars": null,
+      "token": "零",
+      "bundle": true,
+      "summary": "每轮持久化操作预算护栏（不计只读搜索，仅计写入/执行/外发），分三档升级：静默 → 提醒 → 停止并弹出确认。",
+      "tags": [
+        "操作预算",
+        "三档拦截"
+      ],
+      "install": "dsh plugin --profile {p} add dsh-agent-frugality",
+      "url": "https://github.com/gongyijie85/dsh-agent-frugality",
+      "source": "Discussions #1045"
+    },
+    {
+      "id": "dsh-port-guard",
+      "name": "dsh-port-guard",
+      "dim": "guard",
+      "priority": "可选",
+      "profile": "通用",
+      "stars": null,
+      "token": "零",
+      "bundle": true,
+      "summary": "本地端口冲突自动处理（复用、自动切换或精准释放），降低多插件并行启停时的报错概率。",
+      "tags": [
+        "端口冲突",
+        "排障"
+      ],
+      "install": "dsh plugin --profile {p} add dsh-port-guard",
+      "url": "https://github.com/kejixiaoliang/awesome-dsh-plugins",
+      "source": "awesome-dsh-plugins"
+    },
+    {
+      "id": "dsh-plugin-update",
+      "name": "dsh-plugin-update",
+      "dim": "guard",
+      "priority": "弃用",
+      "profile": "通用",
+      "stars": null,
+      "token": "—",
+      "bundle": true,
+      "summary": "【已弃用】DSH 官方现已内置插件更新检测能力，不再需要单独安装此插件。",
+      "tags": [
+        "官方已替代",
+        "勿新装"
+      ],
+      "install": "无需安装（请使用 DSH 内置更新检测）",
+      "url": "https://github.com/YiZhiQvQ/dsh-plugin-update",
+      "source": "GitHub · YiZhiQvQ"
+    },
+    {
+      "id": "dsh-safe-delete",
+      "name": "dsh-safe-delete",
+      "dim": "guard",
+      "priority": "弃用",
+      "profile": "通用",
+      "stars": 1,
+      "token": "—",
+      "bundle": true,
+      "summary": "【已归档】将删除操作改为移入回收站。仓库已归档仅供参考，新装请优先用 dsh-nuke-plugin 或内置备份机制。",
+      "tags": [
+        "已归档",
+        "仅供参考"
+      ],
+      "install": "已归档（不推荐新装）",
+      "url": "https://github.com/kejixiaoliang/awesome-dsh-plugins",
+      "source": "awesome-dsh-plugins"
+    },
+    {
+      "id": "dsh-bili-whale",
+      "name": "dsh-bili-whale",
+      "dim": "autonomy",
+      "priority": "首选",
+      "profile": "通用",
+      "stars": 1200,
+      "token": "高（需配账本）",
+      "bundle": true,
+      "summary": "明星级自主陪伴插件：让大肥鱼在后台独立冲浪、沉淀记忆、写日记、起伏心情并保留来源引用。后台耗 Token 较高，强烈建议配合 dsh-context 与 dsh-bill 使用。",
+      "tags": [
+        "后台冲浪",
+        "日记心情",
+        "高耗需护栏"
+      ],
+      "install": "dsh plugin --profile {p} add github:Alterssss/dsh-bili-whale",
+      "url": "https://github.com/Alterssss/dsh-bili-whale",
+      "source": "GitHub · Alterssss"
+    },
+    {
+      "id": "dsh-proactive",
+      "name": "dsh-proactive",
+      "dim": "autonomy",
+      "priority": "首选",
+      "profile": "Web",
+      "stars": null,
+      "token": "低",
+      "bundle": true,
+      "summary": "宿主级主动唤醒闹钟（once / every / cron / 文件表），带随机抖动、免打扰时段、每日预算与墓碑折叠（无事可报时静默退出零弹窗），支持复用 IM 路由。",
+      "tags": [
+        "免打扰",
+        "静默墓碑",
+        "SSE面板"
+      ],
+      "install": "dsh plugin --profile {p} add dsh-proactive",
+      "url": "https://github.com/john-walks-slow/dsh-proactive",
+      "source": "GitHub · john-walks-slow"
+    },
+    {
+      "id": "dsh-plugin-heartbeat",
+      "name": "dsh-plugin-heartbeat",
+      "dim": "autonomy",
+      "priority": "首选",
+      "profile": "通用",
+      "stars": null,
+      "token": "极低（无信号不调LLM）",
+      "bundle": true,
+      "summary": "自律神经级心跳插件：静默读取会话信号并经过冷却/预算/免打扰门控，有事才说话，无新信号只记体征不耗 LLM，设置页可直观排查“为什么没说话”。",
+      "tags": [
+        "门控节律",
+        "零废话",
+        "中英双语"
+      ],
+      "install": "dsh plugin --profile {p} add github:LittleBlackTong/dsh-plugin-heartbeat",
+      "url": "https://github.com/LittleBlackTong/dsh-plugin-heartbeat",
+      "source": "GitHub · LittleBlackTong"
+    },
+    {
+      "id": "dsh-aura-scheduler",
+      "name": "dsh-aura-scheduler",
+      "dim": "autonomy",
+      "priority": "推荐",
+      "profile": "通用",
+      "stars": null,
+      "token": "低",
+      "bundle": true,
+      "summary": "系统驱动型自适应心跳（AgentFrame 家族）：用价值函数衡量紧迫度/相关性/打扰度，内置安静时段与防骚扰冷却。",
+      "tags": [
+        "自适应心跳",
+        "防骚扰",
+        "AgentFrame"
+      ],
+      "install": "dsh plugin --profile {p} add github:ljsysfurryACE/dsh-aura-scheduler",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/866",
+      "source": "Discussions #866"
+    },
+    {
+      "id": "dsh-scheduled",
+      "name": "dsh-scheduled",
+      "dim": "autonomy",
+      "priority": "推荐",
+      "profile": "Web",
+      "stars": null,
+      "token": "低",
+      "bundle": true,
+      "summary": "跨项目持久化心跳与 Cron 自动化，支持 RFC 5545 与 IANA 时区夏令时；Heartbeat 续接原会话，Cron 启动全新隔离工作树会话。",
+      "tags": [
+        "RFC 5545",
+        "隔离工作树",
+        "原子JSON"
+      ],
+      "install": "dsh plugin --profile {p} add github:ylxmf2005/dsh-scheduled",
+      "url": "https://github.com/ylxmf2005/dsh-scheduled",
+      "source": "GitHub · ylxmf2005"
+    },
+    {
+      "id": "dsh-cron-goodandready",
+      "name": "@goodandready/dsh-cron",
+      "dim": "autonomy",
+      "priority": "进阶",
+      "profile": "Web",
+      "stars": null,
+      "token": "可控",
+      "bundle": true,
+      "summary": "无人值守后台任务与并发蜂群编排器：支持 Shell / Python / Node / HTTP / SSH / Docker 等零 Token 运行时，以及失联心跳告警与 Bearer REST API。",
+      "tags": [
+        "蜂群并发",
+        "零Token脚本",
+        "失联告警"
+      ],
+      "install": "dsh plugin --profile {p} add @goodandready/dsh-cron",
+      "url": "https://github.com/GooDAnDReaDY/dsh-cron",
+      "source": "GitHub · GooDAnDReaDY"
+    },
+    {
+      "id": "dsh-automations-syncended",
+      "name": "@syncended/dsh-automations",
+      "dim": "autonomy",
+      "priority": "可选",
+      "profile": "Web",
+      "stars": null,
+      "token": "可控",
+      "bundle": true,
+      "summary": "部署级持久 Cron 作业，按城市/时区选择器触发，每次独立创建工作区会话，重启后孤立任务标为中断避免静默重复副作用。",
+      "tags": [
+        "防重复执行",
+        "时区选择"
+      ],
+      "install": "dsh plugin --profile {p} add @syncended/dsh-automations",
+      "url": "https://github.com/syncended/deepseek-harness-automations",
+      "source": "GitHub · syncended"
+    },
+    {
+      "id": "dsh-cron-cofy",
+      "name": "@cofy-x/dsh-cron",
+      "dim": "autonomy",
+      "priority": "可选",
+      "profile": "Web",
+      "stars": null,
+      "token": "可控",
+      "bundle": true,
+      "summary": "面向 DSH Automation 的幂等日历触发适配器（需先装 dsh-automation@next），支持单调度锁与历史核对。",
+      "tags": [
+        "幂等触发",
+        "需前置依赖"
+      ],
+      "install": "dsh plugin --profile {p} add @cofy-x/dsh-cron",
+      "url": "https://github.com/cofy-x/dsh-cron",
+      "source": "GitHub · cofy-x"
+    },
+    {
+      "id": "dsh-plugin-scheduled-items",
+      "name": "dsh-plugin-scheduled-items",
+      "dim": "autonomy",
+      "priority": "可选",
+      "profile": "Web",
+      "stars": null,
+      "token": "可控",
+      "bundle": true,
+      "summary": "带全屏可视化管理页面的 Cron 定时事项插件，可绑定工作区并支持一键立即试跑。",
+      "tags": [
+        "全屏管理",
+        "一键试跑"
+      ],
+      "install": "dsh plugin --profile {p} add github:weibaohui/dsh-plugin-scheduled-items",
+      "url": "https://github.com/weibaohui/dsh-plugin-scheduled-items",
+      "source": "GitHub · weibaohui"
+    },
+    {
+      "id": "dsh-fishball",
+      "name": "dsh-fishball#core",
+      "dim": "autonomy",
+      "priority": "进阶",
+      "profile": "通用",
+      "stars": null,
+      "token": "中",
+      "bundle": true,
+      "summary": "专职统筹会话「鱼丸管家」：监听你连接的所有 DSH 实例，集中处理审批、提问、计划审阅并维护任务看板与人格。",
+      "tags": [
+        "统筹管家",
+        "任务看板",
+        "跨实例"
+      ],
+      "install": "dsh plugin --profile {p} add github:Arrosam/dsh-fishball#core",
+      "url": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin",
+      "source": "awesome-dsh-plugin"
+    },
+    {
+      "id": "dsh-agent-teams",
+      "name": "dsh-agent-teams",
+      "dim": "autonomy",
+      "priority": "进阶",
+      "profile": "Web",
+      "stars": 413,
+      "token": "中-高",
+      "bundle": true,
+      "summary": "由队长统筹的多 Agent 协作团队：依赖感知任务拆分、持久化消息通信与实时 Web 活动面板。",
+      "tags": [
+        "多Agent团队",
+        "依赖任务",
+        "实时面板"
+      ],
+      "install": "dsh plugin --profile {p} add github:NanmiCoder/dsh-agent-teams",
+      "url": "https://github.com/NanmiCoder/dsh-agent-teams",
+      "source": "dshplugin-app"
+    },
+    {
+      "id": "dsh-focusdeck",
+      "name": "dsh-focusdeck",
+      "dim": "autonomy",
+      "priority": "推荐",
+      "profile": "通用",
+      "stars": null,
+      "token": "可控",
+      "bundle": true,
+      "summary": "面向人类注意力的多会话专注驾驶台：支持批量连派排队、只读校验与 14 渠道远程 /ok 审批提醒。",
+      "tags": [
+        "专注驾驶台",
+        "14渠道提醒",
+        "远程审批"
+      ],
+      "install": "查看 Discussions #16645 安装说明",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/16645",
+      "source": "Discussions #16645"
+    },
+    {
+      "id": "dsh-openbiliclaw",
+      "name": "dsh-openbiliclaw",
+      "dim": "autonomy",
+      "priority": "可选",
+      "profile": "Web",
+      "stars": 34,
+      "token": "低",
+      "bundle": true,
+      "summary": "将 OpenBiliClaw 推荐流、收藏内容、画像与对话工具嵌入 DSH Web UI。",
+      "tags": [
+        "B站推荐流",
+        "内容画像"
+      ],
+      "install": "dsh plugin --profile {p} add github:whiteguo233/dsh-openbiliclaw",
+      "url": "https://github.com/whiteguo233/dsh-openbiliclaw",
+      "source": "dshplugin-app"
+    },
+    {
+      "id": "modlens",
+      "name": "ModLens",
+      "dim": "senses",
+      "priority": "首选",
+      "profile": "通用",
+      "stars": 2369,
+      "token": "低",
+      "bundle": true,
+      "summary": "高人气视觉桥接插件：把粘贴的图片转为结构化 OCR、版面布局与语义证据，让纯文本模型也能精准“看图”。",
+      "tags": [
+        "OCR+布局",
+        "纯文本看图",
+        "高星"
+      ],
+      "install": "dsh plugin --profile {p} add github:liustack/modlens",
+      "url": "https://github.com/liustack/modlens",
+      "source": "GitHub · liustack"
+    },
+    {
+      "id": "dsh-vision-toolkit",
+      "name": "DSH Vision Toolkit",
+      "dim": "senses",
+      "priority": "首选",
+      "profile": "通用",
+      "stars": 528,
+      "token": "低",
+      "bundle": true,
+      "summary": "综合视觉工具包：支持图像问答、OCR、视觉定位、UI 还原与像素级对比。",
+      "tags": [
+        "图像问答",
+        "视觉定位",
+        "像素对比"
+      ],
+      "install": "dsh plugin --profile {p} add github:Anionex/dsh-vision-toolkit",
+      "url": "https://github.com/Anionex/dsh-vision-toolkit",
+      "source": "dshplugin-app"
+    },
+    {
+      "id": "dsh-vision-oil",
+      "name": "oil-oil/dsh-vision",
+      "dim": "senses",
+      "priority": "推荐",
+      "profile": "Web",
+      "stars": null,
+      "token": "按需",
+      "bundle": true,
+      "summary": "近原生图像理解插件：有视觉模型直传原图，无云端密钥自动回退至 macOS Vision OCR 或本地 Tesseract。",
+      "tags": [
+        "原图直传",
+        "本地OCR回退"
+      ],
+      "install": "dsh plugin --profile {p} add github:oil-oil/dsh-vision",
+      "url": "https://github.com/oil-oil/dsh-vision",
+      "source": "GitHub · oil-oil"
+    },
+    {
+      "id": "dsh-vision-primitives",
+      "name": "dsh-vision-primitives",
+      "dim": "senses",
+      "priority": "进阶",
+      "profile": "桌面端",
+      "stars": null,
+      "token": "低",
+      "bundle": true,
+      "summary": "零外部 MCP 的交互式视觉推理插件：通过 Set-of-Mark 编号网格将模糊看图变成精确像素坐标缩放校验（Windows PowerShell 截屏）。",
+      "tags": [
+        "像素网格",
+        "零MCP",
+        "Windows"
+      ],
+      "install": "dsh plugin --profile {p} add github:zouyuanqing/dsh-vision-primitives",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/1322",
+      "source": "Discussions #1322"
+    },
+    {
+      "id": "dsh-screenshot-capture",
+      "name": "dsh-screenshot-capture",
+      "dim": "senses",
+      "priority": "可选",
+      "profile": "桌面端",
+      "stars": null,
+      "token": "低",
+      "bundle": true,
+      "summary": "「指哪拍哪」Windows 截图入库：剪贴板监听弹出鼠标旁悬浮窗，1–5 秒 OCR 写入 Obsidian 按天合并笔记。",
+      "tags": [
+        "剪贴板监听",
+        "Obsidian",
+        "Windows"
+      ],
+      "install": "dsh plugin --profile {p} add github:wangzhanchao883/dsh-screenshot-capture",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/5986",
+      "source": "Discussions #5986"
+    },
+    {
+      "id": "dsh-ocr-haifei",
+      "name": "dsh-ocr",
+      "dim": "senses",
+      "priority": "可选",
+      "profile": "桌面端",
+      "stars": null,
+      "token": "零云端",
+      "bundle": true,
+      "summary": "macOS 本地 OCR 与图像理解插件（依赖 Vision OCR + Ollama），数据全程不出本机。",
+      "tags": [
+        "macOS",
+        "Ollama本地",
+        "隐私"
+      ],
+      "install": "dsh plugin --profile {p} add github:haifeiWu/dsh-ocr",
+      "url": "https://github.com/haifeiWu/dsh-ocr",
+      "source": "GitHub · haifeiWu"
+    },
+    {
+      "id": "dsh-plugin-tts",
+      "name": "dsh-plugin-tts",
+      "dim": "senses",
+      "priority": "首选",
+      "profile": "通用",
+      "stars": null,
+      "token": "低",
+      "bundle": true,
+      "summary": "全能语音合成插件（7 大后端）：Edge 免费、Google Cloud、RVC、Index-TTS2、Breeze TTS 2、CosyVoice、GPT-SoVITS，重复注册自动回滚。",
+      "tags": [
+        "7大TTS",
+        "Edge免费",
+        "克隆音色"
+      ],
+      "install": "dsh plugin --profile {p} add @memef1f1y/dsh-plugin-tts",
+      "url": "https://github.com/1624318455/dsh-plugin-tts",
+      "source": "GitHub · 1624318455"
+    },
+    {
+      "id": "dsh-voice-input",
+      "name": "dsh-voice",
+      "dim": "senses",
+      "priority": "推荐",
+      "profile": "Web",
+      "stars": null,
+      "token": "零",
+      "bundle": true,
+      "summary": "纯语音输入法插件（Ctrl+Space），不修改任何人设或系统提示，有本地模型走离线识别，否则自动降级浏览器 Web Speech。",
+      "tags": [
+        "纯输入",
+        "不碰人设",
+        "离线降级"
+      ],
+      "install": "dsh plugin --profile {p} add github:3274375092/dsh-voice",
+      "url": "https://github.com/3274375092/dsh-voice",
+      "source": "GitHub · 3274375092"
+    },
+    {
+      "id": "dsh-plugin-voice-loop",
+      "name": "dsh-plugin-voice-loop",
+      "dim": "senses",
+      "priority": "推荐",
+      "profile": "Web",
+      "stars": null,
+      "token": "低",
+      "bundle": true,
+      "summary": "全屏免手操作实时语音对话环：支持随时开口真打断（服务端 cancel）、环境底噪自适应 VAD 与 Chat/Task 双模式切换。",
+      "tags": [
+        "全屏语音",
+        "真打断",
+        "自适应VAD"
+      ],
+      "install": "查看 Discussions #7313 安装说明",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/7313",
+      "source": "Discussions #7313"
+    },
+    {
+      "id": "dsh-dafeiyu-voice-chat",
+      "name": "dsh-dafeiyu-voice-chat",
+      "dim": "senses",
+      "priority": "推荐",
+      "profile": "通用",
+      "stars": null,
+      "token": "中",
+      "bundle": true,
+      "summary": "大肥鱼专属语音聊天方案：集成 ASR + TTS（stella / tide 音色）与 deepseek-flash 视觉理解。",
+      "tags": [
+        "ASR+TTS",
+        "大肥鱼定制"
+      ],
+      "install": "dsh plugin --profile {p} add github:dennisyang1986/dsh-dafeiyu-voice-chat",
+      "url": "https://github.com/dennisyang1986/dsh-dafeiyu-voice-chat",
+      "source": "GitHub · dennisyang1986"
+    },
+    {
+      "id": "dsh-xiaomi-tts",
+      "name": "dsh-xiaomi-tts (音色工坊)",
+      "dim": "senses",
+      "priority": "可选",
+      "profile": "通用",
+      "stars": null,
+      "token": "低",
+      "bundle": true,
+      "summary": "支持 10+ 语音引擎、实时字幕响应球与 /director 多角色配音编排的 Voice Studio 插件。",
+      "tags": [
+        "10+引擎",
+        "多角色配音"
+      ],
+      "install": "查看 Discussions #14364 安装说明",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/14364",
+      "source": "Discussions #14364"
+    },
+    {
+      "id": "dsh-plugin-wechat",
+      "name": "dsh-plugin-wechat",
+      "dim": "senses",
+      "priority": "推荐",
+      "profile": "通用",
+      "stars": 2,
+      "token": "低",
+      "bundle": true,
+      "summary": "合规 iLink 扫码微信桥接，支持微信与 DSH Web GUI 双向会话同步。",
+      "tags": [
+        "微信iLink",
+        "双向同步"
+      ],
+      "install": "dsh plugin --profile {p} add github:Ox2g/dsh-plugin-wechat",
+      "url": "https://github.com/Ox2g/dsh-plugin-wechat",
+      "source": "GitHub · Ox2g"
+    },
+    {
+      "id": "dsh-plugin-telegram",
+      "name": "dsh-plugin-telegram",
+      "dim": "senses",
+      "priority": "推荐",
+      "profile": "通用",
+      "stars": null,
+      "token": "低",
+      "bundle": true,
+      "summary": "多 Bot Telegram 接入并支持语音消息转写，推荐配合 DSH 凭证服务存放 Token。",
+      "tags": [
+        "Telegram",
+        "语音转写",
+        "多Bot"
+      ],
+      "install": "dsh plugin --profile {p} add github:lovedheart/dsh-plugin-telegram",
+      "url": "https://github.com/lovedheart/dsh-plugin-telegram",
+      "source": "GitHub · lovedheart"
+    },
+    {
+      "id": "dsh-telegram-xqicxx",
+      "name": "xqicxx/dsh-telegram",
+      "dim": "senses",
+      "priority": "首选",
+      "profile": "通用",
+      "stars": null,
+      "token": "低",
+      "bundle": true,
+      "summary": "原生级 Telegram 手机遥控体验：用按钮切换会话/模型/预设/工作区、内联审批卡片、多群隔离与 fail-closed 白名单路由，密钥不入日志。",
+      "tags": [
+        "内联审批",
+        "白名单",
+        "零泄露"
+      ],
+      "install": "dsh plugin --profile {p} add dsh-telegram",
+      "url": "https://github.com/xqicxx/dsh-telegram",
+      "source": "GitHub · xqicxx"
+    },
+    {
+      "id": "dsh-plugin-feishu",
+      "name": "dsh-plugin-feishu",
+      "dim": "senses",
+      "priority": "首选",
+      "profile": "Web",
+      "stars": null,
+      "token": "低",
+      "bundle": true,
+      "summary": "飞书/Lark 长连接通道（免公网端口）：CardKit 2.0 流式卡片、思考折叠、工具进度、审批流与扫码配对，Secret 仅留服务端。",
+      "tags": [
+        "飞书长连接",
+        "免公网",
+        "流式卡片"
+      ],
+      "install": "dsh plugin --profile {p} add dsh-plugin-feishu",
+      "url": "https://github.com/wooxi/dsh-plugin-feishu",
+      "source": "GitHub · wooxi"
+    },
+    {
+      "id": "dsh-im",
+      "name": "@xmanrui/dsh-im",
+      "dim": "senses",
+      "priority": "首选",
+      "profile": "Web",
+      "stars": null,
+      "token": "低",
+      "bundle": true,
+      "summary": "一站式 9 渠道扫码 IM 机器人接入：飞书、微信、钉钉、企微、QQ、Slack、Telegram、Discord 与 WhatsApp，支持看图与审批。",
+      "tags": [
+        "9渠道合一",
+        "扫码接入",
+        "审批"
+      ],
+      "install": "dsh plugin --profile {p} add @xmanrui/dsh-im",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/3435",
+      "source": "Discussions #3435"
+    },
+    {
+      "id": "dsh-message-gateway",
+      "name": "dsh-message-gateway",
+      "dim": "senses",
+      "priority": "推荐",
+      "profile": "Web",
+      "stars": null,
+      "token": "低",
+      "bundle": true,
+      "summary": "通用消息平台网关：支持企微 AI Bot / Telegram / Discord / QQ / 邮件，独立会话、流式回复并自动压缩上下文。",
+      "tags": [
+        "多平台网关",
+        "自动压缩"
+      ],
+      "install": "dsh plugin --profile {p} add github:a792883583/dsh-message-gateway",
+      "url": "https://github.com/white0dew/awesome-dsh-plugins/blob/main/docs/plugins/notifications-integrations.md",
+      "source": "white0dew"
+    },
+    {
+      "id": "dsh-qq-bridge",
+      "name": "dsh-qq-bridge",
+      "dim": "senses",
+      "priority": "可选",
+      "profile": "通用",
+      "stars": 2,
+      "token": "低-中",
+      "bundle": true,
+      "summary": "QQ 个人号（NapCat / OneBot11）接入 DSH，支持私聊/群聊、人格与记忆、生图与控制面板。",
+      "tags": [
+        "QQ个人号",
+        "OneBot11",
+        "生图"
+      ],
+      "install": "dsh plugin --profile {p} add github:whyguagua/dsh-qq-bridge",
+      "url": "https://github.com/billLiao/awesome-dsh-plugin/blob/main/categories/memory.md",
+      "source": "awesome-dsh-plugin/memory"
+    },
+    {
+      "id": "dsh-plugin-discord",
+      "name": "dsh-plugin-discord",
+      "dim": "senses",
+      "priority": "可选",
+      "profile": "Web",
+      "stars": null,
+      "token": "低",
+      "bundle": true,
+      "summary": "轻量 Discord 桥接，直接从 Discord 频道或私聊连接你的 DSH Web 会话。",
+      "tags": [
+        "Discord",
+        "轻量"
+      ],
+      "install": "dsh plugin --profile {p} add github:ghbhiee/dsh-plugin-discord",
+      "url": "https://github.com/white0dew/awesome-dsh-plugins/blob/main/docs/plugins/notifications-integrations.md",
+      "source": "white0dew"
+    },
+    {
+      "id": "dsh-mail-connector",
+      "name": "dsh-mail-connector",
+      "dim": "senses",
+      "priority": "可选",
+      "profile": "通用",
+      "stars": null,
+      "token": "低",
+      "bundle": true,
+      "summary": "零依赖 IMAP/SMTP 邮箱引擎，赋予大肥鱼读信、搜信、下载附件与发信能力。",
+      "tags": [
+        "邮箱IMAP/SMTP",
+        "零依赖"
+      ],
+      "install": "dsh plugin --profile {p} add github:aizzaua/dsh-mail-connector",
+      "url": "https://github.com/white0dew/awesome-dsh-plugins/blob/main/docs/plugins/notifications-integrations.md",
+      "source": "white0dew"
+    },
+    {
+      "id": "dsh-mobile-access",
+      "name": "dsh-mobile-access",
+      "dim": "senses",
+      "priority": "推荐",
+      "profile": "Web",
+      "stars": null,
+      "token": "零",
+      "bundle": true,
+      "summary": "手机端访问套件：局域网设备审批网关、移动适配布局、推送通知与 PWA 资源。",
+      "tags": [
+        "手机访问",
+        "设备审批",
+        "PWA"
+      ],
+      "install": "dsh plugin --profile {p} add github:alexcarterio/dsh-mobile-access",
+      "url": "https://github.com/white0dew/awesome-dsh-plugins/blob/main/docs/plugins/notifications-integrations.md",
+      "source": "white0dew"
+    },
+    {
+      "id": "dsh-pocket",
+      "name": "dsh-pocket",
+      "dim": "senses",
+      "priority": "可选",
+      "profile": "Web",
+      "stars": 16,
+      "token": "零",
+      "bundle": true,
+      "summary": "通过手机扫码即可访问并操控运行中的桌面 DSH Web 界面。",
+      "tags": [
+        "扫码遥控",
+        "手机端"
+      ],
+      "install": "dsh plugin --profile {p} add github:shaobeichen/dsh-pocket",
+      "url": "https://github.com/shaobeichen/dsh-pocket",
+      "source": "dshplugin-app"
+    },
+    {
+      "id": "dsh-pet",
+      "name": "dsh-pet",
+      "dim": "avatar",
+      "priority": "首选",
+      "profile": "通用",
+      "stars": null,
+      "token": "极低",
+      "bundle": true,
+      "summary": "高完成度多宠陪伴插件：9 级好感度阶梯、小鱼干经济、碎碎念、自定义 voice.json 台词包，且支持 Live2D（.model3.json）与点击互动。",
+      "tags": [
+        "Live2D",
+        "好感度",
+        "自定义台词"
+      ],
+      "install": "dsh plugin --profile {p} add github:zhu1090093659/dsh-pet",
+      "url": "https://github.com/zhu1090093659/dsh-pet",
+      "source": "GitHub · zhu1090093659"
+    },
+    {
+      "id": "dsh-deep-whale-skins",
+      "name": "dsh-deep-whale (鲸鱼娘皮肤)",
+      "dim": "avatar",
+      "priority": "首选",
+      "profile": "Web",
+      "stars": null,
+      "token": "零",
+      "bundle": true,
+      "summary": "鲸鱼娘主题皮肤系列：含「深海女仆工坊」(maid-atelier) 与「虎鲸链路」(orca-link) 两套亮暗双态皮肤，配套管理器避免多皮肤冲突。代码 MIT，美术 CC BY-NC-SA 4.0。",
+      "tags": [
+        "鲸鱼娘原作授权",
+        "亮暗双态",
+        "互斥管理"
+      ],
+      "install": "dsh plugin --profile {p} add @smalltailqwq/dsh-client-ui-skin-deep-whale-manager@latest",
+      "url": "https://github.com/Small-tailqwq/dsh-deep-whale",
+      "source": "GitHub · Small-tailqwq"
+    },
+    {
+      "id": "dsh-web-ui",
+      "name": "dsh-web-ui",
+      "dim": "avatar",
+      "priority": "首选",
+      "profile": "Web",
+      "stars": 10900,
+      "token": "极低",
+      "bundle": true,
+      "summary": "DSH 社区明星 Web UI 与皮肤合集：内置任务看板、Git 图谱、右侧栏、手机遥控与皮肤中心。",
+      "tags": [
+        "万星热门",
+        "皮肤中心",
+        "任务看板"
+      ],
+      "install": "dsh plugin --profile {p} add github:zhu1090093659/dsh-web-ui",
+      "url": "https://github.com/zhu1090093659/dsh-web-ui",
+      "source": "awesome-dsh-plugins"
+    },
+    {
+      "id": "dsh-better-sidebar",
+      "name": "dsh-better-sidebar",
+      "dim": "avatar",
+      "priority": "首选",
+      "profile": "Web",
+      "stars": 1629,
+      "token": "零",
+      "bundle": true,
+      "summary": "VS Code 风格、会话隔离的侧边栏与底部面板工作区，提供清晰可扩展 API，非常适合像 SoulEval 这样需要右侧主面板的插件。",
+      "tags": [
+        "侧边栏增强",
+        "高星",
+        "可扩展API"
+      ],
+      "install": "dsh plugin --profile {p} add github:omdsh-dev/DSH-better-sidebar",
+      "url": "https://github.com/omdsh-dev/DSH-better-sidebar",
+      "source": "dshplugin-app"
+    },
+    {
+      "id": "whale-girl",
+      "name": "whale-girl",
+      "dim": "avatar",
+      "priority": "推荐",
+      "profile": "Web",
+      "stars": null,
+      "token": "极低",
+      "bundle": true,
+      "summary": "QQ 宠物风格的 DSH Web GUI 桌宠包：可拖拽投喂、15 种状态动作、会话记忆联动与内置更新行。",
+      "tags": [
+        "QQ宠风格",
+        "15种状态",
+        "可拖拽"
+      ],
+      "install": "dsh plugin --profile {p} add github:vlln/whale-girl",
+      "url": "https://github.com/vlln/whale-girl",
+      "source": "GitHub · vlln"
+    },
+    {
+      "id": "dsh-pet-plugin-photo",
+      "name": "dsh-pet-plugin",
+      "dim": "avatar",
+      "priority": "推荐",
+      "profile": "桌面端",
+      "stars": null,
+      "token": "零依赖",
+      "bundle": true,
+      "summary": "写实风桌宠插件：4+ 人格、表情/动作 VP9 透明视频、可选 edge-tts 神经网络语音与悬停微聊框（不污染主会话）。",
+      "tags": [
+        "VP9透明视频",
+        "edge-tts",
+        "不污染会话"
+      ],
+      "install": "dsh plugin --profile {p} add dsh-pet-plugin",
+      "url": "https://github.com/zuoyunlai/dsh-pet-plugin",
+      "source": "GitHub · zuoyunlai"
+    },
+    {
+      "id": "dsh-dafeiyu",
+      "name": "dsh-dafeiyu",
+      "dim": "avatar",
+      "priority": "推荐",
+      "profile": "桌面端",
+      "stars": null,
+      "token": "低",
+      "bundle": false,
+      "summary": "Windows 桌面原生大肥鱼陪伴壳体，适合想要桌面级浮窗体验的 Windows 用户（纯 Web 环境不适用）。",
+      "tags": [
+        "Windows原生",
+        "桌面浮窗"
+      ],
+      "install": "查看 QCYTSN/dsh-dafeiyu 发布包",
+      "url": "https://github.com/QCYTSN/dsh-dafeiyu",
+      "source": "GitHub · QCYTSN"
+    },
+    {
+      "id": "dsh-skins",
+      "name": "dsh-skins",
+      "dim": "avatar",
+      "priority": "推荐",
+      "profile": "Web",
+      "stars": null,
+      "token": "零",
+      "bundle": true,
+      "summary": "皮肤中心插件，内置深海鲸女仆主题，并与 dsh-wallpaper-engine 通过 DOM 状态位自动礼让切换、互不打架。",
+      "tags": [
+        "皮肤中心",
+        "自动礼让",
+        "磨砂玻璃"
+      ],
+      "install": "dsh plugin --profile {p} add github:zhu1090093659/dsh-skins",
+      "url": "https://github.com/zhu1090093659/dsh-skins",
+      "source": "GitHub · zhu1090093659"
+    },
+    {
+      "id": "dsh-plugin-harness-whale",
+      "name": "dsh-plugin-harness-whale",
+      "dim": "avatar",
+      "priority": "推荐",
+      "profile": "Web",
+      "stars": null,
+      "token": "零",
+      "bundle": true,
+      "summary": "1,750 颗呼吸 WebGL2 粒子组成的点阵鲸鱼动态壁纸，支持指针液体漩涡、亮暗双态自适应与输入自动压暗护眼，零运行时依赖。",
+      "tags": [
+        "WebGL2点阵",
+        "零依赖",
+        "自动压暗"
+      ],
+      "install": "dsh plugin --profile {p} add dsh-plugin-harness-whale",
+      "url": "https://github.com/HeShen-1/deepseek-whale-wallpaper",
+      "source": "GitHub · HeShen-1"
+    },
+    {
+      "id": "dsh-whale-leap",
+      "name": "Whale Leap (鲸跃)",
+      "dim": "avatar",
+      "priority": "可选",
+      "profile": "Web",
+      "stars": null,
+      "token": "零",
+      "bundle": true,
+      "summary": "把鲸跃动态壁纸带入进行中的对话页（不仅限空白首页），并替换 Deep diving 状态图标为动态 DeepSeek 标志。",
+      "tags": [
+        "对话内动效",
+        "轻量装饰"
+      ],
+      "install": "dsh plugin --profile {p} add github:yingyu4451/dsh-whale-leap",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/13403",
+      "source": "Discussions #13403"
+    },
+    {
+      "id": "dsh-themes-ui",
+      "name": "@dshthemes/ui",
+      "dim": "avatar",
+      "priority": "推荐",
+      "profile": "Web",
+      "stars": null,
+      "token": "零",
+      "bundle": true,
+      "summary": "基于官方 ctx.theme 扩展点的 11 套成熟主题（DeepSeek 浅蓝、OLED、Catppuccin、Tokyo Night、Nord、Dracula 等），不改任何 Agent 逻辑。",
+      "tags": [
+        "11套主题",
+        "官方扩展点",
+        "MIT"
+      ],
+      "install": "dsh plugin --profile {p} add @dshthemes/ui",
+      "url": "https://github.com/orxz/deepseek-harness-themes",
+      "source": "GitHub · orxz"
+    },
+    {
+      "id": "dsh-avatar-zoytown",
+      "name": "@zoytown/dsh-avatar",
+      "dim": "avatar",
+      "priority": "可选",
+      "profile": "Web",
+      "stars": null,
+      "token": "零",
+      "bundle": true,
+      "summary": "纯本地自定义背景壁纸插件：支持遮罩透明度、模糊度与填充模式滑块，图片按 SHA-256 存本机绝不外传。",
+      "tags": [
+        "自定义壁纸",
+        "纯本地",
+        "遮罩模糊"
+      ],
+      "install": "dsh plugin --profile {p} add @zoytown/dsh-avatar",
+      "url": "https://github.com/zoyluoblue/deepseek-harness-avatar",
+      "source": "GitHub · zoyluoblue"
+    },
+    {
+      "id": "dsh-ui-appearance",
+      "name": "dsh-ui-appearance",
+      "dim": "avatar",
+      "priority": "可选",
+      "profile": "Web",
+      "stars": null,
+      "token": "零",
+      "bundle": true,
+      "summary": "高自由度外观定制插件：支持实时预览、多标签同步以及 JSON 格式配色方案导入导出分享。",
+      "tags": [
+        "JSON分享",
+        "实时预览"
+      ],
+      "install": "dsh plugin --profile {p} add dsh-ui-appearance",
+      "url": "https://github.com/TQSY114514/dsh-ui-appearance",
+      "source": "GitHub · TQSY114514"
+    },
+    {
+      "id": "dsh-transparent-ui",
+      "name": "DSH-Transparent-UI-Plugin",
+      "dim": "avatar",
+      "priority": "可选",
+      "profile": "Web",
+      "stars": null,
+      "token": "零",
+      "bundle": true,
+      "summary": "磨砂玻璃质感主题层，顶栏、侧边栏、输入框与轨迹视图支持独立调模糊度、磨砂度与壁纸，关开关秒回原生。",
+      "tags": [
+        "磨砂玻璃",
+        "可随时关"
+      ],
+      "install": "dsh plugin --profile {p} add github:WYH66666666/DSH-Transparent-UI-Plugin",
+      "url": "https://github.com/topics/deepseek-harness-plugin",
+      "source": "GitHub Topic"
+    },
+    {
+      "id": "dsh-gui-customization",
+      "name": "dsh-gui-customization",
+      "dim": "avatar",
+      "priority": "可选",
+      "profile": "Web",
+      "stars": 14,
+      "token": "零",
+      "bundle": true,
+      "summary": "支持环境光效、图片/视频背景与双语持久化设置的 Web UI 定制插件。",
+      "tags": [
+        "视频背景",
+        "环境光效"
+      ],
+      "install": "dsh plugin --profile {p} add github:LAN-TINA-WS/dsh-gui-customization",
+      "url": "https://github.com/LAN-TINA-WS/dsh-gui-customization",
+      "source": "dshplugin-app"
+    },
+    {
+      "id": "dsh-avatar-chat",
+      "name": "dsh-avatar-chat",
+      "dim": "avatar",
+      "priority": "可选",
+      "profile": "Web",
+      "stars": null,
+      "token": "零",
+      "bundle": true,
+      "summary": "为对话流添加用户与大肥鱼双头像显示，并提供简洁设置页自定义头像图片。",
+      "tags": [
+        "双头像",
+        "轻量"
+      ],
+      "install": "查看 Discussions #9833 安装说明",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/9833",
+      "source": "Discussions #9833"
+    }
+  ]
+}

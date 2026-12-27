@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "dsh-SoulEval",
+    "description": "Adds a SoulEval panel to the sidebar. It reads the current DSH profile read-only (package.json and cordis.patch.yml), groups enabled bundles into six soul dimensions, and evaluates evidence-gated diagnostics from rules/souleval-rules.json. Includes a searchable catalog of 110 verified plugins, five loadouts, sanitized soul cards, mutual README badges, and a snapshot/rollback fuse for the five core profile config files."
+  }
+}

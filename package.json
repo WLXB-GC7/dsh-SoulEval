@@ -1,0 +1,62 @@
+{
+  "name": "dsh-souleval",
+  "version": "1.5.0",
+  "description": "dsh-SoulEval for DeepSeek Harness: read-only profile inspection, evidence-gated plugin diagnostics, a 110-plugin verified catalog, loadouts, soul cards, and a 5-file backup fuse.",
+  "author": "WLXB-GC7",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WLXB-GC7/dsh-SoulEval.git"
+  },
+  "homepage": "https://github.com/WLXB-GC7/dsh-SoulEval#readme",
+  "bugs": {
+    "url": "https://github.com/WLXB-GC7/dsh-SoulEval/issues"
+  },
+  "license": "MIT",
+  "type": "module",
+  "main": "src/host/index.js",
+  "exports": {
+    ".": "./src/host/index.js",
+    "./client": "./src/client/panel.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "data",
+    "rules",
+    "locale",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "INSTALL_PROMPT.md",
+    "VERIFICATION.md",
+    "HANDOFF_CREATIVE_MODE.md",
+    "LICENSE",
+    "SECURITY.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/souleval.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "souleval",
+    "loadouts",
+    "diagnostics",
+    "backup-fuse"
+  ]
+}

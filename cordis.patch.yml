@@ -1,0 +1,13 @@
+# dsh-souleval bundle patch: one Host row (routes) + one Client module.
+# syncTimeoutMs is the total budget for all catalogSources in one sync request.
+# The upstream index is ~8 MB uncompressed, so 4.5s timed out on ordinary
+# connections; after the budget expires the Host falls back to data/plugins.json.
+- insert:
+    - id: souleval
+      name: dsh-souleval
+      config:
+        catalogSources:
+          - https://cdn.jsdelivr.net/npm/dsh-plugin-catalog/index.json
+          - https://raw.githubusercontent.com/StarPivotNet/dsh-plugin-catalog/main/catalog.json
+        syncTimeoutMs: 12000
+        autoBackupBeforeInstall: true

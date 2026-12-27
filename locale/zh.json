@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "dsh-SoulEval 灵魂测评",
+    "description": "在左侧栏添加 SoulEval 面板。它只读扫描当前 DSH profile 的 package.json 与 cordis.patch.yml，按六个维度归类已启用 bundles，并按 rules/souleval-rules.json 给出带证据的诊断。还包含 110 款已核验插件目录、5 套养鱼配方、脱敏灵魂名片、双向 README 徽章，以及 5 个核心配置文件快照/回滚保险丝。"
+  }
+}
