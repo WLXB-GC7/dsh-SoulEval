@@ -2,6 +2,8 @@
 
 排查日期：2026-12-27。范围：本仓库工作树（`git init` 前）；验证环境为 DSH 0.3.0-rc.5 的 desktop profile。
 
+仓库已推送并公开：`https://github.com/WLXB-GC7/dsh-SoulEval`（GitHub API 返回 `private: false`、`license.spdx_id: MIT`，默认分支 `main`）。
+
 ## 结论
 
 | 检查项 | 结果 |
@@ -32,7 +34,7 @@ git config user.email "<your-github-name>@users.noreply.github.com"
 - [x] **立绘与角色署名**（2026-12-27 作者确认）：7 张立绘与「大肥鱼 / DeepSeek娘」角色形象由项目作者 WLXB-GC7 使用 AI 生成，可上传并随项目以 MIT 协议发布。README 的「立绘、角色与署名」已写明。
 - [x] 界面徽章、灵魂名片默认 Markdown 与 README 模板已指向真实仓库 `https://github.com/WLXB-GC7/dsh-SoulEval`。
 - [x] 本地 Git 提交身份为 `WLXB-GC7 <WLXB-GC7@users.noreply.github.com>`，与提供的 GitHub 用户名一致。
-- [ ] 推送到 GitHub 后重新看一遍仓库首页与 package 的 `files` 清单，确认没有把 profile 备份、`.env` 或 `.credentials.yaml` 带上去。
+- [x] 推送后已核对 GitHub 仓库根目录：只有源码、规则、数据、测试与文档，没有 profile 备份、`.env` 或 `.credentials.yaml`。`license` 被 GitHub 识别为 MIT，提交作者显示为 WLXB-GC7。
 - [ ] 完全退出并重开 DSH 的冷启动确认（本轮未执行，见 VERIFICATION.md）。
 
 ## 可复用的检查命令

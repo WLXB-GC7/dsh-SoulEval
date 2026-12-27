@@ -36,3 +36,4 @@
 - 图标改成「心形 + 对勾」：侧栏是 `currentColor` 线稿，bundle 图标是蓝渐变填充 + 白色对勾。此前试过的鱼、四格、罗盘都因太常见或容易与相邻入口混淆而弃用。
 - 新增 `INSTALL_PROMPT.md`（把整份提示词交给 DSH 就能从零安装并验证）；README 增加「使用」与懒人安装说明。
 - 重新加载后实测：左侧栏的新图标出现；点开后页面显示 `dsh-SoulEval v1.5` 且没有 SE 方块；保险丝抽屉不再出现开发检查清单，4 条快照显示为友好名称。`node --test` 仍为 7/7。
+- 已推送到 GitHub：`https://github.com/WLXB-GC7/dsh-SoulEval`（public，`main`）。GitHub 实际用户名是带连字符的 **WLXB-GC7**（GitHub 不允许下划线；用 SSH 与 GitHub API 核实过），所以所有链接和 noreply 提交邮箱都按这个 handle 生成。API 确认 license 为 MIT，提交作者归到 WLXB-GC7。
