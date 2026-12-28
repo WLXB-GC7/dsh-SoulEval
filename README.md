@@ -62,6 +62,16 @@ desktop profile 由 Electron 应用管理，请在 DSH 的插件页里安装；�
 4. **保险丝（顶部按钮）**：查看已保存的 5 文件快照，手动创建快照，或一键回滚（回滚前会自动再存一份安全快照）。
 5. **导出灵魂名片**：生成可分享的 PNG / SVG；只含六维统计与插件名，不含路径、API Key 或对话原文。市场卡片里的「徽章」可以给插件作者生成 README 徽章。
 
+## 在 dsh-market 里搜到
+
+dsh-market 的公开目录来自 `awesome-dsh-plugin`。收录 PR：[awesome-dsh-plugin#27619](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27619)（CI 已通过，等合并）。
+
+在合并前想马上搜到，可以把下面这个地址加到 dsh-market 的目录源（设置里的「插件目录」）：
+
+`https://cdn.jsdelivr.net/gh/WLXB-GC7/dsh-SoulEval@main/dsh-market-catalog.json`
+
+这就是本仓库里的 `dsh-market-catalog.json`，只含 SoulEval 一条（来源显示为 `dsh-SoulEval`）。官方合并后可以移除这条补充目录。
+
 ## 路由
 
 | 方法 | 路径 | 说明 |

@@ -38,4 +38,5 @@
 - 重新加载后实测：左侧栏的新图标出现；点开后页面显示 `dsh-SoulEval v1.5` 且没有 SE 方块；保险丝抽屉不再出现开发检查清单，4 条快照显示为友好名称。`node --test` 仍为 7/7。
 - 已推送到 GitHub：`https://github.com/WLXB-GC7/dsh-SoulEval`（public，`main`）。GitHub 实际用户名是带连字符的 **WLXB-GC7**（GitHub 不允许下划线；用 SSH 与 GitHub API 核实过），所以所有链接和 noreply 提交邮箱都按这个 handle 生成。API 确认 license 为 MIT，提交作者归到 WLXB-GC7。
 - dsh-market 收录：市场目录来自 `awesome-dsh-plugin`，已经通过 fork 分支 `add-dsh-souleval` 提了 [PR #27619](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27619)（新增 `data/plugins/WLXB-GC7__dsh-SoulEval.yml`，category `market`，commit `f6fea30b`），仓库也补上了 `dsh-plugin` topic。PR 的 check 已通过、mergeable_state=clean；等维护者合并后，站点与 dsh-market 会自动收录（dshmarket README 说通常一天内生效）。
+- 2026-12-28：为了在官方合并前就能在本机 dsh-market 搜到，新增单条补充目录 `dsh-market-catalog.json`（来源名 `dsh-SoulEval`），把它的 jsDelivr 地址加进本机 dsh-market 的 `userCatalogs`，重载 dshmarket。实测在 dsh-market 搜索框输入 `dsh-SoulEval`，能看到 `dsh-souleval` 卡片（已安装、v1.5.0、来源 `dsh-SoulEval`）。官方公开目录仍等 PR #27619 合并。
 - `INSTALL_PROMPT.md` 升级为从零到完成的开箱流程：确认当前 profile → 下载 → 安装 → 验证扫描确实来自该用户已启用 bundles → 第一次诊断汇报 → 第一份基线快照 → 结束清单。文中还明确写了诊断只看当前 profile 的包名和启用状态证据，不读插件源码。
