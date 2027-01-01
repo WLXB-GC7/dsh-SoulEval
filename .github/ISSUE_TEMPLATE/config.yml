@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 打分/诊断是怎么回事 —— 先看 README
+    url: https://github.com/WLXB-GC7/dsh-SoulEval#readme
+    about: >-
+      「为什么这个插件是 2 分不是 5 分」这类问题，README 里写了每个维度的判据和证据来源。
+      觉得判错了再来提 issue —— 那种 issue 最有用，请贴出证据区原文。
+      Why a plugin scores 2 and not 5 is documented per dimension. If you think a score is
+      wrong, that's the most useful kind of issue here — paste the evidence block.
+  - name: 📦 版本与更新日志 / Releases
+    url: https://github.com/WLXB-GC7/dsh-SoulEval/releases
+    about: >-
+      报 bug 前确认版本，旧版的判分逻辑和现在不一样。
+      Check the version first; scoring rules changed between releases.
