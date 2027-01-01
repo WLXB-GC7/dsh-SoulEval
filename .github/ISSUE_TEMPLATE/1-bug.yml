@@ -1,0 +1,104 @@
+name: 🐛 Bug / Wrong score, wrong evidence, or a crash
+description: A score contradicts the evidence, a bundle goes unclassified, or the panel breaks.
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这个插件的卖点是**判分有证据**。所以最有用的 bug 报告不是「分不对」，
+        而是「证据区原文在这里，但它给出的分和这段证据对不上」。
+
+        This plugin's promise is *evidence-gated scoring*. The most useful report isn't
+        "the score is wrong" — it's "here is the evidence text, and the score doesn't follow from it".
+
+  - type: input
+    id: keywords
+    attributes:
+      label: Search keywords / 搜索关键词
+      description: |
+        提之前你用什么词搜过 issues？写下来，下一个人就能搜到这一条。
+      placeholder: 未分类, 六维, loadout, 备份, 0.4.0-rc.1
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part / 哪一块
+      options:
+        - 判分与六维 / Scoring and the six dimensions
+        - 插件分类（未分类、错分类）/ Bundle classification (unclassified or misfiled)
+        - loadout 装配 / Loadouts
+        - soul cards / soul cards
+        - 备份与回滚（5 文件备份保险丝）/ Backup fuse and rollback
+        - 面板显示 / Panel rendering
+        - Not sure / 不确定
+    validations:
+      required: true
+
+  - type: input
+    id: versions
+    attributes:
+      label: Versions / 版本
+      description: dsh 版本 + dsh-SoulEval 版本（release tag 或插件目录里的版本号），两样都要。
+      placeholder: dsh 0.9.x, dsh-SoulEval 0.4.0-rc.1
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: The evidence block / 证据区原文
+      description: |
+        把面板上「证据」那一块**原文**贴出来（不是截图里的手打）。判分和证据对不上时，这段是唯一的线索。
+        Paste the evidence block verbatim. When score and evidence disagree, this is the only clue we have.
+      render: text
+
+  - type: input
+    id: score
+    attributes:
+      label: Score you got vs expected / 拿到的分 vs 你认为对的分
+      placeholder: got 2, expected 5
+
+  - type: textarea
+    id: bundles
+    attributes:
+      label: Affected bundles / 涉及的插件
+      description: 一次贴一个，写清 bundle 名和它被判成了什么（未分类 / 某个维度）。数量多就贴前几条 + 总数。
+      placeholder: |
+        27 个已启用 bundle 里 21 个未分类，例如：
+        - dsh-xxx → 未分类
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 复现步骤
+      value: |
+        1.
+        2.
+    validations:
+      required: true
+
+  - type: textarea
+    id: errors
+    attributes:
+      label: Error text / 报错原文
+      description: 有报错就原样粘贴，没有写「无报错」。
+
+  - type: input
+    id: env
+    attributes:
+      label: OS + dsh host / 系统与宿主
+      placeholder: macOS 15.1 / desktop app / web UI
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before filing / 提之前确认
+      options:
+        - label: 我看了 README 里这个维度的判据 / I read the judging criteria for this dimension
+          required: true
+        - label: 我用上面的关键词搜过已有 issue / I searched existing issues with the keywords above
+          required: true
