@@ -1,8 +1,7 @@
 # dsh-SoulEval · DeepSeek Harness 灵魂测评与安全换装市场
 
-
-> 📦 **最新版本 [v1.5.0](https://github.com/WLXB-GC7/dsh-SoulEval/releases)** · 更新日志与下载都在 Releases 页
 > 零主观打分 · 证据门控诊断 · 换装前先开保险丝
+> 📦 **最新版本 [v1.5.0](https://github.com/WLXB-GC7/dsh-SoulEval/releases)** · 更新日志与下载都在 Releases 页
 
 dsh-SoulEval 是 DeepSeek Harness（DSH）的原生 bundle 插件：启用后左侧栏出现 **SoulEval** 入口，点击后在右侧主面板打开 SoulEval v1.5 页面。它只读扫描当前 DSH profile 的 `package.json` 与 `cordis.patch.yml`，把已启用的 bundles 归入六个维度，并用独立规则库给出带证据的诊断。
 
