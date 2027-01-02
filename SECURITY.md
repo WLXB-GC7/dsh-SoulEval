@@ -61,7 +61,8 @@ git ls-files | grep -Ei "(^|/)(\\.env|\\.npmrc|\\.credentials.*|.*\\.pem$|.*\\.k
 
 - `/api/souleval/scan` 只读 `package.json` 与 `cordis.patch.yml`，返回名称、bundle 列表、disabled 覆盖与规则证据；**不返回** config 值、profile 绝对路径或依赖路径。
 - `/api/souleval/fuse/backup` 只复制 5 个固定文件名到 profile 内的 `backup-souleval-*` 目录。快照留在本机 profile 内，不发送到网络。
-- `/api/souleval/fuse/rollback` 只接受 profile 内的 `backup-souleval-*` 目录 id，拒绝 `../`；回滚前先生成 `pre-rollback` 安全快照。
-- 两个 POST 路由要求同源 `Origin`（没有 Origin 的非浏览器调用，例如本机测试，放行）。
+- `/api/souleval/fuse/rollback` 只接受 profile 内的 `backup-souleval-*` 目录 id，拒绝 `../`；先校验 manifest 里的 `sha256`，再生成 `pre-rollback` 安全快照。
+- 修改状态与规则评估的 POST 路由要求同源 `Origin`（没有 Origin 的非浏览器调用，例如本机测试，放行）；若带 `Sec-Fetch-Site`，只接受 `same-origin` / `none`。
+- **信任边界**：本插件的路由本身不做账号登录鉴权，安全性依赖 DSH `webServer` 的鉴权与 loopback 绑定；请勿在没有外层保护的情况下把 DSH 服务暴露到公网。
 - `/souleval/` 带 CSP：`default-src 'none'`，只允许内联脚本 / 样式与 `data:` / `blob:` 图片；`connect-src 'self'`；`frame-ancestors 'self'`。
-- 同步只向配置里的公共目录 URL 发起请求，不携带 Cookie 或凭证。
+- 同步只向配置里的公共目录 URL 发起请求，不携带 Cookie 或凭证；响应体有 16 MB 上限。

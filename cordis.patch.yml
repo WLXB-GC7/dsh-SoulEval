@@ -10,4 +10,3 @@
           - https://cdn.jsdelivr.net/npm/dsh-plugin-catalog/index.json
           - https://raw.githubusercontent.com/StarPivotNet/dsh-plugin-catalog/main/catalog.json
         syncTimeoutMs: 12000
-        autoBackupBeforeInstall: true

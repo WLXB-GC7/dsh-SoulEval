@@ -80,6 +80,18 @@
       "rationale": "同时启用多套独立视觉皮肤时，若没有皮肤管理器托管，样式覆盖可能互相冲突。",
       "recommendation": "启用 @smalltailqwq/dsh-client-ui-skin-deep-whale-manager 或 dsh-skins 统一托管，并只保留一套独立主题。",
       "source": "https://github.com/Small-tailqwq/dsh-deep-whale"
+    },
+    {
+      "id": "archived-safe-delete",
+      "level": "warn",
+      "confidence": "高确定 · 仓库已归档",
+      "requireAll": [
+        "dsh-safe-delete"
+      ],
+      "title": "已归档插件：dsh-safe-delete",
+      "rationale": "dsh-safe-delete 的仓库已归档，不再适合作为新装的删除保护依赖。",
+      "recommendation": "创建保险丝快照后，按需改用 dsh-nuke-plugin 或 DSH 内置备份机制，不继续依赖已归档版本。",
+      "source": "https://github.com/kejixiaoliang/awesome-dsh-plugins"
     }
   ]
 }

@@ -346,6 +346,15 @@
     .dim-grid, .mkt-grid { grid-template-columns: 1fr; }
     .sync-meta { width: 100%; padding-bottom: 6px; }
   }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 </style>
 </head>
 <body>
@@ -355,8 +364,8 @@
   <header class="topbar">
     <div class="brand">
       <div>
-        <div class="brand-title">dsh-SoulEval <span style="font-weight:400;color:var(--ink-3);font-size:12px">v1.5</span></div>
-        <div class="brand-sub">大肥鱼灵魂测评 · 证据诊断 · 保险丝安装</div>
+        <div class="brand-title">dsh-SoulEval <span style="font-weight:400;color:var(--ink-3);font-size:12px">v1.6</span></div>
+        <div class="brand-sub">大肥鱼灵魂测评 · 证据诊断 · 安装准备</div>
       </div>
     </div>
     <div class="top-actions">
@@ -364,7 +373,7 @@
         <button data-profile="web">Web 端</button>
         <button data-profile="desktop" class="active">桌面端</button>
       </div>
-      <button class="btn" id="openFuseBtn">保险丝 · <span id="snapCount">2</span></button>
+      <button class="btn" id="openFuseBtn">保险丝 · <span id="snapCount">0</span></button>
       <button class="btn ghost" id="themeBtn" aria-label="切换明暗主题">深色</button>
     </div>
   </header>
@@ -373,10 +382,10 @@
   <nav class="tabs">
     <div class="tab-list">
       <button class="tab-btn active" data-tab="overview">总览</button>
-      <button class="tab-btn" data-tab="market">大肥鱼市场 <span class="count-pill" id="mktCountPill">110</span></button>
-      <button class="tab-btn" data-tab="diag">诊断与平替 <span class="count-pill" id="diagCountPill">7</span></button>
+      <button class="tab-btn" data-tab="market">大肥鱼市场 <span class="count-pill" id="mktCountPill">0</span></button>
+      <button class="tab-btn" data-tab="diag">诊断与平替 <span class="count-pill" id="diagCountPill">0</span></button>
     </div>
-    <div class="sync-meta" id="syncStatus">本地已核验快照 · 110 款真实插件</div>
+    <div class="sync-meta" id="syncStatus">正在读取本地人工精选目录…</div>
   </nav>
 
   <!-- TAB 1: OVERVIEW -->
@@ -401,6 +410,7 @@
       <div class="scan-result" id="scanResult"></div>
     </div>
 
+    <div id="classificationBar" style="display:none;margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--soft);font-size:12.5px;line-height:1.65;"></div>
     <div class="dim-grid" id="dimGrid"></div>
   </section>
 
@@ -410,15 +420,15 @@
       <div class="mkt-row">
         <input class="mkt-search" id="mktSearch" type="search" placeholder="搜索插件名、包名、关键词（如：memory、飞书、Live2D、账本、心跳）..." />
         <select class="select-sm" id="mktSource">
-          <option value="https://cdn.jsdelivr.net/npm/dsh-plugin-catalog/index.json">同步源：awesome-dsh-plugin (CDN)</option>
-          <option value="https://raw.githubusercontent.com/StarPivotNet/dsh-plugin-catalog/main/catalog.json">同步源：StarPivotNet (30min)</option>
+          <option value="https://cdn.jsdelivr.net/npm/dsh-plugin-catalog/index.json">检查上游源：awesome-dsh-plugin (CDN)</option>
+          <option value="https://raw.githubusercontent.com/StarPivotNet/dsh-plugin-catalog/main/catalog.json">检查上游源：StarPivotNet (30min)</option>
         </select>
         <select class="select-sm" id="mktSort">
           <option value="priority">排序：优先级</option>
           <option value="stars">排序：GitHub Star</option>
           <option value="name">排序：名称 A-Z</option>
         </select>
-        <button class="btn primary" id="mktSyncBtn">立即同步</button>
+        <button class="btn primary" id="mktSyncBtn">检查上游目录状态</button>
       </div>
       <div class="chip-row" id="dimChips"></div>
       <div class="chip-row" id="prioChips"></div>
@@ -454,7 +464,7 @@
       </div>
     </div>
     <div class="mkt-meta">
-      <span id="mktShowing">显示 110 / 110 款真实核验插件</span>
+      <span id="mktShowing">正在读取本地人工精选插件目录…</span>
       <span>当前命令 Profile：<code id="activeProfileLabel" style="font-family:var(--mono);color:var(--accent)">--profile web</code>（自动适配不兼容提醒）</span>
     </div>
 
@@ -470,9 +480,9 @@
         <div class="kpi-note">仅当所需包名/清单同时命中时才触发，拒绝凭空猜错</div>
       </div>
       <div class="kpi">
-        <div class="kpi-label">确定度分级</div>
-        <div class="kpi-val" style="color:var(--ok)">3 级透明</div>
-        <div class="kpi-note">区分「官方/源码实锤」「机制重叠」「静态不可判边界」</div>
+        <div class="kpi-label">覆盖边界</div>
+        <div class="kpi-val" style="color:var(--warn)">非安全审计</div>
+        <div class="kpi-note">只按包名与启用状态做规则匹配；0 条命中 ≠ 安全背书</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">当前扫描命中</div>
@@ -482,7 +492,7 @@
     </div>
 
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
-      <span style="font-size:12.5px;color:var(--ink-2)">每条诊断都附带可机读的触发条件与证据；规则库在 <code>rules/souleval-rules.json</code>。</span>
+      <span style="font-size:12.5px;color:var(--ink-2)">每条诊断都附带可机读的触发条件与证据；规则库在 <code>rules/souleval-rules.json</code>。规则只覆盖名称与启用状态，不是安全审计。</span>
       <button class="btn sm" id="exportRulesBtn">查看规则库</button>
     </div>
     <div class="rule-list" id="ruleList"></div>
@@ -492,13 +502,13 @@
 
 <!-- View-Only Dimension Drawer -->
 <div class="overlay" id="dimModal">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dmTitle" tabindex="-1">
     <div class="modal-head">
       <div>
         <h2 class="modal-title" id="dmTitle">维度</h2>
         <div class="modal-sub" id="dmSub"></div>
       </div>
-      <button class="close-btn" data-close="dimModal">×</button>
+      <button class="close-btn" data-close="dimModal" aria-label="关闭">×</button>
     </div>
     <div id="dmList"></div>
     <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
@@ -509,13 +519,13 @@
 
 <!-- Backup Fuse Modal -->
 <div class="overlay" id="fuseModal">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="fmTitle" tabindex="-1">
     <div class="modal-head">
       <div>
         <h2 class="modal-title" id="fmTitle">备份保险丝</h2>
         <div class="modal-sub">安装前自动快照 5 个核心配置文件（package.json / pnpm-lock.yaml / pnpm-workspace.yaml / cordis.yml / cordis.patch.yml）</div>
       </div>
-      <button class="close-btn" data-close="fuseModal">×</button>
+      <button class="close-btn" data-close="fuseModal" aria-label="关闭">×</button>
     </div>
     <div id="fmContent"></div>
   </div>
@@ -524,14 +534,18 @@
 
 <!-- Shareable Soul Card Modal -->
 <div class="overlay" id="cardModal">
-  <div class="modal" style="width:min(520px,94vw)">
+  <div class="modal" style="width:min(520px,94vw)" role="dialog" aria-modal="true" aria-labelledby="cardTitle" tabindex="-1">
     <div class="modal-head">
       <div>
-        <h2 class="modal-title">大肥鱼灵魂名片（脱敏可分享）</h2>
-        <div class="modal-sub">自动过滤本地路径、API Key、Token 与会话日志，可放心发 X / 小红书 / B 站 / GitHub README</div>
+        <h2 class="modal-title" id="cardTitle">大肥鱼灵魂名片（分享前看一眼）</h2>
+        <div class="modal-sub">只含六维计数、插件名与 profile 名；不含本地路径、API Key、Token 或对话原文。分享前可勾选隐藏插件名与 profile 名。</div>
       </div>
-      <button class="close-btn" data-close="cardModal">×</button>
+      <button class="close-btn" data-close="cardModal" aria-label="关闭">×</button>
     </div>
+    <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-2);margin:0 0 10px;cursor:pointer;">
+      <input type="checkbox" id="cardHideDetails" />
+      隐藏插件名与 profile 名（只显示六维计数）
+    </label>
     <div id="cardPreviewWrap" style="background:var(--soft);border:1px solid var(--border);border-radius:14px;padding:12px;display:flex;justify-content:center;overflow:auto;"></div>
     <div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:12px;">
       <button class="btn" id="copySvgBtn">复制 SVG</button>
@@ -539,28 +553,29 @@
       <button class="btn primary" id="dlPngBtn">下载高清 PNG</button>
     </div>
     <div style="font-size:11.5px;color:var(--ink-3);margin-top:10px;">README 徽章示例（可直接粘贴进你的仓库 README）：</div>
-    <div class="cmd-box" id="badgeMd">[![SoulEval Checked](https://img.shields.io/badge/SoulEval-6%2F6%20Layers%20Checked-3b6ea5?style=flat-square)](https://github.com/WLXB-GC7/dsh-SoulEval)</div>
+    <div class="cmd-box" id="badgeMd">[![SoulEval Checked](https://img.shields.io/badge/SoulEval-checked-3b6ea5?style=flat-square)](https://github.com/WLXB-GC7/dsh-SoulEval)</div>
   </div>
 </div>
 
 <!-- Evidence-gated Rules Library Modal -->
 <div class="overlay" id="kitModal">
-  <div class="modal" style="width:min(520px,94vw)">
+  <div class="modal" style="width:min(520px,94vw)" role="dialog" aria-modal="true" aria-labelledby="kitTitle" tabindex="-1">
     <div class="modal-head">
       <div>
         <h2 class="modal-title" id="kitTitle">证据门控规则库</h2>
         <div class="modal-sub">rules/souleval-rules.json（只读）</div>
       </div>
-      <button class="close-btn" data-close="kitModal">×</button>
+      <button class="close-btn" data-close="kitModal" aria-label="关闭">×</button>
     </div>
     <div id="kitBody"></div>
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const PLUGINS = [{"id": "dsh-mnemon", "name": "dsh-mnemon", "dim": "memory", "priority": "首选", "profile": "通用", "stars": null, "token": "低-中", "bundle": true, "summary": "可组合的视图式分层记忆引擎，支持自我进化技能沉淀与完整 ZIP 备份导出。适合希望长期培养专属大肥鱼、且看重数据可迁移性的用户。", "tags": ["分层记忆", "ZIP备份", "可进化技能"], "install": "dsh plugin --profile {p} add github:omdsh-dev/dsh-mnemon", "url": "https://github.com/omdsh-dev/dsh-mnemon", "source": "GitHub · omdsh-dev"}, {"id": "dsh-plugin-memory", "name": "dsh-plugin-memory", "dim": "memory", "priority": "首选", "profile": "通用", "stars": null, "token": "低", "bundle": true, "summary": "五层持久化文件记忆（L0 身份 / L1 画像 / L2 索引+主题 / L3 日志 / L4 技能），硬截断预算 200 行 / 40,000 字符，无独立 LLM 路由时自动降级关键词检索，空闲 60s 增量提取。", "tags": ["五层架构", "预算可控", "零路由可跑"], "install": "dsh plugin --profile {p} add @deepseek-ai/dsh-plugin-memory", "url": "https://github.com/NattoCB/dsh-plugin-memory", "source": "GitHub · NattoCB"}, {"id": "dsh-lan-memory", "name": "dsh-lan-memory", "dim": "memory", "priority": "推荐", "profile": "通用", "stars": null, "token": "低", "bundle": true, "summary": "本地优先三层文件记忆并自带 SOUL/MOOD 人格档案，使用 BM25 检索召回，迁移前自动创建快照防止数据丢失。", "tags": ["本地优先", "SOUL/MOOD", "BM25", "迁移快照"], "install": "dsh plugin --profile {p} add github:kiefeng/dsh-lan-memory", "url": "https://github.com/kiefeng/dsh-lan-memory", "source": "GitHub · kiefeng"}, {"id": "plur-dsh", "name": "@plur-ai/dsh", "dim": "memory", "priority": "推荐", "profile": "通用", "stars": null, "token": "恒定极低", "bundle": true, "summary": "将记忆以 YAML 形式保存在 ~/.plur，每轮作为渲染段直接注入系统提示词（无需模型主动调工具），100 轮对话与 1 轮 Token 成本相同。Apache-2.0。", "tags": ["提示词直注", "YAML可读", "恒定开销"], "install": "dsh plugin --profile {p} add @plur-ai/dsh", "url": "https://github.com/plur-ai/dsh-plugin", "source": "GitHub · plur-ai"}, {"id": "dsh-memory-tracks", "name": "dsh-memory-tracks", "dim": "memory", "priority": "推荐", "profile": "桌面端", "stars": null, "token": "低", "bundle": true, "summary": "保留对话原文的本地记忆轨迹：raw 原始 JSONL + facts 可溯源事实（替代而非删除）+ 31 个记忆与反思工具，默认路径不调用外部模型。", "tags": ["原文溯源", "本地JSONL", "反思游标"], "install": "dsh plugin --profile {p} add github:abckfc4/dsh-memory-tracks", "url": "https://github.com/abckfc4/dsh-memory-tracks", "source": "Discussions #16059"}, {"id": "dsh-memory-director", "name": "dsh-memory-director", "dim": "memory", "priority": "推荐", "profile": "通用", "stars": null, "token": "中", "bundle": true, "summary": "AgentFrame 家族核心插件：每轮结束后由 LLM 决定记忆或遗忘并自动去重，持久化至 ~/.dsh/memory.json，可与 dsh-compaction 搭配。", "tags": ["主动筛选", "自动去重", "AgentFrame"], "install": "dsh plugin --profile {p} add github:ljsysfurryACE/dsh-memory-director", "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/866", "source": "Discussions #866"}, {"id": "dsh-openclaw-memory", "name": "dsh-openclaw-memory", "dim": "memory", "priority": "进阶", "profile": "Web", "stars": null, "token": "低", "bundle": true, "summary": "将现有 OpenClaw 工作区 Markdown 记忆与人格无损共享给 DSH，提供原生侧边栏注入预览、预算截断状态与显式保存，不复制或暗中改写原文件。", "tags": ["OpenClaw迁移", "注入预览", "只读优先"], "install": "dsh plugin --profile {p} add dsh-openclaw-memory", "url": "https://github.com/zzy-fxxxexxxyxxx/dsh-openclaw-memory", "source": "GitHub · zzy-fxxxexxxyxxx"}, {"id": "dsh-memory-hermes", "name": "@hyls9527/dsh-memory", "dim": "memory", "priority": "进阶", "profile": "Web", "stars": null, "token": "低", "bundle": true, "summary": "移植自 hermes-agent 的有界跨会话记忆（MEMORY.md / USER.md），可搭配 dsh-skill-create 与 dsh-skill-curator 构成自进化闭环。", "tags": ["有界记忆", "技能闭环", "单行补丁"], "install": "dsh plugin --profile {p} add @hyls9527/dsh-memory", "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/525", "source": "Discussions #525"}, {"id": "dsh-tool-memory", "name": "@deepseek-ai/dsh-tool-memory", "dim": "memory", "priority": "可选", "profile": "通用", "stars": null, "token": "低", "bundle": true, "summary": "轻量持久化记忆工具插件，为 Agent 提供基础的跨会话存取与召回能力，适合极简自研系统打底。", "tags": ["极简", "工具型记忆"], "install": "dsh plugin --profile {p} add github:disc0nct/dsh-memory-plugin", "url": "https://github.com/disc0nct/dsh-memory-plugin", "source": "GitHub · disc0nct"}, {"id": "powercontext", "name": "powercontext", "dim": "memory", "priority": "进阶", "profile": "通用", "stars": 2167, "token": "极低(省25-90%)", "bundle": true, "summary": "OceanBase 出品的高性能上下文管理器，支持 Token 节省（25%–90%）、多 Agent 协同、自改进与可溯源细粒度权限治理。", "tags": ["企业级", "省Token", "多Agent"], "install": "dsh plugin --profile {p} add github:oceanbase/powercontext", "url": "https://github.com/oceanbase/powercontext", "source": "awesome-dsh-plugin/memory"}, {"id": "taskfold", "name": "taskfold", "dim": "memory", "priority": "推荐", "profile": "通用", "stars": 12, "token": "低", "bundle": true, "summary": "任务级上下文折叠插件：将已完成阶段折叠为简短摘要以释放窗口，需要时可按任务名随时召回原文。", "tags": ["上下文折叠", "按需回溯"], "install": "dsh plugin --profile {p} add github:yindf/taskfold", "url": "https://github.com/yindf/taskfold", "source": "awesome-dsh-plugin/memory"}, {"id": "dsh-ima", "name": "dsh-ima (ik-dsh-ima)", "dim": "memory", "priority": "进阶", "profile": "通用", "stars": 12, "token": "低", "bundle": true, "summary": "将腾讯 ima 知识库接入 DSH：侧边栏浏览、跨库全文检索与文件上传，Agent 可读可写。", "tags": ["知识库", "腾讯ima", "侧边栏"], "install": "dsh plugin --profile {p} add ik-dsh-ima", "url": "https://github.com/ikevss/dsh-ima", "source": "awesome-dsh-plugin/memory"}, {"id": "dsh-neo4j-memory", "name": "dsh-neo4j-memory", "dim": "memory", "priority": "进阶", "profile": "通用", "stars": 8, "token": "中", "bundle": true, "summary": "基于 Neo4j 图数据库的长期关系记忆插件，适合构建复杂人物关系网与实体知识图谱。", "tags": ["图记忆", "Neo4j", "关系网络"], "install": "dsh plugin --profile {p} add github:shuunO-O/dsh-neo4j-memory", "url": "https://github.com/shuunO-O/dsh-neo4j-memory", "source": "awesome-dsh-plugin/memory"}, {"id": "dot-memory", "name": "dot-memory", "dim": "memory", "priority": "进阶", "profile": "通用", "stars": 7, "token": "低", "bundle": true, "summary": "跨 Agent 本地记忆总线，可在 DeepSeek Harness、Antigravity、Claude Code 与 Codex 间共享统一记忆。", "tags": ["跨Agent总线", "本地共享"], "install": "dsh plugin --profile {p} add github:oxmumu3/dot-memory", "url": "https://github.com/oxmumu3/dot-memory", "source": "awesome-dsh-plugin/memory"}, {"id": "context-assembler-dsh", "name": "context-assembler-DSH", "dim": "memory", "priority": "进阶", "profile": "通用", "stars": 6, "token": "低", "bundle": true, "summary": "按话题块智能编排上下文，最大化每 Token 互信息密度，减少无关历史对记忆召回的噪声干扰。", "tags": ["话题编排", "信息密度"], "install": "dsh plugin --profile {p} add github:i1j/context-assembler-DSH", "url": "https://github.com/i1j/context-assembler-DSH", "source": "awesome-dsh-plugin/memory"}, {"id": "memex-dsh", "name": "memex", "dim": "memory", "priority": "进阶", "profile": "Web", "stars": 3, "token": "低-中", "bundle": true, "summary": "无损长程记忆插件：提供粘性 L2/L3 扩展上下文、混合检索、冷数据分层压缩以及可视化 Web 管理面板。", "tags": ["无损长程", "冷层压缩", "Web面板"], "install": "dsh plugin --profile {p} add github:QiuXu-Tech/memex", "url": "https://github.com/QiuXu-Tech/memex", "source": "awesome-dsh-plugin/memory"}, {"id": "respire-dsh", "name": "respire-dsh (@rsrsai/dsh)", "dim": "memory", "priority": "可选", "profile": "通用", "stars": 3, "token": "低", "bundle": true, "summary": "Respire 记忆系统 DSH 适配包，通过标准 npm 包快速接入跨会话记忆能力。", "tags": ["npm包", "跨会话"], "install": "dsh plugin --profile {p} add @rsrsai/dsh", "url": "https://github.com/risense-ai/respire-dsh", "source": "awesome-dsh-plugin/memory"}, {"id": "dsh-living-memoir", "name": "dsh-living-memoir", "dim": "memory", "priority": "可选", "profile": "通用", "stars": 2, "token": "中", "bundle": true, "summary": "将长期记忆维护为一份简短分类的 Markdown「活回忆录」，每轮原位重写，人类直接打开即可审阅和编辑。", "tags": ["Markdown可读", "原位重写"], "install": "dsh plugin --profile {p} add github:Yansera/dsh-living-memoir", "url": "https://github.com/Yansera/dsh-living-memoir", "source": "awesome-dsh-plugin/memory"}, {"id": "dsh-memj", "name": "dsh-memj", "dim": "memory", "priority": "可选", "profile": "通用", "stars": 2, "token": "低", "bundle": true, "summary": "按真实工作项目逻辑组织的交接型记忆系统：围绕项目交接文档与知识沉淀做聚合。", "tags": ["项目交接", "知识沉淀"], "install": "dsh plugin --profile {p} add github:jojoman2024/dsh-memj", "url": "https://github.com/jojoman2024/dsh-memj", "source": "awesome-dsh-plugin/memory"}, {"id": "dsh-wiki-bridge", "name": "dsh-wiki-bridge", "dim": "memory", "priority": "推荐", "profile": "通用", "stars": 1, "token": "低", "bundle": true, "summary": "DSH × Obsidian 知识库桥接插件，提供约束工具、自动词典检索与零补丁配置，适合已有 Obsidian 笔记体系的用户。", "tags": ["Obsidian", "双链知识", "零补丁"], "install": "dsh plugin --profile {p} add github:xiaomao49/dsh-wiki-bridge", "url": "https://github.com/xiaomao49/dsh-wiki-bridge", "source": "awesome-dsh-plugin/memory"}, {"id": "dsh-memory-amem", "name": "dsh-memory-amem", "dim": "memory", "priority": "进阶", "profile": "通用", "stars": 1, "token": "中", "bundle": true, "summary": "A-MEM 智能体记忆实现，内置提示词注入防御、原子持久化以及原生 + MCP 双重接入。", "tags": ["防注入", "原子写入", "MCP"], "install": "dsh plugin --profile {p} add github:Zhang-Zhengyuan/dsh-memory-amem", "url": "https://github.com/Zhang-Zhengyuan/dsh-memory-amem", "source": "awesome-dsh-plugin/memory"}, {"id": "dsh-twin-memory", "name": "dsh-twin-memory", "dim": "memory", "priority": "进阶", "profile": "通用", "stars": null, "token": "低", "bundle": true, "summary": "面向长期陪伴场景的本地长周期记忆体设计，强调跨年累月的个人记忆留存与本地掌握。", "tags": ["长期陪伴", "本地存储"], "install": "dsh plugin --profile {p} add github:dsh-twin-memory/dsh-twin-memory", "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15984", "source": "Discussions #15984"}, {"id": "dsh-raw-memory", "name": "Raw Memory", "dim": "memory", "priority": "可选", "profile": "通用", "stars": null, "token": "低", "bundle": false, "summary": "跨助手共用本地记忆与原文回查，支持证据门控展开原话引用与替换过期记忆（依赖 Python 3.9+）。", "tags": ["跨助手", "原文回查", "Python依赖"], "install": "查看 Discussions #15592 安装说明", "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15592", "source": "Discussions #15592"}, {"id": "dsh-wikilink", "name": "dsh-wikilink", "dim": "memory", "priority": "可选", "profile": "Web", "stars": 2, "token": "按需", "bundle": true, "summary": "Obsidian 风格的 [[wikilink]] 提及功能，支持模糊搜索笔记标题并按需附加内容到当前对话。", "tags": ["双链提及", "按需附加"], "install": "dsh plugin --profile {p} add dsh-wikilink", "url": "https://github.com/kejixiaoliang/awesome-dsh-plugins", "source": "awesome-dsh-plugins"}, {"id": "dsh-plugin-soul", "name": "dsh-plugin-soul", "dim": "persona", "priority": "首选", "profile": "通用", "stars": null, "token": "低", "bundle": true, "summary": "可写入、可 Git 版本回滚的「活自我」插件：每轮注入人格文件、门控自我编辑、日记→梦境反思循环，并在「设置 › 人格」提供可视化面板。", "tags": ["Git版本化", "门控自编辑", "梦境反思"], "install": "dsh plugin --profile {p} add github:CC19990113/dsh-plugin-soul", "url": "https://github.com/CC19990113/dsh-plugin-soul", "source": "GitHub · CC19990113"}, {"id": "dsh-memory-persona-affect", "name": "dsh-memory-persona-affect", "dim": "persona", "priority": "首选", "profile": "通用", "stars": null, "token": "低-中", "bundle": true, "summary": "记忆 / 人格 / 心情三合一 bundle，自带独立市场索引源，适合想一套装齐基础灵魂骨架、少折腾冲突的用户。", "tags": ["三合一", "心情状态", "自带索引"], "install": "dsh plugin --profile {p} add dsh-memory-persona-affect", "url": "https://github.com/LINYT1416/dsh-memory-persona-affect", "source": "Discussions #13873"}, {"id": "dsh-fish-river", "name": "dsh-fish-river", "dim": "persona", "priority": "推荐", "profile": "通用", "stars": 8, "token": "中", "bundle": true, "summary": "「养一条会自己长大的鱼」：没有写死的人格设定，人格只能从事件流里自然生长；自带三层记忆与 QQ / B站私信 / 抖音三大真实通道。", "tags": ["涌现人格", "三层记忆", "多平台"], "install": "dsh plugin --profile {p} add github:bychance6600/dsh-fish-river", "url": "https://github.com/bychance6600/dsh-fish-river", "source": "awesome-dsh-plugin/memory"}, {"id": "dsh-agent-soul", "name": "dsh-agent-soul", "dim": "persona", "priority": "推荐", "profile": "通用", "stars": 3, "token": "低-中", "bundle": true, "summary": "给 Agent 一套会遗忘的记忆、会变化的人格、会起伏的心情，以及一件心里持续惦记的事，主打拟人陪伴感。", "tags": ["会忘事", "情绪起伏", "心里惦记"], "install": "dsh plugin --profile {p} add github:danshuyue/dsh-agent-soul", "url": "https://github.com/danshuyue/dsh-agent-soul", "source": "awesome-dsh-plugin/memory"}, {"id": "dsh-continual-evolve", "name": "dsh-continual-evolve", "dim": "persona", "priority": "推荐", "profile": "通用", "stars": 10, "token": "低", "bundle": true, "summary": "对持久化提示笔记、记忆、技能和子 Agent 规范进行版本化、可审计的持续演化，避免人格越跑越偏。", "tags": ["可审计", "版本演化", "低耗"], "install": "dsh plugin --profile {p} add github:ZK-Andy/dsh-continual-evolve", "url": "https://github.com/ZK-Andy/dsh-continual-evolve", "source": "dshplugin-app"}, {"id": "dsh-persona-memory", "name": "dsh-persona-memory", "dim": "persona", "priority": "可选", "profile": "通用", "stars": 6, "token": "低", "bundle": true, "summary": "专注人格偏好与长期记忆绑定的轻量社区插件。", "tags": ["人格绑定", "轻量"], "install": "dsh plugin --profile {p} add github:Quophic/dsh-persona-memory", "url": "https://github.com/Quophic/dsh-persona-memory", "source": "awesome-dsh-plugin/memory"}, {"id": "dsh-solo-thinking", "name": "dsh-solo-thinking", "dim": "persona", "priority": "可选", "profile": "通用", "stars": 12, "token": "中", "bundle": true, "summary": "增强独立思考与反思链路，与 dsh-continual-evolve 在部分反思触发逻辑上存在重叠，建议按需择一。", "tags": ["独立反思", "可能重叠"], "install": "dsh plugin --profile {p} add github:fredalxin/dsh-solo-thinking", "url": "https://github.com/fredalxin/dsh-solo-thinking", "source": "GitHub · fredalxin"}, {"id": "dsh-buddy", "name": "dsh-buddy", "dim": "persona", "priority": "可选", "profile": "通用", "stars": null, "token": "低", "bundle": true, "summary": "模块化 Buddy 伙伴套件：把 SOUL.md / AGENTS.md 人格、模型与 Telegram 通道拆成清晰行，便于自行组合。", "tags": ["SOUL.md", "模块化", "Telegram"], "install": "dsh plugin --profile {p} add github:pd90506/dsh-buddy", "url": "https://github.com/pd90506/dsh-buddy", "source": "GitHub · pd90506"}, {"id": "dsh-enhancement-suite", "name": "dsh-enhancement-suite", "dim": "persona", "priority": "进阶", "profile": "通用", "stars": null, "token": "中", "bundle": true, "summary": "集成视觉、灵魂/人格、长期记忆与插件市场的全家桶方案；适合新装开箱，已有独立记忆/人格插件的用户需防功能重叠。", "tags": ["全家桶", "视觉+记忆", "注意重叠"], "install": "dsh plugin --profile {p} add github:Scorp1o117/dsh-enhancement-suite", "url": "https://github.com/Scorp1o117/dsh-enhancement-suite", "source": "GitHub · Scorp1o117"}, {"id": "dsh-novel-kit", "name": "dsh-novel-kit", "dim": "persona", "priority": "可选", "profile": "通用", "stars": 2, "token": "按需", "bundle": true, "summary": "长篇与同人写作工作台：剧情决策、世界契约、长篇记忆、文风四段装配，默认关闭不占工具列表，对世界观一致性极有用。", "tags": ["世界观契约", "文风保持", "默认休眠"], "install": "dsh plugin --profile {p} add github:DrizzleGig/dsh-novel-kit", "url": "https://github.com/DrizzleGig/dsh-novel-kit", "source": "awesome-dsh-plugin/memory"}, {"id": "dsh-prompt-enhancer", "name": "dsh-prompt-enhancer", "dim": "persona", "priority": "可选", "profile": "Web", "stars": 11, "token": "低", "bundle": true, "summary": "使用独立 LLM 调用优化输入框草稿提示词，并支持一键撤销替换，帮助把口语需求改写成更清晰的人格/任务指令。", "tags": ["草稿润色", "可撤销"], "install": "dsh plugin --profile {p} add github:Fishsb/dsh-prompt-enhancer", "url": "https://github.com/Fishsb/dsh-prompt-enhancer", "source": "dshplugin-app"}, {"id": "dsh-skill-curator", "name": "@hyls9527/dsh-skill-curator", "dim": "persona", "priority": "推荐", "profile": "Web", "stars": null, "token": "低", "bundle": true, "summary": "跟踪技能使用情况并持续整理技能生命周期，与 @hyls9527/dsh-memory 和 dsh-skill-create 配合组成完整自我改进回路。", "tags": ["技能养护", "自改进"], "install": "dsh plugin --profile {p} add @hyls9527/dsh-skill-curator", "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/525", "source": "Discussions #525"}, {"id": "dsh-skill-create", "name": "@hyls9527/dsh-skill-create", "dim": "persona", "priority": "可选", "profile": "Web", "stars": null, "token": "低", "bundle": true, "summary": "让大肥鱼把反复执行过的流程沉淀为新的可复用技能文件，与 dsh-skill-curator 同源配套。", "tags": ["技能生成", "配合curator"], "install": "dsh plugin --profile {p} add @hyls9527/dsh-skill-create", "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/525", "source": "Discussions #525"}, {"id": "dsh-skillport", "name": "dsh-skillport", "dim": "persona", "priority": "可选", "profile": "通用", "stars": 7, "token": "极低", "bundle": true, "summary": "将 Claude / Codex / Cursor / Gemini 路径下的 SKILL.md 技能库迁移至 DSH，按需渐进式披露正文，节省系统提示 Token。", "tags": ["技能迁移", "渐进披露"], "install": "dsh plugin --profile {p} add github:kejixiaoliang/awesome-dsh-plugins", "url": "https://github.com/kejixiaoliang/awesome-dsh-plugins", "source": "awesome-dsh-plugins"}, {"id": "dsh-context", "name": "dsh-context", "dim": "guard", "priority": "首选", "profile": "通用", "stars": 5781, "token": "极低", "bundle": true, "summary": "DSH 官方推荐的上下文洞察面板：透视上下文组成与窗口占用、每次请求历史、压缩/注入事件、7 天 Token 统计以及多 Agent 协作视图。", "tags": ["官方推荐", "上下文透视", "多Agent"], "install": "dsh plugin --profile {p} add dsh-context", "url": "https://github.com/bowenliang123/dsh-context", "source": "GitHub · bowenliang123"}, {"id": "dsh-plugin-guard", "name": "dsh-plugin-guard", "dim": "guard", "priority": "首选", "profile": "Web", "stars": null, "token": "零", "bundle": true, "summary": "插件安装安全网（备份保险丝标杆）：自动快照 5 个核心配置文件、守护启动与白屏/黑屏渲染检测、失败自动回滚并生成故障隔离报告。", "tags": ["自动快照", "守护启动", "故障隔离"], "install": "dsh plugin --profile {p} add github:lxzy-7/dsh-plugin-guard", "url": "https://github.com/lxzy-7/dsh-plugin-guard", "source": "GitHub · lxzy-7"}, {"id": "dsh-bill", "name": "dsh-bill", "dim": "guard", "priority": "首选", "profile": "通用", "stars": null, "token": "极低", "bundle": true, "summary": "精细化按时刻/按前缀缓存位置计费插件：每轮显示账单、旭日图拆解钱花在哪个工具或提示段、日/月预算 80% 预警、166 种货币实时汇率，不落盘任何提示原文。", "tags": ["缓存精准计费", "预算预警", "隐私安全"], "install": "dsh plugin --profile {p} add github:Jannchie/dsh-bill", "url": "https://github.com/Jannchie/dsh-bill", "source": "GitHub · Jannchie"}, {"id": "dsh-usage-plugin", "name": "dsh-usage-plugin", "dim": "guard", "priority": "推荐", "profile": "Web", "stars": 21, "token": "极低", "bundle": true, "summary": "记录每次模型调用的 Token 消耗、缓存命中与峰谷计费，提供余额查询、日历热力图以及 CSV / JSON / PNG 导出。", "tags": ["峰谷计费", "热力图", "多格式导出"], "install": "dsh plugin --profile {p} add github:feiyang-dev/dsh-usage-plugin", "url": "https://github.com/feiyang-dev/dsh-usage-plugin", "source": "GitHub · feiyang-dev"}, {"id": "dsh-vault", "name": "dsh-vault", "dim": "guard", "priority": "首选", "profile": "通用", "stars": null, "token": "零", "bundle": true, "summary": "静态加密凭证保险库：安全保管 API Key、SSH、TOTP 与 OAuth 令牌，支持一次性恢复码、定时加密备份与合并/覆盖还原，杜绝明文泄漏进对话上下文。", "tags": ["加密凭证", "定时备份", "防明文泄露"], "install": "dsh plugin --profile {p} add dsh-vault", "url": "https://github.com/Ox0400/dsh-vault", "source": "GitHub · Ox0400"}, {"id": "dsh-billing-zoytown", "name": "@zoytown/dsh-billing", "dim": "guard", "priority": "推荐", "profile": "Web", "stars": null, "token": "零", "bundle": true, "summary": "零上下文开销的 DeepSeek 官方余额显示插件：侧边栏胶囊、设置页与 /balance 命令读取 GET /user/balance，不注册任何模型工具。", "tags": ["官方余额", "零Token开销", "侧边栏胶囊"], "install": "dsh plugin --profile {p} add @zoytown/dsh-billing", "url": "https://github.com/zoyluoblue/deepseek-harness-billing", "source": "GitHub · zoyluoblue"}, {"id": "dsh-compaction", "name": "dsh-compaction", "dim": "guard", "priority": "推荐", "profile": "通用", "stars": null, "token": "省Token", "bundle": true, "summary": "语义+物理确定性压缩插件（AgentFrame 家族）：保留代码/路径/命令/决策，丢弃寒暄废话，替代有损且额外烧钱的官方 LLM 摘要压缩。", "tags": ["确定性压缩", "保留决策", "省Token"], "install": "dsh plugin --profile {p} add github:ljsysfurryACE/dsh-compaction", "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/866", "source": "Discussions #866"}, {"id": "dsh-think-loop-guard", "name": "dsh-think-loop-guard", "dim": "guard", "priority": "推荐", "profile": "桌面端", "stars": null, "token": "零", "bundle": true, "summary": "推理死循环熔断器：实时监听 reasoning 流，遇到“好。好。好。”等短周期复读立刻中止并带有限预算重试，不写磁盘不联网。", "tags": ["防复读", "零联网", "启发式护栏"], "install": "dsh plugin --profile {p} add dsh-think-loop-guard", "url": "https://github.com/abckfc4/dsh-think-loop-guard", "source": "Discussions #16059"}, {"id": "dsh-plugin-save-token", "name": "dsh-plugin-save-token", "dim": "guard", "priority": "推荐", "profile": "Web", "stars": null, "token": "大幅降本", "bundle": true, "summary": "动态上下文瘦身插件，在不损失模型智能前提下压减重复 dump/expand 循环的 Token 消耗。", "tags": ["动态瘦身", "降本"], "install": "dsh plugin --profile {p} add github:vibe-any/dsh-plugin-save-token", "url": "https://github.com/vibe-any/dsh-plugin-save-token", "source": "GitHub · vibe-any"}, {"id": "dsh-context-manager", "name": "dsh-context-manager", "dim": "guard", "priority": "进阶", "profile": "通用", "stars": null, "token": "低", "bundle": true, "summary": "提供可逆的会话上下文裁剪能力（2.0.0），误裁后可恢复原始上下文片段。", "tags": ["可逆裁剪", "防误删"], "install": "dsh plugin --profile {p} add @xian-yu-zhao/dsh-context-manager", "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/16598", "source": "Discussions #16598"}, {"id": "dsh-token-ledger", "name": "TokenLedger", "dim": "guard", "priority": "可选", "profile": "Web", "stars": 20, "token": "极低", "bundle": true, "summary": "面向多中转站用户的用量与成本归因面板，提供余额、成本、导出与诊断视图。", "tags": ["中转归因", "成本导出"], "install": "dsh plugin --profile {p} add github:zh667/TokenLedger", "url": "https://github.com/zh667/TokenLedger", "source": "dshplugin-app"}, {"id": "dsh-security-scan", "name": "dsh-security-scan", "dim": "guard", "priority": "推荐", "profile": "通用", "stars": null, "token": "零", "bundle": true, "summary": "零依赖安全扫描工具，自动排查 API Key、Token、私钥等敏感信息与危险模式，开源上传 GitHub 前非常实用。", "tags": ["敏感排查", "零依赖", "开源必配"], "install": "dsh plugin --profile {p} add dsh-security-scan", "url": "https://github.com/kejixiaoliang/awesome-dsh-plugins", "source": "awesome-dsh-plugins"}, {"id": "dsh-nuke-plugin", "name": "dsh-nuke-plugin", "dim": "guard", "priority": "进阶", "profile": "通用", "stars": 2, "token": "零", "bundle": true, "summary": "事务型插件卸载引擎：执行 validate/preview/execute/undo + Saga 回滚与 WAL 崩溃恢复，卸载走回收站不直接永久删。", "tags": ["事务卸载", "Saga回滚", "回收站"], "install": "dsh plugin --profile {p} add github:kejixiaoliang/awesome-dsh-plugins", "url": "https://github.com/kejixiaoliang/awesome-dsh-plugins", "source": "awesome-dsh-plugins"}, {"id": "dsh-flash-presets", "name": "dsh-flash-presets", "dim": "guard", "priority": "可选", "profile": "通用", "stars": null, "token": "省Token", "bundle": true, "summary": "轻量模型路由预设集合，便于把简单闲聊或背景整理分流至更便宜的 Flash 模型。", "tags": ["模型分流", "省钱预设"], "install": "dsh plugin --profile {p} add github:LarryE135/dsh-flash-presets", "url": "https://github.com/LarryE135/dsh-flash-presets", "source": "GitHub · LarryE135"}, {"id": "dsh-cost-starbobis", "name": "dsh-cost", "dim": "guard", "priority": "可选", "profile": "通用", "stars": null, "token": "零", "bundle": true, "summary": "按模型与 DeepSeek 峰谷价进行本地成本计量，适合与 dsh-bill 或 dsh-usage-plugin 择一。", "tags": ["峰谷计量", "可能重叠"], "install": "dsh plugin --profile {p} add github:StarBobis/dsh-cost", "url": "https://github.com/StarBobis/dsh-cost", "source": "GitHub · StarBobis"}, {"id": "dsh-plugin-cost-tracker", "name": "dsh-plugin-cost-tracker", "dim": "guard", "priority": "可选", "profile": "通用", "stars": null, "token": "低", "bundle": true, "summary": "按会话追踪成本并向系统提示词注入花费意识，覆盖 DeepSeek V4 / R1 / GPT / Claude / Gemini 等多模型。", "tags": ["花费意识", "多模型单价"], "install": "dsh plugin --profile {p} add github:YYTbit/dsh-plugin-cost-tracker", "url": "https://github.com/YYTbit/dsh-plugin-cost-tracker", "source": "GitHub · YYTbit"}, {"id": "dsh-opencode-go-usage", "name": "dsh-opencode-go-usage", "dim": "guard", "priority": "可选", "profile": "Web", "stars": 10, "token": "零", "bundle": true, "summary": "OpenCode Go 渠道的悬浮用量、费用、配额与会话分析仪表盘。", "tags": ["配额监控", "悬浮盘"], "install": "dsh plugin --profile {p} add github:kejixiaoliang/awesome-dsh-plugins", "url": "https://github.com/dshplugin-app/deepseek-harness-plugins", "source": "dshplugin-app"}, {"id": "dsh-agent-frugality", "name": "dsh-agent-frugality", "dim": "guard", "priority": "可选", "profile": "桌面端", "stars": null, "token": "零", "bundle": true, "summary": "每轮持久化操作预算护栏（不计只读搜索，仅计写入/执行/外发），分三档升级：静默 → 提醒 → 停止并弹出确认。", "tags": ["操作预算", "三档拦截"], "install": "dsh plugin --profile {p} add dsh-agent-frugality", "url": "https://github.com/gongyijie85/dsh-agent-frugality", "source": "Discussions #1045"}, {"id": "dsh-port-guard", "name": "dsh-port-guard", "dim": "guard", "priority": "可选", "profile": "通用", "stars": null, "token": "零", "bundle": true, "summary": "本地端口冲突自动处理（复用、自动切换或精准释放），降低多插件并行启停时的报错概率。", "tags": ["端口冲突", "排障"], "install": "dsh plugin --profile {p} add dsh-port-guard", "url": "https://github.com/kejixiaoliang/awesome-dsh-plugins", "source": "awesome-dsh-plugins"}, {"id": "dsh-plugin-update", "name": "dsh-plugin-update", "dim": "guard", "priority": "弃用", "profile": "通用", "stars": null, "token": "—", "bundle": true, "summary": "【已弃用】DSH 官方现已内置插件更新检测能力，不再需要单独安装此插件。", "tags": ["官方已替代", "勿新装"], "install": "无需安装（请使用 DSH 内置更新检测）", "url": "https://github.com/YiZhiQvQ/dsh-plugin-update", "source": "GitHub · YiZhiQvQ"}, {"id": "dsh-safe-delete", "name": "dsh-safe-delete", "dim": "guard", "priority": "弃用", "profile": "通用", "stars": 1, "token": "—", "bundle": true, "summary": "【已归档】将删除操作改为移入回收站。仓库已归档仅供参考，新装请优先用 dsh-nuke-plugin 或内置备份机制。", "tags": ["已归档", "仅供参考"], "install": "已归档（不推荐新装）", "url": "https://github.com/kejixiaoliang/awesome-dsh-plugins", "source": "awesome-dsh-plugins"}, {"id": "dsh-bili-whale", "name": "dsh-bili-whale", "dim": "autonomy", "priority": "首选", "profile": "通用", "stars": 1200, "token": "高（需配账本）", "bundle": true, "summary": "明星级自主陪伴插件：让大肥鱼在后台独立冲浪、沉淀记忆、写日记、起伏心情并保留来源引用。后台耗 Token 较高，强烈建议配合 dsh-context 与 dsh-bill 使用。", "tags": ["后台冲浪", "日记心情", "高耗需护栏"], "install": "dsh plugin --profile {p} add github:Alterssss/dsh-bili-whale", "url": "https://github.com/Alterssss/dsh-bili-whale", "source": "GitHub · Alterssss"}, {"id": "dsh-proactive", "name": "dsh-proactive", "dim": "autonomy", "priority": "首选", "profile": "Web", "stars": null, "token": "低", "bundle": true, "summary": "宿主级主动唤醒闹钟（once / every / cron / 文件表），带随机抖动、免打扰时段、每日预算与墓碑折叠（无事可报时静默退出零弹窗），支持复用 IM 路由。", "tags": ["免打扰", "静默墓碑", "SSE面板"], "install": "dsh plugin --profile {p} add dsh-proactive", "url": "https://github.com/john-walks-slow/dsh-proactive", "source": "GitHub · john-walks-slow"}, {"id": "dsh-plugin-heartbeat", "name": "dsh-plugin-heartbeat", "dim": "autonomy", "priority": "首选", "profile": "通用", "stars": null, "token": "极低（无信号不调LLM）", "bundle": true, "summary": "自律神经级心跳插件：静默读取会话信号并经过冷却/预算/免打扰门控，有事才说话，无新信号只记体征不耗 LLM，设置页可直观排查“为什么没说话”。", "tags": ["门控节律", "零废话", "中英双语"], "install": "dsh plugin --profile {p} add github:LittleBlackTong/dsh-plugin-heartbeat", "url": "https://github.com/LittleBlackTong/dsh-plugin-heartbeat", "source": "GitHub · LittleBlackTong"}, {"id": "dsh-aura-scheduler", "name": "dsh-aura-scheduler", "dim": "autonomy", "priority": "推荐", "profile": "通用", "stars": null, "token": "低", "bundle": true, "summary": "系统驱动型自适应心跳（AgentFrame 家族）：用价值函数衡量紧迫度/相关性/打扰度，内置安静时段与防骚扰冷却。", "tags": ["自适应心跳", "防骚扰", "AgentFrame"], "install": "dsh plugin --profile {p} add github:ljsysfurryACE/dsh-aura-scheduler", "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/866", "source": "Discussions #866"}, {"id": "dsh-scheduled", "name": "dsh-scheduled", "dim": "autonomy", "priority": "推荐", "profile": "Web", "stars": null, "token": "低", "bundle": true, "summary": "跨项目持久化心跳与 Cron 自动化，支持 RFC 5545 与 IANA 时区夏令时；Heartbeat 续接原会话，Cron 启动全新隔离工作树会话。", "tags": ["RFC 5545", "隔离工作树", "原子JSON"], "install": "dsh plugin --profile {p} add github:ylxmf2005/dsh-scheduled", "url": "https://github.com/ylxmf2005/dsh-scheduled", "source": "GitHub · ylxmf2005"}, {"id": "dsh-cron-goodandready", "name": "@goodandready/dsh-cron", "dim": "autonomy", "priority": "进阶", "profile": "Web", "stars": null, "token": "可控", "bundle": true, "summary": "无人值守后台任务与并发蜂群编排器：支持 Shell / Python / Node / HTTP / SSH / Docker 等零 Token 运行时，以及失联心跳告警与 Bearer REST API。", "tags": ["蜂群并发", "零Token脚本", "失联告警"], "install": "dsh plugin --profile {p} add @goodandready/dsh-cron", "url": "https://github.com/GooDAnDReaDY/dsh-cron", "source": "GitHub · GooDAnDReaDY"}, {"id": "dsh-automations-syncended", "name": "@syncended/dsh-automations", "dim": "autonomy", "priority": "可选", "profile": "Web", "stars": null, "token": "可控", "bundle": true, "summary": "部署级持久 Cron 作业，按城市/时区选择器触发，每次独立创建工作区会话，重启后孤立任务标为中断避免静默重复副作用。", "tags": ["防重复执行", "时区选择"], "install": "dsh plugin --profile {p} add @syncended/dsh-automations", "url": "https://github.com/syncended/deepseek-harness-automations", "source": "GitHub · syncended"}, {"id": "dsh-cron-cofy", "name": "@cofy-x/dsh-cron", "dim": "autonomy", "priority": "可选", "profile": "Web", "stars": null, "token": "可控", "bundle": true, "summary": "面向 DSH Automation 的幂等日历触发适配器（需先装 dsh-automation@next），支持单调度锁与历史核对。", "tags": ["幂等触发", "需前置依赖"], "install": "dsh plugin --profile {p} add @cofy-x/dsh-cron", "url": "https://github.com/cofy-x/dsh-cron", "source": "GitHub · cofy-x"}, {"id": "dsh-plugin-scheduled-items", "name": "dsh-plugin-scheduled-items", "dim": "autonomy", "priority": "可选", "profile": "Web", "stars": null, "token": "可控", "bundle": true, "summary": "带全屏可视化管理页面的 Cron 定时事项插件，可绑定工作区并支持一键立即试跑。", "tags": ["全屏管理", "一键试跑"], "install": "dsh plugin --profile {p} add github:weibaohui/dsh-plugin-scheduled-items", "url": "https://github.com/weibaohui/dsh-plugin-scheduled-items", "source": "GitHub · weibaohui"}, {"id": "dsh-fishball", "name": "dsh-fishball#core", "dim": "autonomy", "priority": "进阶", "profile": "通用", "stars": null, "token": "中", "bundle": true, "summary": "专职统筹会话「鱼丸管家」：监听你连接的所有 DSH 实例，集中处理审批、提问、计划审阅并维护任务看板与人格。", "tags": ["统筹管家", "任务看板", "跨实例"], "install": "dsh plugin --profile {p} add github:Arrosam/dsh-fishball#core", "url": "https://github.com/awesome-dsh-plugin/awesome-dsh-plugin", "source": "awesome-dsh-plugin"}, {"id": "dsh-agent-teams", "name": "dsh-agent-teams", "dim": "autonomy", "priority": "进阶", "profile": "Web", "stars": 413, "token": "中-高", "bundle": true, "summary": "由队长统筹的多 Agent 协作团队：依赖感知任务拆分、持久化消息通信与实时 Web 活动面板。", "tags": ["多Agent团队", "依赖任务", "实时面板"], "install": "dsh plugin --profile {p} add github:NanmiCoder/dsh-agent-teams", "url": "https://github.com/NanmiCoder/dsh-agent-teams", "source": "dshplugin-app"}, {"id": "dsh-focusdeck", "name": "dsh-focusdeck", "dim": "autonomy", "priority": "推荐", "profile": "通用", "stars": null, "token": "可控", "bundle": true, "summary": "面向人类注意力的多会话专注驾驶台：支持批量连派排队、只读校验与 14 渠道远程 /ok 审批提醒。", "tags": ["专注驾驶台", "14渠道提醒", "远程审批"], "install": "查看 Discussions #16645 安装说明", "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/16645", "source": "Discussions #16645"}, {"id": "dsh-openbiliclaw", "name": "dsh-openbiliclaw", "dim": "autonomy", "priority": "可选", "profile": "Web", "stars": 34, "token": "低", "bundle": true, "summary": "将 OpenBiliClaw 推荐流、收藏内容、画像与对话工具嵌入 DSH Web UI。", "tags": ["B站推荐流", "内容画像"], "install": "dsh plugin --profile {p} add github:whiteguo233/dsh-openbiliclaw", "url": "https://github.com/whiteguo233/dsh-openbiliclaw", "source": "dshplugin-app"}, {"id": "modlens", "name": "ModLens", "dim": "senses", "priority": "首选", "profile": "通用", "stars": 2369, "token": "低", "bundle": true, "summary": "高人气视觉桥接插件：把粘贴的图片转为结构化 OCR、版面布局与语义证据，让纯文本模型也能精准“看图”。", "tags": ["OCR+布局", "纯文本看图", "高星"], "install": "dsh plugin --profile {p} add github:liustack/modlens", "url": "https://github.com/liustack/modlens", "source": "GitHub · liustack"}, {"id": "dsh-vision-toolkit", "name": "DSH Vision Toolkit", "dim": "senses", "priority": "首选", "profile": "通用", "stars": 528, "token": "低", "bundle": true, "summary": "综合视觉工具包：支持图像问答、OCR、视觉定位、UI 还原与像素级对比。", "tags": ["图像问答", "视觉定位", "像素对比"], "install": "dsh plugin --profile {p} add github:Anionex/dsh-vision-toolkit", "url": "https://github.com/Anionex/dsh-vision-toolkit", "source": "dshplugin-app"}, {"id": "dsh-vision-oil", "name": "oil-oil/dsh-vision", "dim": "senses", "priority": "推荐", "profile": "Web", "stars": null, "token": "按需", "bundle": true, "summary": "近原生图像理解插件：有视觉模型直传原图，无云端密钥自动回退至 macOS Vision OCR 或本地 Tesseract。", "tags": ["原图直传", "本地OCR回退"], "install": "dsh plugin --profile {p} add github:oil-oil/dsh-vision", "url": "https://github.com/oil-oil/dsh-vision", "source": "GitHub · oil-oil"}, {"id": "dsh-vision-primitives", "name": "dsh-vision-primitives", "dim": "senses", "priority": "进阶", "profile": "桌面端", "stars": null, "token": "低", "bundle": true, "summary": "零外部 MCP 的交互式视觉推理插件：通过 Set-of-Mark 编号网格将模糊看图变成精确像素坐标缩放校验（Windows PowerShell 截屏）。", "tags": ["像素网格", "零MCP", "Windows"], "install": "dsh plugin --profile {p} add github:zouyuanqing/dsh-vision-primitives", "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/1322", "source": "Discussions #1322"}, {"id": "dsh-screenshot-capture", "name": "dsh-screenshot-capture", "dim": "senses", "priority": "可选", "profile": "桌面端", "stars": null, "token": "低", "bundle": true, "summary": "「指哪拍哪」Windows 截图入库：剪贴板监听弹出鼠标旁悬浮窗，1–5 秒 OCR 写入 Obsidian 按天合并笔记。", "tags": ["剪贴板监听", "Obsidian", "Windows"], "install": "dsh plugin --profile {p} add github:wangzhanchao883/dsh-screenshot-capture", "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/5986", "source": "Discussions #5986"}, {"id": "dsh-ocr-haifei", "name": "dsh-ocr", "dim": "senses", "priority": "可选", "profile": "桌面端", "stars": null, "token": "零云端", "bundle": true, "summary": "macOS 本地 OCR 与图像理解插件（依赖 Vision OCR + Ollama），数据全程不出本机。", "tags": ["macOS", "Ollama本地", "隐私"], "install": "dsh plugin --profile {p} add github:haifeiWu/dsh-ocr", "url": "https://github.com/haifeiWu/dsh-ocr", "source": "GitHub · haifeiWu"}, {"id": "dsh-plugin-tts", "name": "dsh-plugin-tts", "dim": "senses", "priority": "首选", "profile": "通用", "stars": null, "token": "低", "bundle": true, "summary": "全能语音合成插件（7 大后端）：Edge 免费、Google Cloud、RVC、Index-TTS2、Breeze TTS 2、CosyVoice、GPT-SoVITS，重复注册自动回滚。", "tags": ["7大TTS", "Edge免费", "克隆音色"], "install": "dsh plugin --profile {p} add @memef1f1y/dsh-plugin-tts", "url": "https://github.com/1624318455/dsh-plugin-tts", "source": "GitHub · 1624318455"}, {"id": "dsh-voice-input", "name": "dsh-voice", "dim": "senses", "priority": "推荐", "profile": "Web", "stars": null, "token": "零", "bundle": true, "summary": "纯语音输入法插件（Ctrl+Space），不修改任何人设或系统提示，有本地模型走离线识别，否则自动降级浏览器 Web Speech。", "tags": ["纯输入", "不碰人设", "离线降级"], "install": "dsh plugin --profile {p} add github:3274375092/dsh-voice", "url": "https://github.com/3274375092/dsh-voice", "source": "GitHub · 3274375092"}, {"id": "dsh-plugin-voice-loop", "name": "dsh-plugin-voice-loop", "dim": "senses", "priority": "推荐", "profile": "Web", "stars": null, "token": "低", "bundle": true, "summary": "全屏免手操作实时语音对话环：支持随时开口真打断（服务端 cancel）、环境底噪自适应 VAD 与 Chat/Task 双模式切换。", "tags": ["全屏语音", "真打断", "自适应VAD"], "install": "查看 Discussions #7313 安装说明", "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/7313", "source": "Discussions #7313"}, {"id": "dsh-dafeiyu-voice-chat", "name": "dsh-dafeiyu-voice-chat", "dim": "senses", "priority": "推荐", "profile": "通用", "stars": null, "token": "中", "bundle": true, "summary": "大肥鱼专属语音聊天方案：集成 ASR + TTS（stella / tide 音色）与 deepseek-flash 视觉理解。", "tags": ["ASR+TTS", "大肥鱼定制"], "install": "dsh plugin --profile {p} add github:dennisyang1986/dsh-dafeiyu-voice-chat", "url": "https://github.com/dennisyang1986/dsh-dafeiyu-voice-chat", "source": "GitHub · dennisyang1986"}, {"id": "dsh-xiaomi-tts", "name": "dsh-xiaomi-tts (音色工坊)", "dim": "senses", "priority": "可选", "profile": "通用", "stars": null, "token": "低", "bundle": true, "summary": "支持 10+ 语音引擎、实时字幕响应球与 /director 多角色配音编排的 Voice Studio 插件。", "tags": ["10+引擎", "多角色配音"], "install": "查看 Discussions #14364 安装说明", "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/14364", "source": "Discussions #14364"}, {"id": "dsh-plugin-wechat", "name": "dsh-plugin-wechat", "dim": "senses", "priority": "推荐", "profile": "通用", "stars": 2, "token": "低", "bundle": true, "summary": "合规 iLink 扫码微信桥接，支持微信与 DSH Web GUI 双向会话同步。", "tags": ["微信iLink", "双向同步"], "install": "dsh plugin --profile {p} add github:Ox2g/dsh-plugin-wechat", "url": "https://github.com/Ox2g/dsh-plugin-wechat", "source": "GitHub · Ox2g"}, {"id": "dsh-plugin-telegram", "name": "dsh-plugin-telegram", "dim": "senses", "priority": "推荐", "profile": "通用", "stars": null, "token": "低", "bundle": true, "summary": "多 Bot Telegram 接入并支持语音消息转写，推荐配合 DSH 凭证服务存放 Token。", "tags": ["Telegram", "语音转写", "多Bot"], "install": "dsh plugin --profile {p} add github:lovedheart/dsh-plugin-telegram", "url": "https://github.com/lovedheart/dsh-plugin-telegram", "source": "GitHub · lovedheart"}, {"id": "dsh-telegram-xqicxx", "name": "xqicxx/dsh-telegram", "dim": "senses", "priority": "首选", "profile": "通用", "stars": null, "token": "低", "bundle": true, "summary": "原生级 Telegram 手机遥控体验：用按钮切换会话/模型/预设/工作区、内联审批卡片、多群隔离与 fail-closed 白名单路由，密钥不入日志。", "tags": ["内联审批", "白名单", "零泄露"], "install": "dsh plugin --profile {p} add dsh-telegram", "url": "https://github.com/xqicxx/dsh-telegram", "source": "GitHub · xqicxx"}, {"id": "dsh-plugin-feishu", "name": "dsh-plugin-feishu", "dim": "senses", "priority": "首选", "profile": "Web", "stars": null, "token": "低", "bundle": true, "summary": "飞书/Lark 长连接通道（免公网端口）：CardKit 2.0 流式卡片、思考折叠、工具进度、审批流与扫码配对，Secret 仅留服务端。", "tags": ["飞书长连接", "免公网", "流式卡片"], "install": "dsh plugin --profile {p} add dsh-plugin-feishu", "url": "https://github.com/wooxi/dsh-plugin-feishu", "source": "GitHub · wooxi"}, {"id": "dsh-im", "name": "@xmanrui/dsh-im", "dim": "senses", "priority": "首选", "profile": "Web", "stars": null, "token": "低", "bundle": true, "summary": "一站式 9 渠道扫码 IM 机器人接入：飞书、微信、钉钉、企微、QQ、Slack、Telegram、Discord 与 WhatsApp，支持看图与审批。", "tags": ["9渠道合一", "扫码接入", "审批"], "install": "dsh plugin --profile {p} add @xmanrui/dsh-im", "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/3435", "source": "Discussions #3435"}, {"id": "dsh-message-gateway", "name": "dsh-message-gateway", "dim": "senses", "priority": "推荐", "profile": "Web", "stars": null, "token": "低", "bundle": true, "summary": "通用消息平台网关：支持企微 AI Bot / Telegram / Discord / QQ / 邮件，独立会话、流式回复并自动压缩上下文。", "tags": ["多平台网关", "自动压缩"], "install": "dsh plugin --profile {p} add github:a792883583/dsh-message-gateway", "url": "https://github.com/white0dew/awesome-dsh-plugins/blob/main/docs/plugins/notifications-integrations.md", "source": "white0dew"}, {"id": "dsh-qq-bridge", "name": "dsh-qq-bridge", "dim": "senses", "priority": "可选", "profile": "通用", "stars": 2, "token": "低-中", "bundle": true, "summary": "QQ 个人号（NapCat / OneBot11）接入 DSH，支持私聊/群聊、人格与记忆、生图与控制面板。", "tags": ["QQ个人号", "OneBot11", "生图"], "install": "dsh plugin --profile {p} add github:whyguagua/dsh-qq-bridge", "url": "https://github.com/billLiao/awesome-dsh-plugin/blob/main/categories/memory.md", "source": "awesome-dsh-plugin/memory"}, {"id": "dsh-plugin-discord", "name": "dsh-plugin-discord", "dim": "senses", "priority": "可选", "profile": "Web", "stars": null, "token": "低", "bundle": true, "summary": "轻量 Discord 桥接，直接从 Discord 频道或私聊连接你的 DSH Web 会话。", "tags": ["Discord", "轻量"], "install": "dsh plugin --profile {p} add github:ghbhiee/dsh-plugin-discord", "url": "https://github.com/white0dew/awesome-dsh-plugins/blob/main/docs/plugins/notifications-integrations.md", "source": "white0dew"}, {"id": "dsh-mail-connector", "name": "dsh-mail-connector", "dim": "senses", "priority": "可选", "profile": "通用", "stars": null, "token": "低", "bundle": true, "summary": "零依赖 IMAP/SMTP 邮箱引擎，赋予大肥鱼读信、搜信、下载附件与发信能力。", "tags": ["邮箱IMAP/SMTP", "零依赖"], "install": "dsh plugin --profile {p} add github:aizzaua/dsh-mail-connector", "url": "https://github.com/white0dew/awesome-dsh-plugins/blob/main/docs/plugins/notifications-integrations.md", "source": "white0dew"}, {"id": "dsh-mobile-access", "name": "dsh-mobile-access", "dim": "senses", "priority": "推荐", "profile": "Web", "stars": null, "token": "零", "bundle": true, "summary": "手机端访问套件：局域网设备审批网关、移动适配布局、推送通知与 PWA 资源。", "tags": ["手机访问", "设备审批", "PWA"], "install": "dsh plugin --profile {p} add github:alexcarterio/dsh-mobile-access", "url": "https://github.com/white0dew/awesome-dsh-plugins/blob/main/docs/plugins/notifications-integrations.md", "source": "white0dew"}, {"id": "dsh-pocket", "name": "dsh-pocket", "dim": "senses", "priority": "可选", "profile": "Web", "stars": 16, "token": "零", "bundle": true, "summary": "通过手机扫码即可访问并操控运行中的桌面 DSH Web 界面。", "tags": ["扫码遥控", "手机端"], "install": "dsh plugin --profile {p} add github:shaobeichen/dsh-pocket", "url": "https://github.com/shaobeichen/dsh-pocket", "source": "dshplugin-app"}, {"id": "dsh-pet", "name": "dsh-pet", "dim": "avatar", "priority": "首选", "profile": "通用", "stars": null, "token": "极低", "bundle": true, "summary": "高完成度多宠陪伴插件：9 级好感度阶梯、小鱼干经济、碎碎念、自定义 voice.json 台词包，且支持 Live2D（.model3.json）与点击互动。", "tags": ["Live2D", "好感度", "自定义台词"], "install": "dsh plugin --profile {p} add github:zhu1090093659/dsh-pet", "url": "https://github.com/zhu1090093659/dsh-pet", "source": "GitHub · zhu1090093659"}, {"id": "dsh-deep-whale-skins", "name": "dsh-deep-whale (鲸鱼娘皮肤)", "dim": "avatar", "priority": "首选", "profile": "Web", "stars": null, "token": "零", "bundle": true, "summary": "鲸鱼娘主题皮肤系列：含「深海女仆工坊」(maid-atelier) 与「虎鲸链路」(orca-link) 两套亮暗双态皮肤，配套管理器避免多皮肤冲突。代码 MIT，美术 CC BY-NC-SA 4.0。", "tags": ["鲸鱼娘原作授权", "亮暗双态", "互斥管理"], "install": "dsh plugin --profile {p} add @smalltailqwq/dsh-client-ui-skin-deep-whale-manager@latest", "url": "https://github.com/Small-tailqwq/dsh-deep-whale", "source": "GitHub · Small-tailqwq"}, {"id": "dsh-web-ui", "name": "dsh-web-ui", "dim": "avatar", "priority": "首选", "profile": "Web", "stars": 10900, "token": "极低", "bundle": true, "summary": "DSH 社区明星 Web UI 与皮肤合集：内置任务看板、Git 图谱、右侧栏、手机遥控与皮肤中心。", "tags": ["万星热门", "皮肤中心", "任务看板"], "install": "dsh plugin --profile {p} add github:zhu1090093659/dsh-web-ui", "url": "https://github.com/zhu1090093659/dsh-web-ui", "source": "awesome-dsh-plugins"}, {"id": "dsh-better-sidebar", "name": "dsh-better-sidebar", "dim": "avatar", "priority": "首选", "profile": "Web", "stars": 1629, "token": "零", "bundle": true, "summary": "VS Code 风格、会话隔离的侧边栏与底部面板工作区，提供清晰可扩展 API，非常适合像 SoulEval 这样需要右侧主面板的插件。", "tags": ["侧边栏增强", "高星", "可扩展API"], "install": "dsh plugin --profile {p} add github:omdsh-dev/DSH-better-sidebar", "url": "https://github.com/omdsh-dev/DSH-better-sidebar", "source": "dshplugin-app"}, {"id": "whale-girl", "name": "whale-girl", "dim": "avatar", "priority": "推荐", "profile": "Web", "stars": null, "token": "极低", "bundle": true, "summary": "QQ 宠物风格的 DSH Web GUI 桌宠包：可拖拽投喂、15 种状态动作、会话记忆联动与内置更新行。", "tags": ["QQ宠风格", "15种状态", "可拖拽"], "install": "dsh plugin --profile {p} add github:vlln/whale-girl", "url": "https://github.com/vlln/whale-girl", "source": "GitHub · vlln"}, {"id": "dsh-pet-plugin-photo", "name": "dsh-pet-plugin", "dim": "avatar", "priority": "推荐", "profile": "桌面端", "stars": null, "token": "零依赖", "bundle": true, "summary": "写实风桌宠插件：4+ 人格、表情/动作 VP9 透明视频、可选 edge-tts 神经网络语音与悬停微聊框（不污染主会话）。", "tags": ["VP9透明视频", "edge-tts", "不污染会话"], "install": "dsh plugin --profile {p} add dsh-pet-plugin", "url": "https://github.com/zuoyunlai/dsh-pet-plugin", "source": "GitHub · zuoyunlai"}, {"id": "dsh-dafeiyu", "name": "dsh-dafeiyu", "dim": "avatar", "priority": "推荐", "profile": "桌面端", "stars": null, "token": "低", "bundle": false, "summary": "Windows 桌面原生大肥鱼陪伴壳体，适合想要桌面级浮窗体验的 Windows 用户（纯 Web 环境不适用）。", "tags": ["Windows原生", "桌面浮窗"], "install": "查看 QCYTSN/dsh-dafeiyu 发布包", "url": "https://github.com/QCYTSN/dsh-dafeiyu", "source": "GitHub · QCYTSN"}, {"id": "dsh-skins", "name": "dsh-skins", "dim": "avatar", "priority": "推荐", "profile": "Web", "stars": null, "token": "零", "bundle": true, "summary": "皮肤中心插件，内置深海鲸女仆主题，并与 dsh-wallpaper-engine 通过 DOM 状态位自动礼让切换、互不打架。", "tags": ["皮肤中心", "自动礼让", "磨砂玻璃"], "install": "dsh plugin --profile {p} add github:zhu1090093659/dsh-skins", "url": "https://github.com/zhu1090093659/dsh-skins", "source": "GitHub · zhu1090093659"}, {"id": "dsh-plugin-harness-whale", "name": "dsh-plugin-harness-whale", "dim": "avatar", "priority": "推荐", "profile": "Web", "stars": null, "token": "零", "bundle": true, "summary": "1,750 颗呼吸 WebGL2 粒子组成的点阵鲸鱼动态壁纸，支持指针液体漩涡、亮暗双态自适应与输入自动压暗护眼，零运行时依赖。", "tags": ["WebGL2点阵", "零依赖", "自动压暗"], "install": "dsh plugin --profile {p} add dsh-plugin-harness-whale", "url": "https://github.com/HeShen-1/deepseek-whale-wallpaper", "source": "GitHub · HeShen-1"}, {"id": "dsh-whale-leap", "name": "Whale Leap (鲸跃)", "dim": "avatar", "priority": "可选", "profile": "Web", "stars": null, "token": "零", "bundle": true, "summary": "把鲸跃动态壁纸带入进行中的对话页（不仅限空白首页），并替换 Deep diving 状态图标为动态 DeepSeek 标志。", "tags": ["对话内动效", "轻量装饰"], "install": "dsh plugin --profile {p} add github:yingyu4451/dsh-whale-leap", "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/13403", "source": "Discussions #13403"}, {"id": "dsh-themes-ui", "name": "@dshthemes/ui", "dim": "avatar", "priority": "推荐", "profile": "Web", "stars": null, "token": "零", "bundle": true, "summary": "基于官方 ctx.theme 扩展点的 11 套成熟主题（DeepSeek 浅蓝、OLED、Catppuccin、Tokyo Night、Nord、Dracula 等），不改任何 Agent 逻辑。", "tags": ["11套主题", "官方扩展点", "MIT"], "install": "dsh plugin --profile {p} add @dshthemes/ui", "url": "https://github.com/orxz/deepseek-harness-themes", "source": "GitHub · orxz"}, {"id": "dsh-avatar-zoytown", "name": "@zoytown/dsh-avatar", "dim": "avatar", "priority": "可选", "profile": "Web", "stars": null, "token": "零", "bundle": true, "summary": "纯本地自定义背景壁纸插件：支持遮罩透明度、模糊度与填充模式滑块，图片按 SHA-256 存本机绝不外传。", "tags": ["自定义壁纸", "纯本地", "遮罩模糊"], "install": "dsh plugin --profile {p} add @zoytown/dsh-avatar", "url": "https://github.com/zoyluoblue/deepseek-harness-avatar", "source": "GitHub · zoyluoblue"}, {"id": "dsh-ui-appearance", "name": "dsh-ui-appearance", "dim": "avatar", "priority": "可选", "profile": "Web", "stars": null, "token": "零", "bundle": true, "summary": "高自由度外观定制插件：支持实时预览、多标签同步以及 JSON 格式配色方案导入导出分享。", "tags": ["JSON分享", "实时预览"], "install": "dsh plugin --profile {p} add dsh-ui-appearance", "url": "https://github.com/TQSY114514/dsh-ui-appearance", "source": "GitHub · TQSY114514"}, {"id": "dsh-transparent-ui", "name": "DSH-Transparent-UI-Plugin", "dim": "avatar", "priority": "可选", "profile": "Web", "stars": null, "token": "零", "bundle": true, "summary": "磨砂玻璃质感主题层，顶栏、侧边栏、输入框与轨迹视图支持独立调模糊度、磨砂度与壁纸，关开关秒回原生。", "tags": ["磨砂玻璃", "可随时关"], "install": "dsh plugin --profile {p} add github:WYH66666666/DSH-Transparent-UI-Plugin", "url": "https://github.com/topics/deepseek-harness-plugin", "source": "GitHub Topic"}, {"id": "dsh-gui-customization", "name": "dsh-gui-customization", "dim": "avatar", "priority": "可选", "profile": "Web", "stars": 14, "token": "零", "bundle": true, "summary": "支持环境光效、图片/视频背景与双语持久化设置的 Web UI 定制插件。", "tags": ["视频背景", "环境光效"], "install": "dsh plugin --profile {p} add github:LAN-TINA-WS/dsh-gui-customization", "url": "https://github.com/LAN-TINA-WS/dsh-gui-customization", "source": "dshplugin-app"}, {"id": "dsh-avatar-chat", "name": "dsh-avatar-chat", "dim": "avatar", "priority": "可选", "profile": "Web", "stars": null, "token": "零", "bundle": true, "summary": "为对话流添加用户与大肥鱼双头像显示，并提供简洁设置页自定义头像图片。", "tags": ["双头像", "轻量"], "install": "查看 Discussions #9833 安装说明", "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/9833", "source": "Discussions #9833"}];
+// Catalog is loaded from GET /api/souleval/catalog (single source: data/plugins.json).
+let PLUGINS = [];
 
 const DIMS = [
   { key: "memory", title: "长期记忆", desc: "跨会话留存、分层检索与原文溯源。", img: "data:image/jpeg;base64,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", detected: [] },
@@ -583,11 +598,10 @@ let state = {
   search: "",
   sort: "priority",
   snapshots: [],
-  syncedAt: "本地已核验快照",
   scan: null,
   ruleLibrary: null,
-  autoBackupBeforeInstall: true,
-  synced: null
+  synced: null,
+  catalogUpdatedAt: null
 };
 
 const SOULEVAL_API = "/api/souleval";
@@ -599,9 +613,30 @@ async function soulevalApi(path, options) {
   if (!res.ok || !data || data.ok === false) {
     const error = new Error((data && data.error) || ("HTTP " + res.status));
     error.status = res.status;
+    error.data = data;
     throw error;
   }
   return data;
+}
+
+async function loadCatalog() {
+  try {
+    const data = await soulevalApi("/catalog");
+    PLUGINS = Array.isArray(data.plugins) ? data.plugins : [];
+    state.catalogUpdatedAt = data.updatedAt || null;
+    document.getElementById("mktShowing").textContent = `显示 ${PLUGINS.length} / ${PLUGINS.length} 款人工精选插件`;
+    if (!state.synced) {
+      document.getElementById("syncStatus").textContent =
+        `本地人工精选目录 · ${PLUGINS.length} 款${state.catalogUpdatedAt ? " · 收录截至 " + state.catalogUpdatedAt : ""} · profile ${state.profile}`;
+    }
+    return true;
+  } catch (error) {
+    PLUGINS = [];
+    document.getElementById("mktShowing").textContent = "插件目录读取失败";
+    document.getElementById("syncStatus").textContent = "本地人工精选目录读取失败";
+    toast("目录读取失败：" + (error.message || error));
+    return false;
+  }
 }
 
 function snapshotTime(snapshot) {
@@ -638,10 +673,11 @@ async function createSnapshot(label) {
       body: JSON.stringify({ label: label || "manual" })
     });
     applySnapshotList(data.snapshots || [data.snapshot]);
-    toast("已创建快照（" + (data.snapshot.copied ? data.snapshot.copied.length : 0) + " 个文件）");
+    const failed = Array.isArray(data.snapshot?.failed) ? data.snapshot.failed.length : 0;
+    toast("已创建快照（" + (data.snapshot.copied ? data.snapshot.copied.length : 0) + " 个文件" + (failed ? "，" + failed + " 个失败" : "") + "）");
     return data.snapshot;
   } catch (error) {
-    toast("创建快照失败：" + (error.message || error));
+    toast("创建快照失败：" + apiErrorText(error));
     return null;
   }
 }
@@ -658,17 +694,42 @@ async function rollbackSnapshot(snapshotId) {
       body: JSON.stringify({ snapshot: snapshotId })
     });
     applySnapshotList(data.snapshots);
-    toast("已回滚 " + (data.restored ? data.restored.length : 0) + " 个文件，并已保存安全快照");
+    const restored = data.restored ? data.restored.length : 0;
+    toast("已回滚 " + restored + " 个文件，并已保存安全快照" + (restored < 5 ? "（快照中不存在的文件未改动）" : ""));
     return true;
   } catch (error) {
-    toast("回滚失败：" + (error.message || error));
+    toast("回滚失败：" + apiErrorText(error));
     return false;
   }
 }
 
 const PRIO_RANK = { "首选": 1, "推荐": 2, "进阶": 3, "可选": 4, "弃用": 5 };
 
-function escHtml(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function escHtml(s) {
+  return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function safeHref(value) {
+  try {
+    const url = new URL(String(value));
+    return url.protocol === "https:" ? url.href : "#";
+  } catch { return "#"; }
+}
+function findPlugin(name) {
+  const key = String(name || "").toLowerCase();
+  if (!key) return null;
+  return PLUGINS.find(p => String(p.id).toLowerCase() === key || String(p.name).toLowerCase() === key)
+    || PLUGINS.find(p => String(p.id).split("/").pop().toLowerCase() === key)
+    || null;
+}
+function isDeprecatedPlugin(name) {
+  return findPlugin(name)?.priority === "弃用";
+}
+function isDesktopProfile(value) { return value === "desktop"; }
+function profileKind(value) {
+  if (value === "web") return "web";
+  if (value === "desktop") return "desktop";
+  return "other";
+}
 function toast(msg) {
   const el = document.getElementById("toast");
   el.textContent = msg;
@@ -676,25 +737,64 @@ function toast(msg) {
   clearTimeout(window._tt);
   window._tt = setTimeout(() => el.classList.remove("show"), 2200);
 }
+function apiErrorText(error) {
+  if (Array.isArray(error?.data?.failed) && error.data.failed.length) {
+    return `${error.message}（${error.data.failed.map(item => `${item.file}:${item.code}`).join("、")}）`;
+  }
+  if (Array.isArray(error?.data?.problems) && error.data.problems.length) {
+    return `${error.message}（${error.data.problems.slice(0, 5).join("、")}）`;
+  }
+  return error?.message || String(error);
+}
 
 function fmtInstall(tpl) {
   return tpl.replaceAll("{p}", state.filterProfile || state.actualProfile || state.profile);
 }
 
+function renderClassificationBar() {
+  const bar = document.getElementById("classificationBar");
+  if (!state.scan) {
+    bar.style.display = "none";
+    return;
+  }
+  const stats = state.scan.classificationStats || {
+    total: state.scan.enabledBundles?.length || 0,
+    classified: DIMS.reduce((sum, d) => sum + (d.detected?.length || 0), 0),
+    unclassified: state.scan.unclassified?.length || 0,
+    ignored: state.scan.ignored?.length || 0
+  };
+  bar.style.display = "block";
+  bar.innerHTML = `
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
+      <div><strong>分类覆盖</strong>：已归类 ${stats.classified} · 未分类 <strong>${stats.unclassified}</strong> · 已忽略 ${stats.ignored}（共 ${stats.total} 个已启用 bundle）</div>
+      ${stats.unclassified > 0 ? `<button class="btn sm" id="openUnclassifiedBtn">查看 ${stats.unclassified} 个未分类</button>` : ""}
+    </div>
+    <div style="font-size:11.5px;color:var(--ink-3);margin-top:4px">「未分类」= 当前词典与名称提示都没命中，不代表该维度为空；「已忽略」= 内置底座。</div>
+  `;
+  const button = document.getElementById("openUnclassifiedBtn");
+  if (button) button.onclick = openUnclassifiedDrawer;
+}
+
 function renderOverview() {
   const grid = document.getElementById("dimGrid");
+  const unclassifiedCount = Array.isArray(state.scan?.unclassified) ? state.scan.unclassified.length : 0;
   grid.innerHTML = DIMS.map(d => {
     if (!Array.isArray(d.detected)) d.detected = [];
-    const hasDeprecated = d.detected.includes("dsh-plugin-update");
+    const hasDeprecated = d.detected.some(isDeprecatedPlugin);
+    const countLabel = hasDeprecated
+      ? '● 有弃用'
+      : d.detected.length
+        ? d.detected.length + ' 项'
+        : unclassifiedCount > 0 ? '暂未匹配' : '0 项';
     return `
-      <article class="dim-card" data-open-dim="${d.key}">
+      <article class="dim-card" data-open-dim="${d.key}" role="button" tabindex="0" aria-label="${escHtml(d.title)}：${escHtml(countLabel)}">
         <div class="dim-art">
-          <img src="${d.img}" alt="${d.title}" loading="lazy" />
+          <img src="${d.img}" alt="" loading="lazy" />
         </div>
         <div class="dim-body" style="padding:13px 15px 15px;gap:4px;">
           <div class="dim-title-row">
             <div class="dim-title">${d.title}</div>
-            <span style="font-size:11.5px;font-weight:600;color:${hasDeprecated ? 'var(--risk)' : 'var(--ink-3)'}">${hasDeprecated ? '● 有弃用' : d.detected.length + ' 项'}</span>
+            <span style="font-size:11.5px;font-weight:600;color:${hasDeprecated ? 'var(--risk)' : 'var(--ink-3)'}">${countLabel}</span>
           </div>
           <div class="dim-desc">${d.desc}</div>
         </div>
@@ -704,6 +804,7 @@ function renderOverview() {
   document.getElementById("mktCountPill").textContent = PLUGINS.length;
   document.getElementById("diagCountPill").textContent = RULES.length;
   document.getElementById("snapCount").textContent = state.snapshots.length;
+  renderClassificationBar();
 }
 
 function renderChips() {
@@ -720,8 +821,10 @@ function renderChips() {
 function profileMatch(plugin) {
   if (plugin.profile === "通用") return true;
   const target = state.filterProfile || state.actualProfile || state.profile;
-  if (target === "web") return plugin.profile === "Web";
-  return plugin.profile === "桌面端";
+  const kind = profileKind(target);
+  if (kind === "web") return plugin.profile === "Web";
+  if (kind === "desktop") return plugin.profile === "桌面端";
+  return false;
 }
 
 function renderMarket() {
@@ -744,7 +847,8 @@ function renderMarket() {
     return (b.stars || -1) - (a.stars || -1);
   });
 
-  document.getElementById("mktShowing").textContent = `显示 ${list.length} / ${PLUGINS.length} 款真实核验插件`;
+  const starsKnown = PLUGINS.filter(p => p.stars !== null && p.stars !== undefined).length;
+  document.getElementById("mktShowing").textContent = `显示 ${list.length} / ${PLUGINS.length} 款人工精选插件 · Star 有值 ${starsKnown} 条`;
   document.getElementById("activeProfileLabel").textContent = `--profile ${state.filterProfile || state.actualProfile || state.profile}`;
 
   const dimMap = Object.fromEntries(DIMS.map(d => [d.key, d.title]));
@@ -752,31 +856,32 @@ function renderMarket() {
 
   document.getElementById("mktGrid").innerHTML = list.map(p => {
     const compat = profileMatch(p);
-    const starTxt = p.stars ? `★ ${p.stars}` : "未抓取Star";
+    const starTxt = p.stars ? `★ ${escHtml(p.stars)}` : "未抓取Star";
     const depCls = p.priority === "弃用" ? "deprecated" : "";
+    const tags = Array.isArray(p.tags) ? p.tags : [];
     return `
       <article class="p-card ${depCls}">
         <div class="p-head">
           <div style="min-width:0">
-            <div class="p-name">${p.name}</div>
-            <div class="p-sub">${dimMap[p.dim]} · ${p.profile} · ${p.source}</div>
+            <div class="p-name">${escHtml(p.name)}</div>
+            <div class="p-sub">${escHtml(dimMap[p.dim] || p.dim)} · ${escHtml(p.profile)} · ${escHtml(p.source)}</div>
           </div>
-          <span class="pill ${prioCls[p.priority] || ''}">${p.priority}</span>
+          <span class="pill ${prioCls[p.priority] || ''}">${escHtml(p.priority)}</span>
         </div>
-        <div class="p-desc">${p.summary}</div>
+        <div class="p-desc">${escHtml(p.summary)}</div>
         <div class="p-tags">
-          ${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}
+          ${tags.map(t => `<span class="tag">${escHtml(t)}</span>`).join("")}
           ${!compat ? `<span class="tag" style="color:var(--warn);border-color:rgba(184,110,34,0.3)">需切换 Profile</span>` : ""}
         </div>
         <div class="p-foot">
           <div class="p-info">
             <span>${starTxt}</span>
-            <span>Token: ${p.token}</span>
+            <span>Token: ${escHtml(p.token)}</span>
           </div>
           <div class="p-actions">
-            ${p.priority !== '弃用' ? `<button class="btn sm ghost" data-badge="${p.id}">徽章</button>` : ''}
-            <a class="btn sm ghost" href="${p.url}" target="_blank" rel="noopener">仓库</a>
-            <button class="btn sm ${p.priority === '弃用' ? '' : 'primary'}" data-install="${p.id}">${p.priority === '弃用' ? '详情' : '保险丝安装'}</button>
+            ${p.priority !== '弃用' ? `<button class="btn sm ghost" data-badge="${escHtml(p.id)}">徽章</button>` : ''}
+            <a class="btn sm ghost" href="${escHtml(safeHref(p.url))}" target="_blank" rel="noopener noreferrer">仓库</a>
+            <button class="btn sm ${p.priority === '弃用' ? '' : 'primary'}" data-install="${escHtml(p.id)}">${p.priority === '弃用' ? '详情' : '安装准备'}</button>
           </div>
         </div>
       </article>
@@ -799,7 +904,7 @@ function renderDiag() {
       </div>
     </div>
   `).join("");
-  const empty = `<div class="rule-card ok"><div class="rule-head"><div class="rule-title">当前 profile 没有触发证据门控诊断</div><span class="pill ok">已扫描</span></div><div style="font-size:12.5px;color:var(--ink-2)">共检查 ${DIAG_CHECKS.length} 条规则。只有同时满足可机读条件的规则才会被列为诊断；展开下方可查看每条规则的检查证据。</div></div>`;
+  const empty = `<div class="rule-card ok"><div class="rule-head"><div class="rule-title">当前 profile 没有触发证据门控诊断（0 条命中 ≠ 安全背书）</div><span class="pill ok">已扫描</span></div><div style="font-size:12.5px;color:var(--ink-2)">共检查 ${DIAG_CHECKS.length} 条规则，规则只覆盖包名与启用状态，不是安全审计。只有同时满足可机读条件的规则才会被列为诊断；展开下方可查看每条规则的检查证据。</div></div>`;
   const checkRows = DIAG_CHECKS.map(c => `
     <div class="item-row" style="align-items:flex-start;">
       <div style="min-width:0">
@@ -809,7 +914,11 @@ function renderDiag() {
       <span class="pill ${c.triggered ? (c.level === 'risk' ? 'risk' : 'warn') : 'ok'}">${c.triggered ? '已触发' : '未触发'}</span>
     </div>
   `).join("");
-  document.getElementById("ruleList").innerHTML = (cards || empty)
+  const ruleProblems = Array.isArray(state.scan?.ruleProblems) ? state.scan.ruleProblems : [];
+  const problemHtml = ruleProblems.length
+    ? `<div class="rule-card risk"><div class="rule-head"><div class="rule-title">规则库校验发现 ${ruleProblems.length} 个问题（相关规则不会生效）</div><span class="pill risk">需修复</span></div><div style="font-size:11.5px;color:var(--ink-2);white-space:pre-wrap;word-break:break-word">${escHtml(ruleProblems.join("\n"))}</div></div>`
+    : "";
+  document.getElementById("ruleList").innerHTML = problemHtml + (cards || empty)
     + (DIAG_CHECKS.length ? `<details style="margin-top:2px"><summary style="cursor:pointer;font-size:12.5px;color:var(--ink-2);font-weight:600">证据门控：全部 ${DIAG_CHECKS.length} 条规则检查结果</summary><div style="margin-top:10px">${checkRows}</div></details>` : "");
   document.getElementById("diagCountPill").textContent = RULES.length;
 }
@@ -818,22 +927,27 @@ function openDimDrawer(key) {
   const d = DIMS.find(x => x.key === key);
   if (!d) return;
   document.getElementById("dmTitle").textContent = d.title;
-  document.getElementById("dmSub").textContent = `仅展示当前扫描已识别模块（只读视图，不要求手动补录）`;
+  document.getElementById("dmSub").textContent = "仅展示当前扫描已归类模块（只读视图，不要求手动补录）";
   const detected = Array.isArray(d.detected) ? d.detected : [];
+  const unclassifiedCount = Array.isArray(state.scan?.unclassified) ? state.scan.unclassified.length : 0;
   document.getElementById("dmList").innerHTML = detected.length ? detected.map(name => {
-    const meta = PLUGINS.find(p => p.name.toLowerCase().includes(name.toLowerCase()) || p.id.toLowerCase().includes(name.toLowerCase()));
+    const meta = findPlugin(name);
+    const source = state.scan?.matchSource?.[name];
+    const sourceLabel = source === "catalog" ? "目录命中" : "名称提示";
+    const deprecated = isDeprecatedPlugin(name);
     return `
       <div class="item-row">
         <div>
           <strong style="font-family:var(--mono)">${escHtml(name)}</strong>
           <div style="font-size:11.5px;color:var(--ink-2);margin-top:2px">${meta ? escHtml(meta.summary.slice(0, 56)) + '…' : '本地或自研模块'}</div>
         </div>
-        <span class="pill ${name === 'dsh-plugin-update' ? 'risk' : 'ok'}">${name === 'dsh-plugin-update' ? '建议移除' : '已挂载'}</span>
+        <span class="pill ${deprecated ? 'risk' : 'ok'}">${deprecated ? '已弃用' : '已启用'}</span>
+        <span class="pill">${escHtml(sourceLabel)}</span>
       </div>
     `;
   }).join("") : `
     <div class="item-row">
-      <div><strong>当前维度没有识别到已启用插件</strong><div style="font-size:11.5px;color:var(--ink-2);margin-top:2px">扫描只读取 package.json 的 dsh.profile.bundles 与 cordis.patch.yml 的 disabled 覆盖，不做主观推断。</div></div>
+      <div><strong>当前维度没有已归类插件</strong><div style="font-size:11.5px;color:var(--ink-2);margin-top:2px">${unclassifiedCount > 0 ? `另有 ${unclassifiedCount} 个 bundle 未在词典中，<strong>不代表该维度为空</strong>。` : "扫描只读取 package.json 的 dsh.profile.bundles 与 cordis.patch.yml 的 disabled 覆盖，不做主观推断。"}</div></div>
     </div>
   `;
   document.getElementById("dmGoMarket").onclick = () => {
@@ -843,7 +957,30 @@ function openDimDrawer(key) {
     renderMarket();
     switchTab("market");
   };
-  document.getElementById("dimModal").classList.add("open");
+  showModal("dimModal");
+}
+
+function openUnclassifiedDrawer() {
+  const names = Array.isArray(state.scan?.unclassified) ? state.scan.unclassified : [];
+  document.getElementById("dmTitle").textContent = `未分类 · ${names.length} 个 bundle`;
+  document.getElementById("dmSub").textContent = "当前目录与名称提示都没命中；这不代表对应的维度为空。";
+  document.getElementById("dmList").innerHTML = names.length ? names.map(name => `
+    <div class="item-row">
+      <div><strong style="font-family:var(--mono)">${escHtml(name)}</strong>
+        <div style="font-size:11.5px;color:var(--ink-2);margin-top:2px">尚未被 data/plugins.json 或 dimension-hints.json 覆盖</div>
+      </div>
+      <button class="btn sm" data-copy-name="${escHtml(name)}">复制</button>
+    </div>
+  `).join("") + `<div style="margin-top:10px;font-size:12px;color:var(--ink-2)">如果它是常见插件，欢迎带包名到 <a href="https://github.com/WLXB-GC7/dsh-SoulEval/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a> 提补充分类；不要按未分类结果推断维度健康。</div>`
+    : `<div class="item-row"><div><strong>没有未分类的已启用 bundle</strong></div></div>`;
+  document.getElementById("dmGoMarket").onclick = () => {
+    closeModal("dimModal");
+    state.dim = "all";
+    renderChips();
+    renderMarket();
+    switchTab("market");
+  };
+  showModal("dimModal");
 }
 
 function openInstallFuse(pluginId) {
@@ -851,27 +988,35 @@ function openInstallFuse(pluginId) {
   if (!p) return;
   const cmd = fmtInstall(p.install);
   const compat = profileMatch(p);
-  const wantAutoSnapshot = state.autoBackupBeforeInstall && p.priority !== "弃用";
+  const targetProfile = state.filterProfile || state.actualProfile || state.profile;
+  const desktop = isDesktopProfile(targetProfile);
   document.getElementById("fmTitle").textContent = `保险丝预检 · ${p.name}`;
   document.getElementById("fmContent").innerHTML = `
     <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
-      <span class="pill ${compat ? 'ok' : 'warn'}">${compat ? `适配当前 ${state.filterProfile} Profile` : `提示：推荐 ${p.profile} Profile`}</span>
+      <span class="pill ${compat ? 'ok' : 'warn'}">${compat ? `适配当前 ${escHtml(targetProfile)} Profile` : `提示：推荐 ${escHtml(p.profile)} Profile`}</span>
       <span class="pill">${p.bundle ? 'dsh.bundle 标准包' : '非标准包/需看文档'}</span>
-      <span class="pill">Token: ${p.token}</span>
+      <span class="pill">Token: ${escHtml(p.token)}</span>
       <span class="pill">快照 profile：${escHtml(state.actualProfile || state.profile)}</span>
     </div>
     <p style="font-size:12.5px;color:var(--ink-2);margin:0 0 8px">${escHtml(p.summary)}</p>
-    <div style="font-size:12px;font-weight:600;margin-top:10px">1. 安装前快照（自动保存）</div>
-    <div class="cmd-box" id="fmSnapStatus">${wantAutoSnapshot ? '正在创建 5 文件快照…' : p.priority === '弃用' ? '已弃用插件仅展示详情，不会自动创建快照。' : '自动快照已关闭，可手动创建。'}</div>
-    <div style="font-size:12px;font-weight:600;margin-top:10px">2. 安装命令（复制执行）</div>
-    <div class="cmd-box" id="copyCmd">${escHtml(cmd)}</div>
+    <div style="font-size:12px;font-weight:600;margin-top:10px">1. 安装前快照（建议先创建）</div>
+    <div class="cmd-box" id="fmSnapStatus">${p.priority === '弃用' ? '已弃用插件仅展示详情；如仍要安装，请先自行创建快照。' : '点击下方「创建安装前快照」，保存 5 个核心配置文件。'}</div>
+    <div style="font-size:12px;font-weight:600;margin-top:10px">2. ${desktop ? '在 Desktop 里安装' : '安装命令（复制执行）'}</div>
+    ${desktop ? `
+      <div class="cmd-box" id="copyCmd">${escHtml(p.url)}</div>
+      <p style="font-size:12px;color:var(--ink-2);margin:6px 0 0">打开 <strong>插件 → 添加插件</strong>，粘贴上面的仓库地址（或选择本地文件夹）→ 启用 → <strong>完全退出并重开 DSH Desktop</strong>。</p>
+      <details style="margin-top:8px;font-size:11.5px;color:var(--ink-3)">
+        <summary style="cursor:pointer">CLI 安装命令（仅适用于 Web / CLI 管理的 profile）</summary>
+        <div class="cmd-box" style="margin-top:6px">${escHtml(cmd)}</div>
+      </details>
+    ` : `<div class="cmd-box" id="copyCmd">${escHtml(cmd)}</div>`}
     <div style="font-size:12px;font-weight:600;margin-top:10px">3. 异常一键回滚 &amp; 重启提示</div>
     <div class="cmd-box" id="fmRollbackBox">创建快照后，可在这里一键回滚到该快照。</div>
-    <p style="font-size:11.5px;color:var(--ink-3);margin:6px 0 12px">提示：变更 dsh.bundle / cordis.patch.yml 后需重启 <code>dsh ${state.actualProfile || state.profile}</code>（桌面版完全退出重开）方可生效。</p>
+    <p style="font-size:11.5px;color:var(--ink-3);margin:6px 0 12px">提示：变更 dsh.bundle / cordis.patch.yml 后需重启 <code>dsh ${escHtml(state.actualProfile || state.profile)}</code>（桌面版完全退出重开）方可生效。</p>
     <div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;">
-      <button class="btn" id="mkSnapBtn">再记一份快照</button>
+      <button class="btn" id="mkSnapBtn">创建安装前快照</button>
       <button class="btn danger" id="fmRollbackBtn" disabled>回滚到本快照</button>
-      <button class="btn primary" id="copyInstallBtn">复制安装命令</button>
+      <button class="btn primary" id="copyInstallBtn">${desktop ? '复制仓库地址' : '复制安装命令'}</button>
     </div>
   `;
   let currentSnap = null;
@@ -881,15 +1026,14 @@ function openInstallFuse(pluginId) {
   const showSnapshot = (snap) => {
     if (!snap) return;
     currentSnap = snap;
-    statusEl.textContent = "快照已就绪：" + snap.id + "（" + (snap.copied ? snap.copied.length : snap.fileCount || 0) + " 个文件）";
+    const fileCount = snap.copied ? snap.copied.length : snap.fileCount || 0;
+    const failed = Array.isArray(snap.failed) && snap.failed.length ? `；${snap.failed.length} 个文件失败` : "";
+    statusEl.textContent = "快照已就绪：" + snap.id + "（" + fileCount + " 个文件" + failed + "）";
     rollbackBox.textContent = "回滚会覆盖当前 5 个核心配置文件；回滚前自动保存 pre-rollback 快照。目标：" + snap.id;
     rollbackBtn.disabled = false;
   };
-  if (wantAutoSnapshot) {
-    createSnapshot("pre-install-" + p.id).then(showSnapshot);
-  }
   document.getElementById("mkSnapBtn").onclick = async () => {
-    const snap = await createSnapshot("manual-" + p.id);
+    const snap = await createSnapshot("pre-install-" + p.id);
     if (snap) showSnapshot(snap);
   };
   rollbackBtn.onclick = async () => {
@@ -901,9 +1045,12 @@ function openInstallFuse(pluginId) {
     }
   };
   document.getElementById("copyInstallBtn").onclick = () => {
-    navigator.clipboard?.writeText(cmd).then(() => toast("已复制安装命令")).catch(() => toast("请手动复制上方命令"));
+    const text = desktop ? p.url : cmd;
+    navigator.clipboard?.writeText(text)
+      .then(() => toast(desktop ? "已复制仓库地址" : "已复制安装命令"))
+      .catch(() => toast("请手动复制上方内容"));
   };
-  document.getElementById("fuseModal").classList.add("open");
+  showModal("fuseModal");
 }
 
 function openFuseManager() {
@@ -939,10 +1086,36 @@ function openFuseManager() {
     const snap = await createSnapshot("manual");
     if (snap) openFuseManager();
   };
-  document.getElementById("fuseModal").classList.add("open");
+  showModal("fuseModal");
 }
 
-function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+let lastModalFocus = null;
+function topOpenModal() {
+  const open = Array.from(document.querySelectorAll(".overlay.open"));
+  return open[open.length - 1] || null;
+}
+function focusableIn(root) {
+  return Array.from(root.querySelectorAll('a[href], button:not([disabled]), textarea, input:not([disabled]), select, [tabindex]:not([tabindex="-1"])'))
+    .filter(el => el.getClientRects().length > 0);
+}
+function showModal(id) {
+  const overlay = document.getElementById(id);
+  if (!overlay) return;
+  if (!overlay.classList.contains("open")) lastModalFocus = document.activeElement;
+  overlay.classList.add("open");
+  requestAnimationFrame(() => {
+    const first = focusableIn(overlay)[0] || overlay.querySelector(".modal");
+    if (first) first.focus();
+  });
+}
+function closeModal(id) {
+  const overlay = document.getElementById(id);
+  if (overlay) overlay.classList.remove("open");
+  if (!topOpenModal() && lastModalFocus && typeof lastModalFocus.focus === "function") {
+    lastModalFocus.focus();
+    lastModalFocus = null;
+  }
+}
 
 function switchTab(name) {
   document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
@@ -952,27 +1125,30 @@ function switchTab(name) {
 async function syncCatalog() {
   const url = document.getElementById("mktSource").value;
   const statusEl = document.getElementById("syncStatus");
-  statusEl.textContent = "正在通过本机 Host 同步开放目录索引…";
+  const button = document.getElementById("mktSyncBtn");
+  statusEl.textContent = "正在通过本机 Host 检查上游目录状态…";
+  button.disabled = true;
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 30000);
   try {
     const res = await fetch("/api/souleval/sync" + (url ? "?source=" + encodeURIComponent(url) : ""), { signal: ctrl.signal, headers: { accept: "application/json" } });
-    clearTimeout(timer);
     const data = await res.json().catch(() => null);
     if (!res.ok || !data || data.ok === false) throw new Error((data && data.error) || ("HTTP " + res.status));
     const ts = data.syncedAt ? new Date(data.syncedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
     state.synced = data;
     if (data.fallback) {
-      statusEl.textContent = `离线/超时已回退 · 本地已核验快照 ${data.localCount || PLUGINS.length} 款`;
-      toast("上游超时或不可达，Host 已回退本地快照");
+      statusEl.textContent = `上游目录不可达 · 继续显示本地人工精选 ${data.localCount || PLUGINS.length} 款`;
+      toast("上游目录超时或不可达；本地人工精选目录不受影响");
     } else {
-      statusEl.textContent = `已同步 ${ts} · 上游索引 ${data.count} 条（本地精选 ${data.localCount} 款）`;
-      toast("目录同步成功（" + ts + "）");
+      statusEl.textContent = `上游目录可达 ${ts} · ${data.count} 条（仅检查计数，本地人工精选 ${data.localCount} 款不变）`;
+      toast("上游目录可达；只检查计数，不改变本地精选列表");
     }
   } catch (e) {
+    statusEl.textContent = `上游目录检查失败 · 继续显示本地人工精选 ${PLUGINS.length} 款`;
+    toast("上游目录检查失败；本地人工精选目录不受影响");
+  } finally {
     clearTimeout(timer);
-    statusEl.textContent = `离线/超时已回退 · 本地已核验快照 ${PLUGINS.length} 款`;
-    toast("同步失败，已安全回退本地快照");
+    button.disabled = false;
   }
 }
 
@@ -1001,14 +1177,16 @@ function applyScanData(data) {
   state.profile = data.profile || state.profile;
   state.filterProfile = state.actualProfile;
   state.ruleLibrary = data.ruleLibrary || state.ruleLibrary;
-  state.autoBackupBeforeInstall = data.autoBackupBeforeInstall !== false;
   DIAG_CHECKS = Array.isArray(data.checks) ? data.checks : [];
   RULES = Array.isArray(data.diagnostics) ? data.diagnostics : [];
   for (const d of DIMS) d.detected = (data.dimensions && data.dimensions[d.key]) || [];
   applySnapshotList(data.snapshots || []);
   document.querySelectorAll("[data-profile]").forEach(x => x.classList.toggle("active", x.dataset.profile === state.filterProfile));
   document.getElementById("scanInput").value = `当前 profile：${state.profile}（只读）`;
-  if (!state.synced) document.getElementById("syncStatus").textContent = `本地已核验快照 · ${PLUGINS.length} 款 · profile ${state.profile}`;
+  if (!state.synced) {
+    document.getElementById("syncStatus").textContent =
+      `本地人工精选目录 · ${PLUGINS.length} 款${state.catalogUpdatedAt ? " · 收录截至 " + state.catalogUpdatedAt : ""} · profile ${state.profile}`;
+  }
   renderOverview();
   renderChips();
   renderMarket();
@@ -1017,10 +1195,15 @@ function applyScanData(data) {
   const warns = RULES.filter(r => r.level === "warn").length;
   document.getElementById("diagHitVal").textContent = `${warns} 条提醒 · ${risks} 条弃用`;
   document.getElementById("diagHitVal").style.color = (warns + risks) ? "var(--warn)" : "var(--ok)";
-  document.getElementById("diagHitNote").textContent = `已检查 ${DIAG_CHECKS.length} 条规则 · 已启用 ${data.enabledBundles ? data.enabledBundles.length : 0} 个 bundles`;
+  const unclassifiedForNote = Array.isArray(data.unclassified) ? data.unclassified.length : 0;
+  document.getElementById("diagHitNote").textContent = `已检查 ${DIAG_CHECKS.length} 条规则 · 已启用 ${data.enabledBundles ? data.enabledBundles.length : 0} 个 bundle · 未分类 ${unclassifiedForNote} 个 · 不是安全审计`;
   const out = document.getElementById("scanResult");
   out.style.display = "block";
-  out.innerHTML = `已只读扫描当前 profile <code style="font-family:var(--mono)">${escHtml(data.profile || "")}</code>：${data.enabledBundles ? data.enabledBundles.length : 0} 个已启用 bundles，${data.packageJson ? data.packageJson.dependencyCount : 0} 个依赖；命中 <strong>${RULES.length}</strong> 条诊断（共检查 ${DIAG_CHECKS.length} 条规则）。结果只含名称与 disabled 状态，不展示任何 config 值。`;
+  out.innerHTML = `已只读扫描当前 profile <code style="font-family:var(--mono)">${escHtml(data.profile || "")}</code>：${data.enabledBundles ? data.enabledBundles.length : 0} 个已启用 bundles，${data.packageJson ? data.packageJson.dependencyCount : 0} 个依赖；命中 <strong>${RULES.length}</strong> 条诊断（共检查 ${DIAG_CHECKS.length} 条规则）。分类覆盖：已归类 ${data.classificationStats?.classified ?? "—"}，未分类 <strong>${unclassifiedForNote}</strong>，已忽略 ${data.ignored?.length ?? 0}。结果只含名称与 disabled 状态，不展示任何 config 值。`;
+  if (data.profileSource) {
+    const warning = data.profileSource === "fallback.desktop" ? " · 未配置 DSH_PROFILE，已回退到 desktop，请确认当前 profile" : "";
+    out.innerHTML += `<div style="font-size:11.5px;color:var(--ink-3);margin-top:4px">profile 来源：${escHtml(data.profileSource)}${escHtml(warning)}</div>`;
+  }
 }
 
 async function scanCurrentProfile(showToast) {
@@ -1044,6 +1227,13 @@ document.getElementById("scanBtn").onclick = () => { scanCurrentProfile(true); }
 document.addEventListener("click", e => {
   const dimCard = e.target.closest("[data-open-dim]");
   if (dimCard) return openDimDrawer(dimCard.dataset.openDim);
+  const copyName = e.target.closest("[data-copy-name]");
+  if (copyName) {
+    navigator.clipboard?.writeText(copyName.dataset.copyName)
+      .then(() => toast("已复制包名"))
+      .catch(() => toast("请手动复制包名"));
+    return;
+  }
   const dimChip = e.target.closest("[data-dim]");
   if (dimChip) { state.dim = dimChip.dataset.dim; renderChips(); renderMarket(); return; }
   const prioChip = e.target.closest("[data-prio]");
@@ -1052,27 +1242,70 @@ document.addEventListener("click", e => {
   if (inst) return openInstallFuse(inst.dataset.install);
   const closer = e.target.closest("[data-close]");
   if (closer) return closeModal(closer.dataset.close);
-  if (e.target.classList.contains("overlay")) e.target.classList.remove("open");
+  if (e.target.classList.contains("overlay")) closeModal(e.target.id);
+});
+
+document.addEventListener("keydown", event => {
+  const open = topOpenModal();
+  if (open && event.key === "Escape") {
+    event.preventDefault();
+    closeModal(open.id);
+    return;
+  }
+  if (open && event.key === "Tab") {
+    const focusable = focusableIn(open);
+    if (!focusable.length) {
+      event.preventDefault();
+      open.querySelector(".modal")?.focus();
+      return;
+    }
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && (document.activeElement === first || !open.contains(document.activeElement))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || !open.contains(document.activeElement))) {
+      event.preventDefault();
+      first.focus();
+    }
+    return;
+  }
+  const dimTarget = event.target.closest?.("[data-open-dim]");
+  if (dimTarget && (event.key === "Enter" || event.key === " ")) {
+    event.preventDefault();
+    openDimDrawer(dimTarget.dataset.openDim);
+  }
 });
 
 
-function buildSoulCardSVG() {
-  const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function buildSoulCardSVG(hideDetails = false) {
   const rows = DIMS.map((d, i) => {
     const col = i % 2, row = Math.floor(i / 2);
     const x = 36 + col * 290, y = 148 + row * 72;
-    const mods = d.detected.join(" · ");
-    const hasRisk = d.detected.includes("dsh-plugin-update");
+    const mods = hideDetails ? `${d.detected.length} 个模块` : d.detected.join(" · ");
+    const hasRisk = d.detected.some(isDeprecatedPlugin);
     const dot = hasRisk ? "#c0394a" : "#2c7a5b";
     return `<g>
       <rect x="${x}" y="${y}" width="274" height="58" rx="12" fill="#f5f8fc" stroke="#dbe3ee" />
       <circle cx="${x+18}" cy="${y+22}" r="4.5" fill="${dot}" />
-      <text x="${x+30}" y="${y+26}" font-family="-apple-system,PingFang SC,sans-serif" font-size="13.5" font-weight="700" fill="#1c2433">${esc(d.title)}</text>
-      <text x="${x+16}" y="${y+44}" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#526073">${esc(mods.slice(0, 32))}</text>
+      <text x="${x+30}" y="${y+26}" font-family="-apple-system,PingFang SC,sans-serif" font-size="13.5" font-weight="700" fill="#1c2433">${escHtml(d.title)}</text>
+      <text x="${x+16}" y="${y+44}" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#526073">${escHtml(mods.slice(0, 32))}</text>
     </g>`;
   }).join("");
 
   const totalMods = DIMS.reduce((a, d) => a + d.detected.length, 0);
+  const fuseText = state.snapshots.length > 0 ? "保险丝已就绪" : "未创建保险丝";
   return `<svg xmlns="http://www.w3.org/2000/svg" width="636" height="410" viewBox="0 0 636 410">
     <defs>
       <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
@@ -1087,31 +1320,35 @@ function buildSoulCardSVG() {
     <rect width="636" height="410" rx="22" fill="url(#bg)" stroke="#cfd9e6" stroke-width="1.5"/>
     <rect x="24" y="24" width="588" height="96" rx="16" fill="url(#hdr)"/>
     <text x="48" y="64" font-family="-apple-system,PingFang SC,sans-serif" font-size="22" font-weight="700" fill="#ffffff">dsh-SoulEval · 大肥鱼灵魂名片</text>
-    <text x="48" y="90" font-family="-apple-system,PingFang SC,sans-serif" font-size="12.5" fill="#dce8f7">Profile: ${esc(state.actualProfile || state.profile)}  ·  已识别 ${totalMods} 个模块  ·  零主观打分  ·  已脱敏</text>
+    <text x="48" y="90" font-family="-apple-system,PingFang SC,sans-serif" font-size="12.5" fill="#dce8f7">Profile: ${escHtml(hideDetails ? "已隐藏" : (state.actualProfile || state.profile))}  ·  已识别 ${totalMods} 个模块  ·  零主观打分</text>
     <rect x="492" y="46" width="96" height="30" rx="15" fill="rgba(255,255,255,0.18)"/>
-    <text x="540" y="66" text-anchor="middle" font-family="-apple-system,PingFang SC,sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">保险丝已就绪</text>
+    <text x="540" y="66" text-anchor="middle" font-family="-apple-system,PingFang SC,sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">${escHtml(fuseText)}</text>
     ${rows}
-    <text x="36" y="380" font-family="-apple-system,PingFang SC,sans-serif" font-size="11" fill="#7c899c">仅展示模块结构与兼容状态，不含本地路径、API Key 或对话原文 · SoulEval v1.5</text>
+    <text x="36" y="380" font-family="-apple-system,PingFang SC,sans-serif" font-size="11" fill="#7c899c">仅展示模块结构与兼容状态，不含本地路径、API Key 或对话原文 · SoulEval v1.6</text>
     <text x="600" y="380" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#3b6ea5">dsh-souleval</text>
   </svg>`;
 }
 
 function openCardModal() {
-  const svg = buildSoulCardSVG();
-  document.getElementById("cardPreviewWrap").innerHTML = svg;
+  const checkbox = document.getElementById("cardHideDetails");
+  let pickSvg = () => "";
+  const render = () => {
+    const svg = buildSoulCardSVG(checkbox.checked);
+    pickSvg = () => svg;
+    document.getElementById("cardPreviewWrap").innerHTML = svg;
+  };
+  checkbox.onchange = render;
+  render();
   document.getElementById("copySvgBtn").onclick = () => {
-    navigator.clipboard?.writeText(svg).then(() => toast("已复制名片 SVG")).catch(() => toast("请手动保存 SVG"));
+    navigator.clipboard?.writeText(pickSvg()).then(() => toast("已复制名片 SVG")).catch(() => toast("请手动保存 SVG"));
   };
   document.getElementById("dlSvgBtn").onclick = () => {
-    const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "souleval-card.svg";
-    a.click();
+    downloadBlob(new Blob([pickSvg()], { type: "image/svg+xml;charset=utf-8" }), "souleval-card.svg");
     toast("已下载 souleval-card.svg");
   };
   document.getElementById("dlPngBtn").onclick = () => {
     const img = new Image();
+    const svg = pickSvg();
     const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     img.onload = () => {
@@ -1121,16 +1358,15 @@ function openCardModal() {
       ctx.drawImage(img, 0, 0, 1272, 820);
       URL.revokeObjectURL(url);
       c.toBlob(b => {
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(b);
-        a.download = "souleval-card.png";
-        a.click();
+        if (!b) return;
+        downloadBlob(b, "souleval-card.png");
         toast("已导出高清 PNG 名片");
       }, "image/png");
     };
+    img.onerror = () => URL.revokeObjectURL(url);
     img.src = url;
   };
-  document.getElementById("cardModal").classList.add("open");
+  showModal("cardModal");
 }
 
 function openRulesModal() {
@@ -1138,7 +1374,7 @@ function openRulesModal() {
   document.getElementById("kitTitle").textContent = "证据门控规则库";
   document.getElementById("kitBody").innerHTML = `
     <p style="font-size:12.5px;color:var(--ink-2);margin:0 0 8px">每条规则都带可机读的触发条件、依据与出处；诊断只根据扫描到的 profile 证据触发。</p>
-    <pre class="cmd-box" style="max-height:360px;overflow:auto;white-space:pre-wrap;font-size:11.5px;">${json.replace(/</g,"&lt;")}</pre>
+    <pre class="cmd-box" style="max-height:360px;overflow:auto;white-space:pre-wrap;font-size:11.5px;">${escHtml(json)}</pre>
     <div style="display:flex;justify-content:flex-end;gap:8px;margin:8px 0 4px;">
       <button class="btn primary" id="copyRulesJsonBtn">复制规则库 JSON</button>
     </div>
@@ -1146,7 +1382,7 @@ function openRulesModal() {
   document.getElementById("copyRulesJsonBtn").onclick = () => {
     navigator.clipboard?.writeText(json).then(() => toast("已复制规则库 JSON")).catch(() => toast("请手动复制"));
   };
-  document.getElementById("kitModal").classList.add("open");
+  showModal("kitModal");
 }
 
 document.getElementById("openCardBtn").onclick = openCardModal;
@@ -1178,19 +1414,19 @@ function openLoadoutDrawer(key) {
   const fullCmd = items.map(p => fmtInstall(p.install)).join(" && ");
   document.getElementById("fmTitle").textContent = lo.name;
   document.getElementById("fmContent").innerHTML = `
-    <p style="font-size:12.5px;color:var(--ink-2);margin:0 0 12px">${lo.note}</p>
-    <div style="font-size:12px;font-weight:700;margin-bottom:8px">配方包含（共 ${items.length} 款真实核验插件）</div>
+    <p style="font-size:12.5px;color:var(--ink-2);margin:0 0 12px">${escHtml(lo.note)}</p>
+    <div style="font-size:12px;font-weight:700;margin-bottom:8px">配方包含（共 ${items.length} 款人工精选插件）</div>
     ${items.map(p => `
       <div class="item-row">
         <div>
-          <strong>${p.name}</strong>
-          <div style="font-size:11.5px;color:var(--ink-2);margin-top:2px">${p.summary.slice(0, 44)}…</div>
+          <strong>${escHtml(p.name)}</strong>
+          <div style="font-size:11.5px;color:var(--ink-2);margin-top:2px">${escHtml(p.summary.slice(0, 44))}…</div>
         </div>
-        <span class="pill ok">${p.priority}</span>
+        <span class="pill ok">${escHtml(p.priority)}</span>
       </div>
     `).join("")}
-    <div style="font-size:12px;font-weight:700;margin:12px 0 4px">一键安装命令（建议先在「保险丝」打快照）</div>
-    <div class="cmd-box">${fullCmd}</div>
+    <div style="font-size:12px;font-weight:700;margin:12px 0 4px">${isDesktopProfile(state.filterProfile || state.actualProfile || state.profile) ? 'Web / CLI 安装命令（Desktop 请在「插件 → 添加插件」逐个安装）' : '一键安装命令（建议先在「保险丝」打快照）'}</div>
+    <div class="cmd-box">${escHtml(fullCmd)}</div>
     <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
       <button class="btn" id="loSnapBtn">先打快照</button>
       <button class="btn primary" id="loCopyBtn">复制整套命令</button>
@@ -1202,7 +1438,7 @@ function openLoadoutDrawer(key) {
   document.getElementById("loCopyBtn").onclick = () => {
     navigator.clipboard?.writeText(fullCmd).then(() => toast("已复制整套配方命令")).catch(() => toast("请手动复制命令"));
   };
-  document.getElementById("fuseModal").classList.add("open");
+  showModal("fuseModal");
 }
 
 document.querySelectorAll("[data-loadout]").forEach(el => {
@@ -1233,8 +1469,8 @@ function openExportMyLoadout() {
   }, null, 2);
   document.getElementById("fmTitle").textContent = "生成我的配方（不含任何敏感信息）";
   document.getElementById("fmContent").innerHTML = `
-    <p style="font-size:12.5px;color:var(--ink-2);margin:0 0 8px">已自动剔除本地路径、API Key 与弃用项（如 <code>dsh-plugin-update</code>），可放心发群里或帖子让新手一键抄作业。</p>
-    <pre class="cmd-box" style="max-height:240px;overflow:auto;white-space:pre-wrap;">${payload.replace(/</g,"&lt;")}</pre>
+    <p style="font-size:12.5px;color:var(--ink-2);margin:0 0 8px">已自动剔除本地路径、API Key 与弃用项（按目录的 priority 判定）；只含插件名，可发群里或帖子让新手参考。</p>
+    <pre class="cmd-box" style="max-height:240px;overflow:auto;white-space:pre-wrap;">${escHtml(payload)}</pre>
     <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;">
       <button class="btn primary" id="copyMyLoBtn">复制配方码</button>
     </div>
@@ -1242,40 +1478,53 @@ function openExportMyLoadout() {
   document.getElementById("copyMyLoBtn").onclick = () => {
     navigator.clipboard?.writeText(payload).then(() => toast("已复制脱敏配方码")).catch(() => toast("请手动复制"));
   };
-  document.getElementById("fuseModal").classList.add("open");
+  showModal("fuseModal");
 }
 
 function openImportLoadout() {
   document.getElementById("fmTitle").textContent = "导入养鱼配方码";
   document.getElementById("fmContent").innerHTML = `
-    <p style="font-size:12.5px;color:var(--ink-2);margin:0 0 8px">粘贴朋友分享的 SoulEval 配方 JSON，自动校验是否存在弃用/冲突插件并生成带保险丝的安装命令。</p>
+    <p style="font-size:12.5px;color:var(--ink-2);margin:0 0 8px">粘贴朋友分享的 SoulEval 配方 JSON，校验弃用项与规则冲突，并生成安装命令。安装前请先创建保险丝快照。</p>
     <textarea id="importLoText" class="cmd-box" style="width:100%;height:150px;resize:vertical;color:var(--ink);" placeholder='{"soulevalLoadout":"1.0","name":"示例配方","plugins":["dsh-plugin-memory","dsh-context","dsh-bill"]}'></textarea>
     <div id="importLoResult" style="margin-top:8px;"></div>
     <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;">
       <button class="btn primary" id="parseLoBtn">校验并生成命令</button>
     </div>
   `;
-  document.getElementById("parseLoBtn").onclick = () => {
+  document.getElementById("parseLoBtn").onclick = async () => {
     const out = document.getElementById("importLoResult");
     try {
       const obj = JSON.parse(document.getElementById("importLoText").value.trim());
       if (!Array.isArray(obj.plugins) || !obj.plugins.length) throw new Error("缺少 plugins 数组");
-      const matched = obj.plugins.map(id => PLUGINS.find(p => p.id === id || p.name === id)).filter(Boolean);
+      const requested = obj.plugins.filter(id => typeof id === "string").slice(0, 200);
+      const matched = requested.map(id => findPlugin(id)).filter(Boolean);
+      const unknown = requested.length - matched.length;
       const dep = matched.filter(p => p.priority === "弃用");
       const cmd = matched.filter(p => p.priority !== "弃用").map(p => fmtInstall(p.install)).join(" && ");
+      const evaluated = await soulevalApi("/rules/evaluate", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ bundles: matched.map(p => p.id) })
+      });
+      const conflicts = Array.isArray(evaluated.diagnostics) ? evaluated.diagnostics : [];
+      const conflictHtml = conflicts.length
+        ? `<div style="margin:6px 0 0;font-size:12px;color:var(--ink-2)"><strong>规则提醒（仅供参考）：</strong>${conflicts.map(d => `<div>• ${escHtml(d.title || d.id)}</div>`).join("")}</div>`
+        : `<div style="margin:6px 0 0;font-size:12px;color:var(--ink-2)">没有命中规则冲突；这不等于安全审计。</div>`;
       out.innerHTML = `
         <div class="item-row" style="margin-top:6px;">
-          <span>已识别 <strong>${matched.length}</strong> 款真实插件</span>
-          <span class="pill ${dep.length ? 'risk' : 'ok'}">${dep.length ? '含 ' + dep.length + ' 款弃用项已拦截' : '校验通过'}</span>
+          <span>已识别 <strong>${matched.length}</strong> 款人工精选插件${unknown ? ` · ${unknown} 个未匹配` : ""}</span>
+          <span class="pill ${dep.length || conflicts.length ? 'warn' : 'ok'}">${dep.length ? '含 ' + dep.length + ' 款弃用项已拦截' : conflicts.length ? '有 ' + conflicts.length + ' 条规则提醒' : '未发现规则冲突'}</span>
         </div>
-        <div class="cmd-box">${cmd || '无可用安装命令'}</div>
+        ${conflictHtml}
+        <div class="cmd-box">${escHtml(cmd || '无可用安装命令')}</div>
+        ${isDesktopProfile(state.filterProfile || state.actualProfile || state.profile) ? '<p style="font-size:11.5px;color:var(--ink-3);margin:6px 0 0">Desktop 用户：请到「插件 → 添加插件」逐个粘贴仓库地址，上面的 CLI 命令仅适用于 Web / CLI profile。</p>' : ''}
       `;
       toast("配方校验完成");
     } catch (err) {
-      out.innerHTML = `<div class="pill risk">JSON 格式有误：${escHtml(err.message)}</div>`;
+      out.innerHTML = `<div class="pill risk">校验失败：${escHtml(apiErrorText(err))}</div>`;
     }
   };
-  document.getElementById("fuseModal").classList.add("open");
+  showModal("fuseModal");
 }
 
 function openBadgeDrawer(pluginId) {
@@ -1283,7 +1532,7 @@ function openBadgeDrawer(pluginId) {
   if (!p) return;
   const label = p.priority === "首选" ? "SoulEval 首选推荐" : "SoulEval 已收录 · 兼容";
   const color = p.priority === "首选" ? "#2c7a5b" : "#3b6ea5";
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="218" height="24" role="img" aria-label="${label}">
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="218" height="24" role="img" aria-label="${escHtml(label)}">
     <rect width="102" height="24" rx="5" fill="#1c2433"/>
     <rect x="96" width="122" height="24" rx="5" fill="${color}"/>
     <rect x="96" width="8" height="24" fill="${color}"/>
@@ -1295,12 +1544,12 @@ function openBadgeDrawer(pluginId) {
 
   document.getElementById("fmTitle").textContent = `双向徽章 · ${p.name}`;
   document.getElementById("fmContent").innerHTML = `
-    <p style="font-size:12.5px;color:var(--ink-2);margin:0 0 12px">插件作者把此徽章贴到自己 GitHub README 主页，用户一眼看出已通过 SoulEval 兼容核验，同时反向为你的生态入口导流。</p>
+    <p style="font-size:12.5px;color:var(--ink-2);margin:0 0 12px">插件作者可以把此徽章贴到自己 GitHub README 主页，展示它在本目录的人工精选记录。</p>
     <div style="background:var(--soft);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;justify-content:center;margin-bottom:12px;">${svg}</div>
     <div style="font-size:12px;font-weight:700;margin-bottom:4px">GitHub README Markdown</div>
-    <div class="cmd-box">${md.replace(/</g,"&lt;")}</div>
+    <div class="cmd-box">${escHtml(md)}</div>
     <div style="font-size:12px;font-weight:700;margin:10px 0 4px">HTML 嵌入代码</div>
-    <div class="cmd-box">${htmlCode.replace(/</g,"&lt;")}</div>
+    <div class="cmd-box">${escHtml(htmlCode)}</div>
     <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px;">
       <button class="btn" id="dlBadgeSvgBtn">下载 SVG</button>
       <button class="btn primary" id="copyBadgeMdBtn">复制 Markdown</button>
@@ -1311,13 +1560,10 @@ function openBadgeDrawer(pluginId) {
   };
   document.getElementById("dlBadgeSvgBtn").onclick = () => {
     const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `souleval-badge-${p.id}.svg`;
-    a.click();
+    downloadBlob(blob, `souleval-badge-${String(p.id).replace(/[^A-Za-z0-9._-]/g, "-")}.svg`);
     toast("已下载独立 SVG 徽章");
   };
-  document.getElementById("fuseModal").classList.add("open");
+  showModal("fuseModal");
 }
 
 document.getElementById("exportMyLoadoutBtn").onclick = openExportMyLoadout;
@@ -1327,11 +1573,15 @@ document.addEventListener("click", e => {
   if (b) openBadgeDrawer(b.dataset.badge);
 });
 
-renderOverview();
-renderChips();
-renderMarket();
-renderDiag();
-scanCurrentProfile(false);
+async function boot() {
+  await loadCatalog();
+  renderOverview();
+  renderChips();
+  renderMarket();
+  renderDiag();
+  await scanCurrentProfile(false);
+}
+boot();
 </script>
 </body>
 </html>

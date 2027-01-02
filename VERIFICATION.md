@@ -47,3 +47,10 @@
 - 仓库之后新增了 5 个提交（README 的 Release 入口、issue 模板）；本轮只写评审资料（`REVIEW_HANDOFF.md`、`OPTIMIZATION_NOTES.md`）并把 README 的 dsh-market 段落更新为「已收录」。
 - 当前打开的 issue：[#1](https://github.com/WLXB-GC7/dsh-SoulEval/issues/1) —— DSH 0.4.0-rc.1 上 27 个启用 bundle 中 21 个「未分类」，六维只识别 2 项。本轮没有改业务逻辑；这条列在优化清单 P0。
 - 本地验证环境仍是 DSH **0.3.0-rc.5** / desktop；0.4.0-rc.1 尚未在本机回归。
+
+## 2027-01-02：v1.6 整改的离线验证
+
+- `node --test tests/souleval.test.mjs` → **15/15 通过**（约 1s）。新增覆盖：`warnIfMissingAny` 正反例与大小写、嵌套 YAML / insert / flow 边界、`validateRulesDocument`、issue #1 fixture、目录 API、规则评估路由、响应体超限与坏 JSON、快照 `sha256` / manifest 校验 / 失败上报 / 保留策略、同源 `Sec-Fetch-Site`、页面无内嵌目录、实际规则库回归。
+- 用 Playwright + 临时 profile 做了一轮离线 UI smoke（**未触碰正在运行的 DSH profile**）：分类覆盖条显示 `已归类 13 · 未分类 1 · 已忽略 1 / 15`，未分类抽屉可打开、ESC 可关闭；市场搜索 `dsh-mnemon` 有结果；打开「安装准备」显示 Desktop 引导且不自动创建快照，点「创建安装前快照」后才增加快照；名片勾选隐藏后不再出现插件名；浏览器无 pageerror。
+- 用 `pnpm pack --dry-run` 确认文件清单，并生成 `dsh-souleval-1.6.0.tgz`（18 个文件，只含运行所需文件）；GitHub Actions 里用 `npm pack --dry-run` 做同一项检查。
+- 没有对本地正在运行的 DSH 做重载、重启或冷启动验证；没有 DSH 0.4.0-rc.1 宿主可供回归，issue #1 只做了离线 fixture。

@@ -1,7 +1,7 @@
 {
   "name": "dsh-souleval",
-  "version": "1.5.0",
-  "description": "dsh-SoulEval for DeepSeek Harness: read-only profile inspection, evidence-gated plugin diagnostics, a 110-plugin verified catalog, loadouts, soul cards, and a 5-file backup fuse.",
+  "version": "1.6.0",
+  "description": "dsh-SoulEval for DeepSeek Harness: read-only profile inspection, evidence-gated plugin diagnostics, a 110-plugin curated catalog, loadouts, soul cards, and a hardened 5-file backup fuse.",
   "author": "WLXB-GC7",
   "repository": {
     "type": "git",
@@ -13,6 +13,9 @@
   },
   "license": "MIT",
   "type": "module",
+  "engines": {
+    "dsh": ">=0.3.0-rc.5"
+  },
   "main": "src/host/index.js",
   "exports": {
     ".": "./src/host/index.js",
@@ -30,12 +33,9 @@
     "cordis.patch.yml",
     "icon.svg",
     "README.md",
-    "REVIEW_HANDOFF.md",
-    "OPTIMIZATION_NOTES.md",
-    "dsh-market-catalog.json",
+    "CHANGELOG.md",
     "INSTALL_PROMPT.md",
     "VERIFICATION.md",
-    "HANDOFF_CREATIVE_MODE.md",
     "LICENSE",
     "SECURITY.md"
   ],

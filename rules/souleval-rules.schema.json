@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/WLXB-GC7/dsh-SoulEval/blob/main/rules/souleval-rules.schema.json",
+  "title": "SoulEval evidence-gated rules",
+  "description": "Nodes are matched case-insensitively against enabled bundle names. Any rule without a machine-readable condition is invalid and is skipped with an explicit ruleProblems entry.",
+  "type": "object",
+  "required": ["rules"],
+  "additionalProperties": true,
+  "properties": {
+    "schemaVersion": { "type": "string" },
+    "description": { "type": "string" },
+    "rules": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/rule" }
+    }
+  },
+  "$defs": {
+    "stringList": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "rule": {
+      "type": "object",
+      "required": ["id"],
+      "additionalProperties": true,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "level": { "enum": ["risk", "warn", "info", "ok"] },
+        "confidence": { "type": "string" },
+        "title": { "type": "string" },
+        "requireAll": {
+          "description": "All of these bundle names must be enabled.",
+          "$ref": "#/$defs/stringList"
+        },
+        "candidates": {
+          "description": "Used together with minMatchCount.",
+          "$ref": "#/$defs/stringList"
+        },
+        "minMatchCount": { "type": "integer", "minimum": 1 },
+        "warnIfMissingAny": {
+          "description": "Only with requireAll. Fires only when none of these names is enabled (any one is enough to satisfy the companion hint). This was implemented backwards in v1.5.0.",
+          "$ref": "#/$defs/stringList"
+        },
+        "unlessAny": {
+          "description": "Suppresses a rule when any of these names is enabled.",
+          "$ref": "#/$defs/stringList"
+        },
+        "rationale": { "type": "string" },
+        "recommendation": { "type": "string" },
+        "source": { "type": "string" }
+      },
+      "anyOf": [
+        { "required": ["requireAll"] },
+        { "required": ["candidates", "minMatchCount"] }
+      ]
+    }
+  }
+}

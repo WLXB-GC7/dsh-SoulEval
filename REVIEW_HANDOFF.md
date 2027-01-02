@@ -1,5 +1,7 @@
 # dsh-SoulEval · 外部评审交接
 
+> **历史快照**：本文对应 v1.5.0（commit `ee6ff9c`）。其后的 v1.6 整改已修复文中的 P0 项并补了测试，见 [CHANGELOG.md](CHANGELOG.md)；以下内容保留为评审记录。
+
 > 快照日期：2027-01-02 ｜ 版本：v1.5.0 ｜ 仓库：<https://github.com/WLXB-GC7/dsh-SoulEval>
 >
 > 这份文档是给外部评审者（人或 AI）的入口。请先读这里，再决定看哪些代码。

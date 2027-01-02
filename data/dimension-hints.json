@@ -9,29 +9,41 @@
   ],
   "dims": {
     "memory": [
-      "dsh-memory-neural-map"
+      "dsh-memory-neural-map",
+      "dsh-fish-memory",
+      "dsh-memory-evolve",
+      "@escapekarma49/dsh-memory-evolve",
+      "dsh-fish-memory-starmap"
     ],
     "persona": [
       "dsh-fish-tone",
       "dsh-fish-tone-flavor",
       "avoid-ai-writing-cn"
     ],
-    "guard": [],
+    "guard": [
+      "dsh-souleval"
+    ],
     "autonomy": [
       "dsh-fisharium",
-      "@local/fisharium-*"
+      "@local/fisharium-*",
+      "dsh-speak-up"
     ],
     "senses": [
       "@paicat1/dsh-screenshot",
       "dsh-quicksight",
       "dsh-mobile",
-      "dsh-yuban"
+      "dsh-yuban",
+      "dsh-mobile-plugin",
+      "@tencent-connect/dsh-qqbot"
     ],
     "avatar": [
       "dsh-whale-widget",
       "@smalltailqwq/dsh-client-ui-skin-maid-atelier",
       "@smalltailqwq/dsh-client-ui-skin-orca-link",
-      "@smalltailqwq/dsh-client-ui-skin-deep-whale-manager"
+      "@smalltailqwq/dsh-client-ui-skin-deep-whale-manager",
+      "dsh-video-skin",
+      "dsh-plugin-wallpaper-engine",
+      "beauticode-dsh"
     ]
   }
 }
