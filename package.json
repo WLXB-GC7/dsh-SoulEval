@@ -30,6 +30,8 @@
     "cordis.patch.yml",
     "icon.svg",
     "README.md",
+    "REVIEW_HANDOFF.md",
+    "OPTIMIZATION_NOTES.md",
     "dsh-market-catalog.json",
     "INSTALL_PROMPT.md",
     "VERIFICATION.md",

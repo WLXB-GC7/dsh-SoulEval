@@ -66,13 +66,9 @@ desktop profile 由 Electron 应用管理，请在 DSH 的插件页里安装；�
 
 ## 在 dsh-market 里搜到
 
-dsh-market 的公开目录来自 `awesome-dsh-plugin`。收录 PR：[awesome-dsh-plugin#27619](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27619)（CI 已通过，等合并）。
+dsh-market 的公开目录来自 `awesome-dsh-plugin`。收录 PR：[awesome-dsh-plugin#27619](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27619) 已于 2026-12-28 合并；在 dsh-market 里搜 `dsh-SoulEval` 即可。若搜不到，先刷新或重开 dsh-market（可能是旧缓存）。
 
-在合并前想马上搜到，可以把下面这个地址加到 dsh-market 的目录源（设置里的「插件目录」）：
-
-`https://cdn.jsdelivr.net/gh/WLXB-GC7/dsh-SoulEval@main/dsh-market-catalog.json`
-
-这就是本仓库里的 `dsh-market-catalog.json`，只含 SoulEval 一条（来源显示为 `dsh-SoulEval`）。官方合并后可以移除这条补充目录。
+`dsh-market-catalog.json` 是合并前用来提前搜到的补充目录；现在已不需要。如果你在 dsh-market 的目录源里加过它，可以删掉。
 
 ## 路由
 
@@ -99,6 +95,11 @@ node --test tests/souleval.test.mjs
 - 规则：`rules/souleval-rules.json`
 
 接入与实测记录见 [VERIFICATION.md](VERIFICATION.md)。
+
+## 评审资料
+
+- [REVIEW_HANDOFF.md](REVIEW_HANDOFF.md)：给外部评审（人/AI）的入口、架构速读、已验证范围、已知问题与可复制提示词。
+- [OPTIMIZATION_NOTES.md](OPTIMIZATION_NOTES.md)：按 P0 / P1 / P2 排的优化建议。
 
 ## 隐私与开源前检查
 

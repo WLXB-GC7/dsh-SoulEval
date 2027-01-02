@@ -40,3 +40,10 @@
 - dsh-market 收录：市场目录来自 `awesome-dsh-plugin`，已经通过 fork 分支 `add-dsh-souleval` 提了 [PR #27619](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27619)（新增 `data/plugins/WLXB-GC7__dsh-SoulEval.yml`，category `market`，commit `f6fea30b`），仓库也补上了 `dsh-plugin` topic。PR 的 check 已通过、mergeable_state=clean；等维护者合并后，站点与 dsh-market 会自动收录（dshmarket README 说通常一天内生效）。
 - 2026-12-28：为了在官方合并前就能在本机 dsh-market 搜到，新增单条补充目录 `dsh-market-catalog.json`（来源名 `dsh-SoulEval`），把它的 jsDelivr 地址加进本机 dsh-market 的 `userCatalogs`，重载 dshmarket。实测在 dsh-market 搜索框输入 `dsh-SoulEval`，能看到 `dsh-souleval` 卡片（已安装、v1.5.0、来源 `dsh-SoulEval`）。官方公开目录仍等 PR #27619 合并。
 - `INSTALL_PROMPT.md` 升级为从零到完成的开箱流程：确认当前 profile → 下载 → 安装 → 验证扫描确实来自该用户已启用 bundles → 第一次诊断汇报 → 第一份基线快照 → 结束清单。文中还明确写了诊断只看当前 profile 的包名和启用状态证据，不读插件源码。
+
+## 2027-01-02：合并后状态与评审包
+
+- `awesome-dsh-plugin#27619` 已于 2026-12-28 19:58 UTC 合并，`data/plugins/WLXB-GC7__dsh-SoulEval.yml` 已存在；仓库同时有了 tag / Release `v1.5.0`。
+- 仓库之后新增了 5 个提交（README 的 Release 入口、issue 模板）；本轮只写评审资料（`REVIEW_HANDOFF.md`、`OPTIMIZATION_NOTES.md`）并把 README 的 dsh-market 段落更新为「已收录」。
+- 当前打开的 issue：[#1](https://github.com/WLXB-GC7/dsh-SoulEval/issues/1) —— DSH 0.4.0-rc.1 上 27 个启用 bundle 中 21 个「未分类」，六维只识别 2 项。本轮没有改业务逻辑；这条列在优化清单 P0。
+- 本地验证环境仍是 DSH **0.3.0-rc.5** / desktop；0.4.0-rc.1 尚未在本机回归。
